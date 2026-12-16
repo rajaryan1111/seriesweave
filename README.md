@@ -1,18 +1,35 @@
 # SeriesWeave
 
-**Desk draft** · Depends on [EXECUTION_STATUS.md](docs/governance/EXECUTION_STATUS.md) · Audit every advertised capability.
+**Private deterministic engineering MVP** · One fictional monthly orders report. A correction moves two orders from West to East. Which outputs changed, what could a reviewer have known on February 4, and can a failed write leave half a correction behind?
 
-**Understand. Reconcile. Trace. Trust.**
+Run on the qualified native macOS environment with Python 3.15.2 and its SQLite 3.54.1 module. No installation, network, environment file or service is required. Start from the trusted checkout or extracted source folder.
 
-**Private design under review. No runnable product, trained model or demonstrated learning gain.** The owner approved a narrow first workflow for documentation. A maintainer compares two small UTF-8 CSV editions of a recurring statistical report against one target and a bounded list of outputs. The question is whether learning improves on direct feeds, stable identifiers, templates and lexical matching at the same review cost.
+```sh
+python3 -I -B -S tests/check.py
+cd src
+python3 -E -B -S -m seriesweave walkthrough
+python3 -E -B -S -m seriesweave walkthrough --json
+python3 -E -B -S -m seriesweave evaluate
+cd ..
+python3 -I -B -S tests/benchmark.py > benchmark.json
+```
 
-## Start with a correction
+The CLI reads fixed commands only. Append `--json` to each. Errors return code 2 with a bounded JSON diagnostic on stderr. A hold is a valid report. `evaluate` explicitly reruns the rejected synthetic candidate. Normal operation never trains or loads a model.
 
-The Office for National Statistics [July trade case](research/continuation-2026-12-16/DATASET_ADMISSION.md) illustrates how an edition, observation period and unit can disagree. It is disclosed research. The raw MRET workbook exceeds the proposed parser limit. A later demonstration would use a separately cleared small surface or a labeled authored fixture. XLSX is outside the first path.
+| Command | What to inspect |
+| --- | --- |
+| `ingest` and `provenance` | Pinned source bytes, version drift, SHA-256 and zero-based half-open row spans excluding LF |
+| `history` | Receipt order A, C, B versus publisher order A, B, C |
+| `match` | Candidate scores and all optimal alternatives. The separate tie is held |
+| `compare` and `impact` | East +2, West −2. Total is reachable and unchanged at 100 |
+| `recovery` | Forced rollback, retry, duplicate suppression, verified restore and stale writer denial |
+| `walkthrough` | All the above in one process with disposable SQLite state |
+| `demo`, `unit-conflict`, `missing-west`, `duplicate` | Original E1 comparison and denial cases |
+| `evaluate` | Engineering holdout results only. The logistic candidate made no accepted matches |
 
-A reviewer would compare typed facts, hold ambiguous matches, trace a registered output and reconstruct the prior accepted view. An unchanged total may be reachable through changed inputs. See [APP-FLOW.md](docs/canonical/APP-FLOW.md).
+Read the [operator and reviewer guide](docs/MVP.md), [engineering gates](docs/ENGINEERING.md) and [comparison contract](docs/E6-CONTRACT.md). The research and planning documents below retain their checkpoint status. The bulk mandate applies only to private engineering. No outside inputs, scientific activation, real publication, deployment or distribution.
 
-## Owner review
+## Historical governance references
 
 - [EXECUTION_STATUS.md](docs/governance/EXECUTION_STATUS.md) and [DECISION_LOG.md](docs/governance/DECISION_LOG.md) distinguish the current authority from pending decisions.
 - [REMEDIATION_AUDIT.md](docs/governance/REMEDIATION_AUDIT.md) · [CORRECTION_MATRIX.md](docs/governance/CORRECTION_MATRIX.md) · [FINDING_DISPOSITIONS.md](docs/governance/FINDING_DISPOSITIONS.md)

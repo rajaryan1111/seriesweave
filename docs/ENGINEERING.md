@@ -44,3 +44,7 @@ E1 replayed before extension. 18 tests, matching text and JSON, peak 20.38 MiB a
 ### E6
 
 57 tests passed. See [contract](E6-CONTRACT.md). 360 fit edges (60 positives), 24 validation sources and 48 later engineering sources. Analytical intercept and slope checks passed. Two fresh runs reproduced both canonical JSON files. Model SHA-256 `c14dd91039d8e0c9315f3f5bc16d5d12cc9f09e93457f095decd4cc6547806db`. Rejected. At the validation-selected 7000 basis points the challenger held all 48, with undefined precision. Rank-only correct counts were 20 learned versus 21 combined lexical. Shared fictional domain and canonical target vocabulary limit transfer. No tuning on these cases. Cascade remains active. E7 stays within plan.
+
+### E7
+
+Integrated a fixed offline CLI, human and canonical JSON reports, [guide](MVP.md), [measurements](MEASUREMENTS.md) and benchmark runner. 63 tests passed with no skips, including two clean self-rehearsals. Adversarial review exposed mutable receipt metadata. Updates and deletes now fail and invalid receipt digests stop reads. Expanded checks cover reordered columns, invalid UTF-8 within a record, unknown units, decimal limits, cutoff rebuilds and CLI replay. Four local Semgrep rules also checked all 19 Python files explicitly. No hosted CI assurance. No added package or service. The deterministic private MVP is ready for owner review. ML rejected. Future scope needs a new decision. All stage budgets remain engineering ceilings, with no reserve or scientific credit claimed.

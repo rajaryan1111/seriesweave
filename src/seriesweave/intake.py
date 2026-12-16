@@ -260,6 +260,10 @@ class Intake:
             received INTEGER NOT NULL CHECK(received>=0), hash TEXT NOT NULL,
             status TEXT NOT NULL CHECK(status IN ('stored','duplicate','conflict'))
         ) STRICT;
+        CREATE TRIGGER IF NOT EXISTS receipt_fixed BEFORE UPDATE ON receipts
+        BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER IF NOT EXISTS receipt_kept BEFORE DELETE ON receipts
+        BEGIN SELECT RAISE(ABORT,'immutable'); END;
         CREATE TRIGGER IF NOT EXISTS immutable BEFORE UPDATE ON editions
         BEGIN SELECT RAISE(ABORT,'immutable'); END;
         CREATE TRIGGER IF NOT EXISTS retain BEFORE DELETE ON editions

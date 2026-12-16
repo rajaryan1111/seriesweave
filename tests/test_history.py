@@ -99,3 +99,18 @@ class HistoryTests(unittest.TestCase):
         )
         graph = Graph({"part": ("East",), "overlap": ("part", "East")})
         self.assertEqual(impact(fixture("A"), b, graph)[0].status, "unresolved")
+
+    def test_rebuild_against_expected_pins_at_every_cutoff(self):
+        a, b, c = map(fixture, "ABC")
+        h = Timeline().append(a, 1).append(b, 2).notice(3).append(c, 4).withdraw(5)
+        for i, key in enumerate((None, "A", "B", "B", "C", None)):
+            current = h.asof(i)
+            if key is None:
+                self.assertIsNone(current)
+                continue
+            self.assertIsNotNone(current)
+            if current is None:
+                self.fail("lost snapshot")
+            rebuilt = fixture(key)
+            self.assertEqual(current, rebuilt)
+            self.assertEqual(impact(a, current), impact(a, rebuilt))

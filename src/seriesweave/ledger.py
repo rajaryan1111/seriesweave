@@ -134,6 +134,24 @@ class Ledger:
             and db.execute("PRAGMA foreign_key_check").fetchone() is None,
             "corrupt_store",
         )
+        seen: set[str] = set()
+        for i, (seq, key, pin, status) in enumerate(
+            db.execute("SELECT seq,id,hash,status FROM receipts ORDER BY seq"), 1
+        ):
+            require(
+                i == seq
+                and i <= 1024
+                and pin == fixture(key).digest
+                and status == ("duplicate" if key in seen else "stored"),
+                "corrupt_receipt",
+            )
+            if key not in seen:
+                require(self._intake.read(key) == fixture(key), "untrusted_edition")
+            seen.add(key)
+        require(
+            len(seen) == db.execute("SELECT count(*) FROM editions").fetchone()[0],
+            "missing_receipt",
+        )
         parent = ""
         count = delivered = 0
         rows = db.execute("""SELECT c.seq,c.edition,c.op,c.nonce,c.ticket,c.seal,a.seal,o.seal,i.seal
@@ -308,7 +326,7 @@ class Ledger:
             and dest.role == "restore"
             and dest.auth is self.auth
             and not dest.ready
-            and self.auth.allowed
+            and self.auth.allowed is True
             and self.epoch == self.auth.epoch,
             "unsafe_restore",
         )
@@ -319,7 +337,7 @@ class Ledger:
         hook("integrity")
         hook("policy")
         require(
-            self.auth.allowed
+            self.auth.allowed is True
             and self.epoch == self.auth.epoch
             and dest._verified_copy() == point,
             "closed",
