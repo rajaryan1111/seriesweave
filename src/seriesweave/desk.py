@@ -1,0 +1,266 @@
+"""Edition review against fixed sources. Decisions never publish externally."""
+
+import json
+import re
+import sqlite3
+import time
+from statistics import median
+
+from .intake import digest, require
+from .learning import encode
+from .match import Field, score, veto
+from .series import DISTRICTS, SOURCES, Release, changes, compare, read
+from .solver import sensitivity, solve
+
+
+def mappings(a: Release, b: Release):
+    labels = list(DISTRICTS)
+
+    def column(name: str, revised: bool):
+        # Grid's revised external labels collapse two districts into one description.
+        ambiguous = b.source == "grid" and revised and name in ("Bank", "Cove")
+        key = "source" + name if revised else name
+        label = (
+            "South"
+            if ambiguous
+            else "Harbor"
+            if not revised and name == "Bank" and a.schema == "v1"
+            else name
+        )
+        return Field(
+            key,
+            label,
+            unit=a.unit,
+            period="2026-H1",
+            grain="district",
+            definition=a.source,
+            identifier="" if ambiguous else name,
+        )
+
+    left = [column(n, True) for n in labels]
+    right = [column(n, False) for n in labels]
+    scores = [
+        [
+            0
+            if veto(x, y)
+            else 9000
+            if x.label == "South" and DISTRICTS[y.key] == "South"
+            else score(x, y, "cascade")
+            for y in right
+        ]
+        for x in left
+    ]
+    utility = [[s - 7000 for s in row] for row in scores]
+    optimum, options = solve(utility)
+    rows = []
+    for i, (x, choices) in enumerate(zip(left, options, strict=True)):
+        gap = sensitivity(utility, i)
+        target = gap["target"]
+        rows.append(
+            {
+                "id": labels[i],
+                "label": x.label,
+                "target": labels[target] if target is not None else None,
+                "status": "hold" if target is None else "matched",
+                "evidence": "Parent region only"
+                if not x.identifier
+                else "Stable district ID",
+                "optimal": [labels[j] if j >= 0 else None for j in choices],
+                "scores": dict(zip(labels, scores[i], strict=True)),
+                "utility": optimum,
+                "local_gap": gap["local_gap"],
+                "global_gap": gap["global_gap"],
+            }
+        )
+    return rows
+
+
+def review(source: str, edition: int):
+    require(
+        type(source) is str
+        and source in SOURCES
+        and type(edition) is int
+        and edition in (2, 3),
+        "review",
+    )
+    a, b = read(source, edition - 1), read(source, edition)
+    effects = compare(a, b)
+    mapping = mappings(a, b)
+    return {
+        "source": source,
+        "edition": edition,
+        "meta": SOURCES[source],
+        "schema": changes(a, b),
+        "mappings": mapping,
+        "effects": effects,
+        "eligible": all(x["status"] == "matched" for x in mapping)
+        and not any(x["issues"] for x in effects),
+        "history": [
+            {
+                "published": x.published,
+                "schema": x.schema,
+                "hash": x.sha,
+                "edition": i,
+                "rows": len(x.rows),
+            }
+            for i in (1, 2, 3)
+            for x in [read(source, i)]
+        ],
+    }
+
+
+def validate(data: dict):
+    require(
+        set(data) == {"source", "edition", "scope", "choice", "revision", "op"}
+        and type(data["revision"]) is int
+        and 0 <= data["revision"] < 64
+        and all(type(data[k]) is str for k in ("op", "scope", "choice"))
+        and bool(re.fullmatch("[a-zA-Z0-9_-]{1,48}", data["op"]))
+        and data["choice"] in ("approve", "reject")
+        and data["scope"] in ("edition", *DISTRICTS),
+        "request",
+    )
+    return review(data["source"], data["edition"])
+
+
+def check(data: dict, prior: list[dict], view: dict):
+    require(data["revision"] == len(prior), "stale")
+    for old in prior:
+        if (old["source"], old["edition"]) == (data["source"], data["edition"]):
+            require(old["scope"] not in ("edition", data["scope"]), "already_decided")
+            if data["scope"] == "edition" and data["choice"] == "approve":
+                require(old["choice"] != "reject", "rejected_mapping")
+    if data["choice"] == "approve":
+        if data["scope"] == "edition":
+            require(view["eligible"], "unresolved")
+        else:
+            require(
+                any(m["id"] == data["scope"] and m["target"] for m in view["mappings"]),
+                "unresolved",
+            )
+
+
+class Desk:
+    def __init__(self, db: sqlite3.Connection):
+        self.db = db
+        db.executescript("""
+        PRAGMA trusted_schema=OFF;
+        CREATE TABLE IF NOT EXISTS decisions(seq INTEGER PRIMARY KEY CHECK(seq BETWEEN 1 AND 64),
+         op TEXT UNIQUE NOT NULL,body BLOB NOT NULL CHECK(length(body)<=2048),seal TEXT NOT NULL) STRICT;
+        CREATE TABLE IF NOT EXISTS cursor_state(id INTEGER PRIMARY KEY CHECK(id=1),seq INTEGER NOT NULL,seal TEXT NOT NULL) STRICT;
+        CREATE TRIGGER IF NOT EXISTS fixed BEFORE UPDATE ON decisions BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        CREATE TRIGGER IF NOT EXISTS kept BEFORE DELETE ON decisions BEGIN SELECT RAISE(ABORT,'immutable'); END;
+        """)
+
+    def _log(self):
+        events: list[dict] = []
+        previous = ""
+        require(
+            self.db.execute("PRAGMA quick_check").fetchone() == ("ok",), "integrity"
+        )
+        for seq, op, body, seal in self.db.execute(
+            "SELECT seq,op,body,seal FROM decisions ORDER BY seq"
+        ):
+            require(
+                seq == len(events) + 1
+                and len(body) <= 2048
+                and seal == digest(previous.encode() + body),
+                "corrupt",
+            )
+            data = json.loads(body)
+            require(
+                type(data) is dict and encode(data) == body and data.get("op") == op,
+                "corrupt",
+            )
+            signed = data.pop("review", None)
+            view = validate(data)
+            require(signed == digest(encode(view)), "revision_changed")
+            check(data, events, view)
+            events.append(data)
+            previous = seal
+        require(
+            self.db.execute("SELECT seq,seal FROM cursor_state").fetchall()
+            == ([(len(events), previous)] if events else []),
+            "cursor",
+        )
+        return events, previous
+
+    def log(self):
+        with self.db:
+            self.db.execute("BEGIN")
+            return self._log()[0]
+
+    def record(self, data: dict, hook=lambda: None):
+        view = validate(data)
+        with self.db:
+            self.db.execute("BEGIN IMMEDIATE")
+            events, parent = self._log()
+            for seq, event in enumerate(events, 1):
+                if event["op"] == data["op"]:
+                    require(event == data, "conflict")
+                    return seq
+            check(data, events, view)
+            body = encode({**data, "review": digest(encode(view))})
+            seal = digest(parent.encode() + body)
+            i = len(events) + 1
+            self.db.execute(
+                "INSERT INTO decisions VALUES(?,?,?,?)", (i, data["op"], body, seal)
+            )
+            hook()
+            self.db.execute(
+                "INSERT OR REPLACE INTO cursor_state VALUES(1,?,?)", (i, seal)
+            )
+        return i
+
+    def rehearse(self):
+        events = self.log()
+
+        def interrupt():
+            raise InterruptedError
+
+        with sqlite3.connect(":memory:", isolation_level=None) as copy:
+            self.db.backup(copy)
+            restored = Desk(copy)
+            require(restored.log() == events, "backup")
+            try:
+                with copy:
+                    copy.execute("BEGIN IMMEDIATE")
+                    copy.execute("DELETE FROM cursor_state")
+                    interrupt()
+            except InterruptedError:
+                require(restored.log() == events, "rollback")
+            with sqlite3.connect(":memory:", isolation_level=None) as dest:
+                self.db.backup(dest)
+                require(Desk(dest).log() == events, "restore")
+            dest.close()
+        copy.close()
+        return {"count": len(events), "restored": True, "rollback": True}
+
+
+def benchmark():
+    rows = []
+    for name, fn in (
+        ("Transit review", lambda: review("transit", 2)),
+        ("Grid review", lambda: review("grid", 2)),
+        (
+            "50 × 50 assignment",
+            lambda: solve(
+                [[900 if i == j else 500 for j in range(50)] for i in range(50)]
+            ),
+        ),
+    ):
+        fn()
+        times = []
+        for _ in range(30):
+            start = time.perf_counter_ns()
+            fn()
+            times.append((time.perf_counter_ns() - start) / 1e6)
+        rows.append(
+            {
+                "name": name,
+                "p50": median(times),
+                "p95": sorted(times)[28],
+                "max": max(times),
+            }
+        )
+    return rows

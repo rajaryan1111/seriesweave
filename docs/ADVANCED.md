@@ -31,3 +31,7 @@ Old maximum score 6928 reproduced. New prospective validation chose pointwise lo
 ### F5
 
 Bound configuration, split hashes, scores, weights, calibration bins and per-cutoff risk to a 32,780-byte derivable artifact. Registry accepts only reviewed conventional routes. Corruption closes model inspection, records a failure and resets the simulated route. The audit is bounded to 64 events in process. No learned inference or mutable policy installation in the product. Digest trust requires trusted source code.
+
+### F6
+
+A single serialized loopback process serves a build-free interface. Google Chrome via existing Playwright verified API parity, nine views, per-field approvals, edition approval and rejection, a held ambiguity, recovery, inert metadata, a 390 px viewport and zero off-origin page requests. A missing favicon and indistinguishable ambiguous labels were corrected. The temporary store disappears on session exit. Browser same-origin checks are not local user authentication. No cloud, shared deployment or uploaded data.

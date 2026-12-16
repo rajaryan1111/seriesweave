@@ -1,0 +1,192 @@
+"""Single-user loopback review. Trusted local processes only."""
+
+import json
+import secrets
+import sqlite3
+import tempfile
+import time
+from contextlib import closing
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from typing import cast
+
+from .desk import Desk, benchmark, review
+from .intake import Fault
+from .learning import encode
+from .ledger import connect
+from .lifecycle import summary
+
+ASSETS = {
+    "/icon.svg": ("icon.svg", "image/svg+xml"),
+    "/": ("index.html", "text/html"),
+    "/desk.js": ("desk.js", "text/javascript"),
+    "/desk.css": ("desk.css", "text/css"),
+}
+
+
+class Server(HTTPServer):
+    def __init__(self, root: Path, port: int = 0):
+        super().__init__(("127.0.0.1", port), Handler)
+        self.root = root
+        self.origin = f"http://127.0.0.1:{self.server_port}"
+        self.key = secrets.token_hex(32)
+        self.last_bench = -10.0
+
+    def handle_error(self, request, client_address):
+        print("Request interrupted", flush=True)
+
+
+def pairs(items):
+    obj = dict(items)
+    if len(items) != len(obj):
+        raise Fault("duplicate")
+    return obj
+
+
+class Handler(BaseHTTPRequestHandler):
+    timeout = 3
+    server_version = "Review"
+    sys_version = ""
+
+    def log_message(self, format, *args):
+        pass
+
+    def reply(self, status: int, body: bytes, kind: str = "application/json"):
+        self.close_connection = True
+        self.send_response(status)
+        self.send_header("Content-Type", kind + "; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Connection", "close")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cross-Origin-Resource-Policy", "same-origin")
+        self.send_header(
+            "Content-Security-Policy",
+            "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        )
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def send_error(self, code, message=None, explain=None):
+        self.reply(code, encode({"error": "request_denied"}))
+
+    def valid(self):
+        s = cast(Server, self.server)
+        return (
+            self.headers.get_all("Host") == [s.origin[7:]]
+            and self.headers.get("Sec-Fetch-Site", "none") in ("none", "same-origin")
+            and len(self.headers) <= 32
+            and not self.headers.get_all("Transfer-Encoding")
+        )
+
+    def do_GET(self):
+        if not self.valid():
+            return self.send_error(403)
+        if self.path not in ASSETS:
+            return self.send_error(404)
+        name, kind = ASSETS[self.path]
+        p = Path(__file__).with_name("ui") / name
+        if p.is_symlink() or p.parent.is_symlink() or not p.is_file():
+            return self.send_error(404)
+        self.reply(
+            200,
+            p.read_bytes().replace(
+                b"SESSION_KEY", cast(Server, self.server).key.encode()
+            ),
+            kind,
+        )
+
+    def do_POST(self):
+        server = cast(Server, self.server)
+        if (
+            not self.valid()
+            or self.headers.get_all("Origin") != [server.origin]
+            or self.headers.get_all("X-Review") != [server.key]
+        ):
+            return self.send_error(403)
+        if self.headers.get_all("Content-Type") != ["application/json"]:
+            return self.send_error(415)
+        length = self.headers.get("Content-Length", "")
+        if (
+            not length.isascii()
+            or not length.isdecimal()
+            or len(length) > 4
+            or self.headers.get_all("Content-Length") != [length]
+            or int(length) > 2048
+        ):
+            return self.send_error(413)
+        if self.path not in (
+            "/api/review",
+            "/api/decision",
+            "/api/models",
+            "/api/recover",
+            "/api/benchmark",
+        ):
+            return self.send_error(404)
+        try:
+            body = self.rfile.read(int(length))
+            if len(body) != int(length):
+                raise Fault("length")
+            data = json.loads(body.decode("utf8"), object_pairs_hook=pairs)
+            if type(data) is not dict:
+                raise Fault("request")
+            with closing(connect(server.root)) as db:
+                desk = Desk(db)
+                if self.path == "/api/decision":
+                    out = {"seq": desk.record(data)}
+                elif self.path == "/api/review" and set(data) == {"source", "edition"}:
+                    out = {
+                        **review(data["source"], data["edition"]),
+                        "events": desk.log(),
+                    }
+                elif data:
+                    raise Fault("request")
+                elif self.path == "/api/models":
+                    out = summary()
+                elif self.path == "/api/recover":
+                    out = desk.rehearse()
+                elif self.path == "/api/benchmark":
+                    now = time.monotonic()
+                    if now - server.last_bench < 3:
+                        return self.send_error(429)
+                    server.last_bench = now
+                    out = benchmark()
+                else:
+                    raise Fault("request")
+            self.reply(200, encode(out))
+        except Fault as exc:
+            self.reply(
+                409
+                if str(exc)
+                in (
+                    "stale",
+                    "conflict",
+                    "already_decided",
+                    "unresolved",
+                    "rejected_mapping",
+                )
+                else 400,
+                encode({"error": str(exc)}),
+            )
+        except (ValueError, RecursionError):
+            self.send_error(400)
+        except (OSError, sqlite3.Error):
+            self.send_error(503)
+
+
+def main():
+    with (
+        tempfile.TemporaryDirectory() as folder,
+        Server(Path(folder).resolve()) as server,
+    ):
+        print(server.origin, flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()
