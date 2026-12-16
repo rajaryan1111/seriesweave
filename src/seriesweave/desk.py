@@ -135,9 +135,13 @@ def validate(data: dict, pilot_sha: str | None = None):
         and all(type(data[k]) is str for k in ("op", "scope", "choice"))
         and bool(re.fullmatch("[a-zA-Z0-9_-]{1,48}", data["op"]))
         and data["choice"] in ("approve", "reject")
-        and data["scope"] in ("edition", *DISTRICTS),
+        and (data["source"] == "lumen" or data["scope"] in ("edition", *DISTRICTS)),
         "request",
     )
+    if data["source"] == "lumen":
+        from .alignment import validate_link
+
+        return validate_link(data)
     if data["source"] == "eurostat":
         from .pilot import OUTPUT_SHA, SPECS
 
@@ -183,6 +187,11 @@ def validate(data: dict, pilot_sha: str | None = None):
 
 def check(data: dict, prior: list[dict], view: dict):
     require(data["revision"] == len(prior), "stale")
+    if data["source"] == "lumen":
+        from .alignment import check_link
+
+        check_link(data, prior)
+        return
     for old in prior:
         if (old["source"], old["edition"]) == (data["source"], data["edition"]):
             require(old["scope"] not in ("edition", data["scope"]), "already_decided")
