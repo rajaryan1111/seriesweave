@@ -14,7 +14,7 @@ A statistics or reporting analyst must explain what a number meant at the time a
 
 These are comparisons of documented functions, not assertions about missing features. In a future discovery session, ask analysts to bring a redacted example and walk through a prior correction, decision maker, timing and false alarms. Compare the existing workflow with a proposed evidence view showing original value, intended correction, actual reissue, source span, unit, remaining uncertainty and named affected outputs. Ask the analyst to identify what should not be republished. Record time, correct scope, missed consumers and willingness to repeat. Stop expansion if simple diff and review suffice.
 
-**India lead.** The 5 June 2026 MoSPI GDP note X35 distinguishes the February transition to base year 2022–23 from later Q4 information incorporated into annual estimates. This is a promising definition-versus-update case. No paired workbook, reuse clearance or independent evaluation label follows from a PDF. Eurostat X34 is a structured vintage alternative for temporal tests, not proof of historical spreadsheets. Additional World Bank, IMF, OECD, RBI and Indian portal checks remain open.
+**India lead.** The 5 June 2026 MoSPI GDP note X35 distinguishes the February transition to base year 2022–23 from later Q4 information incorporated into annual estimates. This is a promising definition-versus-update case. No paired workbook, reuse clearance or independent evaluation label follows from a PDF. Eurostat X34 is a structured vintage alternative for temporal tests, not proof of historical spreadsheets. See DATASET_ADMISSION.md for the follow-up on these routes, World Bank, IMF, OECD, RBI and Statistics Canada.
 
 ## Portfolio and curriculum
 
