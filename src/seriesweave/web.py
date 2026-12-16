@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import cast
 
 from .desk import Desk, benchmark, review
-from .intake import Fault, digest
+from .intake import Fault, digest, require
 from .learning import encode
 from .ledger import connect
 from .lifecycle import summary
@@ -152,6 +152,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/decision",
             "/api/models",
             "/api/pilot",
+            "/api/classification",
             "/api/recover",
             "/api/benchmark",
         ):
@@ -189,6 +190,14 @@ class Handler(BaseHTTPRequestHandler):
                         "events": desk.log(),
                         "recovery": server.recovery,
                     }
+                elif self.path == "/api/classification":
+                    from .alignment import snapshot
+
+                    require(
+                        not data or (set(data) == {"at"} and type(data["at"]) is int),
+                        "request",
+                    )
+                    out = snapshot(desk.log(), data.get("at"))
                 elif data:
                     raise Fault("request")
                 elif self.path == "/api/pilot":

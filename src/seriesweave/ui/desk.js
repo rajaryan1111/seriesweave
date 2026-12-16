@@ -14,6 +14,7 @@ const sections = [
   "Model lab",
   "Benchmarks",
   "Eurostat pilot",
+  "Classification",
 ];
 const icons = [
   "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
@@ -26,6 +27,7 @@ const icons = [
   "M9 3h6M10 3v7L3 20h18L14 10V3M8 14h8",
   "M4 20V9h3v11zM11 20V4h3v16zM18 20V12h3v8z",
   "M2 9L12 3L22 9ZM4 20H20M6 10V18M12 10V18M18 10V18",
+  "M3 6h4v4H3zM17 3h4v4h-4zM17 16h4v4h-4zM7 8Q12 8 17 5M7 8Q12 8 17 18",
 ];
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
 const esc = (x) =>
@@ -114,16 +116,23 @@ function failure(err) {
   );
   box.focus();
 }
-async function load() {
+async function load(prefix = null) {
   const id = ++request;
   menu();
-  $(".filters").hidden = section === 9;
-  document.body.classList.toggle("piloting", section === 9);
+  $(".filters").hidden = section >= 9;
+  document.body.classList.toggle("piloting", section >= 9);
   $(".foot p").textContent = section === 9 ? "Private development" : "Fictional data · Private";
   message.textContent = "";
   box.setAttribute("aria-busy", "true");
   box.innerHTML = "<h2>Loading workspace…</h2>";
   try {
+    if (section === 10) {
+      const record = await api("classification", prefix === null ? {} : { at: prefix });
+      if (id !== request) return;
+      atlas = record;
+      render();
+      return;
+    }
     if (section === 9) {
       const record = await api("pilot");
       if (id !== request) return;
@@ -624,7 +633,88 @@ function pilotPanel() {
     `<p class="credit">Source <a href="https://ec.europa.eu/eurostat/databrowser/view/EI_NA_Q_VTG/default/table" rel="noopener noreferrer" target="_blank">Eurostat ei_na_q_vtg</a> · DOI 10.2908/ei_na_q_vtg · accessed 2026-12-16. SeriesWeave filtered and compared these vintages. Eurostat is not responsible for these modifications or conclusions.</p>`
   );
 }
+let atlas,
+  leaf = "05",
+  link;
+function register() {
+  const a = atlas,
+    old = a.old.filter((n) => n.parent),
+    next = a.new.filter((n) => n.parent);
+  const current = old.find((n) => n.code === leaf);
+  const choices = a.rows.filter((r) => r.source === leaf);
+  const visible = a.rows.filter((r) => ["tie", "approve", "proposed"].includes(r.state));
+  const paths = visible
+    .map((r) => {
+      const y = old.findIndex((n) => n.code === r.source) * 48 + 24;
+      const z = next.findIndex((n) => n.code === r.target) * 48 + 24;
+      return `<path class="${esc(r.state)}" d="M0 ${y} C52 ${y} 48 ${z} 100 ${z}"/>`;
+    })
+    .join("");
+  const replay = a.latest !== a.revision;
+  const tree = (nodes) =>
+    nodes
+      .filter((n) => !n.parent)
+      .map(
+        (g) =>
+          `<li>${esc(g.title)}<ul>${nodes
+            .filter((n) => n.parent === g.code)
+            .map((n) => `<li>${esc(n.code)} · ${esc(n.title)} (≤${Number(n.capacity)})</li>`)
+            .join("")}</ul></li>`,
+      )
+      .join("");
+  const map = `<div class="weave"><div>${old.map((n) => btn("leaf", esc(n.code + " " + n.title), n.code === leaf ? "primary" : "", n.code)).join("")}</div>
+ <svg viewBox="0 0 100 ${next.length * 48}" preserveAspectRatio="none" role="img" aria-label="Proposed links and unresolved ties">${paths}</svg>
+ <div>${next.map((n) => `<div class="${visible.some((r) => r.target === n.code && r.source === leaf) ? "trace" : ""}">${esc(n.code)} ${esc(n.title)}</div>`).join("")}</div></div>`;
+  const held = choices.some((r) => r.state === "tie");
+  const ranks = choices
+    .map(
+      (
+        r,
+      ) => `<div class="rank"><div class="row"><b>${esc(next.find((n) => n.code === r.target).title)}</b>${badge(r.state)}</div>
+ <div class="row"><span>${fmt(r.scores.blend)} bp · Δ ${fmt(r.loss)}</span>${btn("inspect", "Inspect " + esc(r.target), "link", r.id)}</div></div>`,
+    )
+    .join("");
+  return (
+    `<div class="row title"><div><h1>Lumen craft register</h1><p>Synthetic classification · Edition 1 → 2 · No learned scores</p></div>
+ <div class="actions">${badge((replay ? "Read-only replay · " : "Revision ") + a.revision)}${a.revision ? btn("prefix", "Previous step", "", a.revision - 1) : ""}${replay ? btn("prefix", "Next step", "", a.revision + 1) : ""}${a.latest ? btn("prefix", replay ? "Latest graph" : "Original graph", "", replay ? a.latest : 0) : ""}</div></div>` +
+    `<div class="split">${card("Correspondence graph", map + pad('<div class="legend">Solid · proposal or approval &nbsp; Dashed · tied &nbsp; Blank · unmatched</div><p>One branch to several shows a split. Converging branches show a merge.</p>'), "E1 → E2")}
+ ${card("Ranked links", `<div class="rankhead">${esc(leaf)} · ${esc(current.title)}<br><strong>${held ? "Review required · equal optima" : "Human confirmation only"}</strong></div>` + ranks)}</div>` +
+    card(
+      "Hierarchy & evidence",
+      pad(`<details><summary>Explore both trees and link limits</summary><div class="trees"><ul>Edition 1${tree(a.old)}</ul><ul>Edition 2${tree(a.new)}</ul></div></details>
+ <p>${esc(a.version)} · compatible parent groups only · cut ${fmt(a.cut)} bp · objective ${fmt(a.value)} bp</p>
+ <p>Δ is the objective loss from reversing a link. Zero means ambiguity. Similarity scores have no probability calibration.</p>
+ <code>${esc(a.view)}</code>`),
+      btn("nav", "Log & recovery", "link", 6),
+    )
+  );
+}
+function inspect(id) {
+  const r = atlas.rows.find((x) => x.id === id);
+  const desc = (list, k) => {
+    const n = list.find((x) => x.code === k);
+    return esc(n.title + " · " + (n.note || "No extra note"));
+  };
+  link = id;
+  const editable = atlas.latest === atlas.revision && ["proposed", "tie", "alternative"].includes(r.state);
+  show(
+    "Link " + r.source + " → " + r.target,
+    line("Original", desc(atlas.old, r.source)) +
+      line("Revised", desc(atlas.new, r.target)) +
+      Object.entries(r.scores)
+        .map(([k, v]) => line(k, fmt(v) + " bp"))
+        .join("") +
+      "<p>Blend uses 45% token overlap, 35% TF-IDF and 20% edit similarity. Tool notes are reviewer-only. A decision fixes this pair for the session.</p>",
+    editable
+      ? btn("align", "Reject link", "deny", "reject") + btn("align", "Approve link", "primary", "approve")
+      : "",
+  );
+}
 function render() {
+  if (section === 10) {
+    box.innerHTML = register();
+    return;
+  }
   if (section === 9) {
     box.innerHTML = pilotPanel();
     return;
@@ -746,14 +836,40 @@ document.addEventListener("click", async (e) => {
       btn("pilot-save", "Flag inconsistency", "deny", "reject") +
         btn("pilot-save", "Confirm lineage", "primary", "approve"),
     );
-  if (!["commit", "recover", "measure", "pilot-save"].includes(act)) return;
+  if (act === "leaf") {
+    leaf = value;
+    render();
+    $(".weave .primary").focus();
+  }
+  if (act === "inspect") inspect(value);
+  if (act === "prefix") {
+    await load(Number(value));
+    box.focus();
+  }
+  if (!["align", "commit", "recover", "measure", "pilot-save"].includes(act)) return;
   busy = true;
   for (const field of document.querySelectorAll(".filters select")) field.disabled = true;
   button.disabled = true;
   if (modal.open) modal.close();
   message.textContent = "Working…";
   try {
-    if (act === "pilot-save") {
+    if (act === "align") {
+      await api("decision", {
+        source: "lumen",
+        edition: 2,
+        scope: link,
+        choice: value,
+        op: crypto.randomUUID(),
+        revision: atlas.revision,
+        feedback: {
+          version: 1,
+          view: atlas.view,
+          reason: value === "approve" ? "identity" : "inconsistent",
+        },
+      });
+      await load();
+      box.focus();
+    } else if (act === "pilot-save") {
       await api("decision", {
         source: "eurostat",
         edition: pilot.evidence.series.dates[1],
