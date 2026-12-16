@@ -7,13 +7,23 @@ const assert = require("node:assert/strict");
 const output = process.argv[2];
 
 async function run() {
-  const server = spawn("python3", ["-E", "-B", "-S", "-m", "seriesweave.web"], {
-    cwd: path.resolve(__dirname, "../src"),
-    stdio: ["ignore", "pipe", "inherit"],
-  });
+  const pilot = process.env.SERIESWEAVE_PILOT;
+  const server = spawn(
+    "python3",
+    ["-E", "-B", "-S", "-m", "seriesweave.web", ...(pilot ? ["--pilot", pilot] : [])],
+    {
+      cwd: path.resolve(__dirname, "../src"),
+      stdio: ["ignore", "pipe", "inherit"],
+    },
+  );
   let browser;
   try {
-    const [buffer] = await once(server.stdout, "data", { signal: AbortSignal.timeout(10000) });
+    const [buffer] = await Promise.race([
+      once(server.stdout, "data", { signal: AbortSignal.timeout(10000) }),
+      once(server, "exit").then(() => {
+        throw Error("Server exited before printing a loopback URL");
+      }),
+    ]);
     const url = buffer.toString().trim();
     assert.match(url, /^http:\/\/127\.0\.0\.1:\d+$/);
     browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -36,7 +46,11 @@ async function run() {
     const click = async (name) => button(name).click();
     const has = async (text) => page.getByText(text, { exact: false }).first().waitFor();
     const snap = async (name) => {
-      if (output) await page.screenshot({ path: path.join(output, name + ".png"), fullPage: true });
+      if (output)
+        await page.screenshot({
+          path: path.join(output, name + ".png"),
+          fullPage: !["eurostat", "receipts", "controls", "pilot-mobile", "models"].includes(name),
+        });
     };
     const response = page.waitForResponse(url + "/api/review");
     await page.goto(url);
@@ -119,7 +133,54 @@ async function run() {
     await click("Run benchmark");
     await has("Transit review");
     await snap("benchmarks");
+    const gotPilot = page.waitForResponse(url + "/api/pilot");
+    await click("Eurostat pilot");
+    const receipt = await (await gotPilot).json();
+    if (pilot) {
+      const series = receipt.evidence.series;
+      await has("EU quarterly GDP");
+      assert.equal(series.rows.length, 22);
+      assert.equal(await page.locator("#content tbody [data-act=pilot-proof]").count(), 22);
+      assert.equal(series.revised, 0);
+      assert.equal(receipt.evidence.gate.fit_allowed, false);
+      assert.equal(await page.locator(".filters").isVisible(), false);
+      await snap("eurostat");
+      await click(series.rows[0].quarter + " ↗");
+      await has(series.hashes[1]);
+      assert((await page.locator("#modal").innerText()).includes(series.rows[0].before));
+      await snap("receipts");
+      await page.keyboard.press("Escape");
+      await click("Revised only");
+      await has("No revised quarters");
+      await click("All quarters");
+      await page.getByText("Metadata and control results").click();
+      await has("Without period");
+      await page
+        .getByText("Metadata and control results")
+        .evaluate((e) => e.scrollIntoView({ block: "start" }));
+      await snap("controls");
+      await click("Review comparison");
+      await click("Confirm lineage");
+      await page.locator("#content .title .approve").waitFor();
+      await click("Activity log");
+      await has("v1 · lineage");
+      await click("Test recovery");
+      await has("4 decisions restored");
+      await snap("pilot-log");
+      await click("Eurostat pilot");
+      await has("EU quarterly GDP");
+    } else {
+      await has("Private receipts unavailable");
+      assert.equal(receipt.evidence, null);
+    }
     await page.setViewportSize({ width: 390, height: 844 });
+    if (pilot) {
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await page
+        .locator(".nav.active")
+        .evaluate((e) => e.scrollIntoView({ inline: "nearest", block: "nearest" }));
+      await snap("pilot-mobile");
+    }
     await click("Overview");
     await has("Energy revisions");
     await has("Missing or suppressed");
@@ -164,6 +225,9 @@ async function run() {
     console.log(
       "Browser passed",
       browser.version(),
+      pilot
+        ? "· Eurostat receipt parity, filters, provenance, review, restore, mobile"
+        : "· pilot unavailable as expected",
       "· API parity, timeline, graph, pin, approval, hold, rejection, recovery, model reports, timings, mobile width, inert metadata and no off-origin page requests",
     );
   } finally {

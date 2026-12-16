@@ -13,6 +13,7 @@ const sections = [
   "Activity log",
   "Model lab",
   "Benchmarks",
+  "Eurostat pilot",
 ];
 const icons = [
   "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
@@ -24,6 +25,7 @@ const icons = [
   "M3 12h5l3-9 3 18 3-9h4",
   "M9 3h6M10 3v7L3 20h18L14 10V3M8 14h8",
   "M4 20V9h3v11zM11 20V4h3v16zM18 20V12h3v8z",
+  "M2 9L12 3L22 9ZM4 20H20M6 10V18M12 10V18M18 10V18",
 ];
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
 const esc = (x) =>
@@ -62,7 +64,9 @@ let data,
   focusNode = "Elm",
   pending,
   request = 0;
-let busy = false;
+let busy = false,
+  pilot,
+  revisions = false;
 const selection = () => ({ source: $("#source").value, edition: Number($("#edition").value) });
 const period = () => "2026-0" + (month + 1);
 const current = () => data.effects.filter((e) => e.period === period());
@@ -113,10 +117,20 @@ function failure(err) {
 async function load() {
   const id = ++request;
   menu();
+  $(".filters").hidden = section === 9;
+  document.body.classList.toggle("piloting", section === 9);
+  $(".foot p").textContent = section === 9 ? "Private development" : "Fictional data · Private";
   message.textContent = "";
   box.setAttribute("aria-busy", "true");
   box.innerHTML = "<h2>Loading workspace…</h2>";
   try {
+    if (section === 9) {
+      const record = await api("pilot");
+      if (id !== request) return;
+      pilot = record;
+      render();
+      return;
+    }
     const record = await api("review", selection());
     const lab = section === 7 ? await api("models") : null;
     if (id !== request) return;
@@ -461,7 +475,7 @@ function page() {
                 data.events.map((d, i) => [
                   i + 1,
                   esc(d.source),
-                  "E" + Number(d.edition),
+                  d.source === "eurostat" ? esc(d.edition) : "E" + Number(d.edition),
                   esc(d.scope),
                   badge(d.choice),
                   d.feedback
@@ -509,7 +523,112 @@ function page() {
       );
   }
 }
+function vintagePlot(rows) {
+  const values = rows
+    .flatMap((r) => [r.before, r.after])
+    .filter((x) => x != null)
+    .map(Number);
+  if (!values.length) return pad("No observed values.");
+  const min = Math.min(...values),
+    max = Math.max(...values);
+  const x = (i) => 85 + (i * 620) / (rows.length - 1),
+    y = (v) => 184 - (146 * (Number(v) - min)) / (max - min || 1);
+  const tick = (v) =>
+    `<text class="axis" x="76" text-anchor="end" y="${y(v) + 4}">${fmt(v / 1000)}</text><path stroke="#e2e9f1" d="M85 ${y(v)}H710"/>`;
+  const track = (key, color) =>
+    rows
+      .map((r, i) => {
+        if (r[key] == null) return "";
+        const path =
+          i && rows[i - 1][key] != null
+            ? `<path d="M${x(i - 1)} ${y(rows[i - 1][key])} L${x(i)} ${y(r[key])}" stroke="${color}" stroke-width="${key === "after" ? 2 : 5}"/>`
+            : "";
+        return (
+          path +
+          `<circle cx="${x(i)}" cy="${y(r[key])}" r="${key === "after" ? 3 : 5}" fill="${color}"><title>${esc(r.quarter)} · ${esc(r[key])} million euro</title></circle>`
+        );
+      })
+      .join("");
+  return `<div class="pad"><div class="legend"><span><i class="dot"></i>Earlier</span><span><i class="dot new"></i>Later</span>€ billion · 2005 volumes</div>
+ <svg viewBox="0 0 740 226" role="img" aria-label="Quarterly GDP in billions of euro. Coincident lines indicate equal values. Exact values follow in the table.">
+ ${[0, 0.25, 0.5, 0.75, 1].map((f) => tick(min + f * (max - min))).join("")}
+ ${track("before", "#a99ded")}${track("after", "#087967")}
+ ${rows.map((r, i) => (i % 4 ? "" : `<text class="axis" x="${x(i)}" y="212" text-anchor="middle">${esc(r.quarter)}</text>`)).join("")}
+ </svg><p>Lines overlap where estimates agree. Only quarters shared by both vintages are shown.</p></div>`;
+}
+function sourceProof(i) {
+  const { series: s } = pilot.evidence,
+    r = s.rows[i];
+  show(
+    "Quarter · " + r.quarter,
+    line("Match rule", "Exact series and quarter") +
+      line("Coordinates", esc([s.geo, s.frequency, s.adjustment, s.unit].join(" · "))) +
+      s.dates
+        .map(
+          (date, j) =>
+            `<h3>${esc(date)}</h3>${line("Million euro", esc(j ? r.after : r.before))}${line("Observation flag", esc(r.flags[j] ?? "None reported"))}${line("JSON pointer", esc(r.pointers[j] ?? "Absent"))}${line("Received", esc(s.received[j]))}<code>${esc(s.hashes[j])}</code>`,
+        )
+        .join("") +
+      "<p>SHA-256 covers each original receipt. Coordinate continuity alone cannot prove semantic continuity.</p>",
+  );
+}
+function pilotPanel() {
+  const evidence = pilot.evidence;
+  if (!evidence)
+    return (
+      "<h1>Eurostat pilot</h1>" +
+      card(
+        "Private receipts unavailable",
+        pad(
+          "The demo is running without the two verified local files. See the private run guide. No observations were fetched.",
+        ),
+      )
+    );
+  const { series: s, comparison: c, gate } = evidence;
+  const old = pilot.events.find((e) => e.source === "eurostat");
+  const filtered = s.rows.map((r, i) => [r, i]).filter(([r]) => !revisions || r.status === "revised");
+  const action = old
+    ? `<span class="badge ${old.choice === "approve" ? "approve" : "reject"}">${old.choice === "approve" ? "Lineage checked" : "Flagged"}</span>`
+    : btn("pilot-review", "Review comparison", "primary");
+  return (
+    `<div class="row title"><div><h1>EU quarterly GDP</h1><p>Eurostat · ${s.dates.map(esc).join(" → ")} · SCA</p></div><div class="actions">${action}</div></div>
+ <div class="stats">${stat("Quarters", fmt(s.rows.length), "Common window")}${stat("Revised", fmt(s.revised), "Exact decimal change")}${stat("Missing", fmt(s.missing), "Either vintage")}${stat("Residuals", fmt(gate.headroom), "After coordinate match")}</div>` +
+    `<div class="pilotgrid">${card("Vintage comparison", vintagePlot(s.rows), badge("verified"))}${card("Mapping evidence", pad(line("Pairs checked", fmt(c.candidate_pairs)) + line("Period conflicts", fmt(c.excluded)) + line("Unique matches", fmt(c.controls.coordinate.correct)) + line("ML training", gate.fit_allowed ? "Eligible" : "Blocked") + "<p>One series. Quarter resolves each identity. No independent semantic labels.</p>"))}</div>` +
+    card(
+      "Published coordinates",
+      pad(`<details><summary>Metadata and control results</summary>
+ ${line("Geography", esc(s.dimensions[0].geo))}${line("Unit", esc(s.dimensions[0].unit))}${line("Adjustment", esc(s.dimensions[0].s_adj))}${line("Dataset updated", esc(s.updated))}
+ ${line("Non-vintage label changes", fmt(s.label_changes.length))}
+ ${table(
+   ["Control", "Matched", "Held"],
+   Object.entries(c.controls).map(([n, m]) => [esc(n), fmt(m.correct), fmt(m.held)]),
+ )}
+ <p>Without period, the label-only control holds ${fmt(c.without_period.lexical.held)} rows. This is a deliberate ablation. No dependency graph or semantic ground truth is supplied.</p></details>`),
+    ) +
+    card(
+      "GDP · million euro",
+      filtered.length
+        ? table(
+            ["Quarter", "Earlier", "Later", "Difference", "Result"],
+            filtered.map(([r, i]) => [
+              btn("pilot-proof", r.quarter + " ↗", "link", i),
+              esc(r.before ?? "—"),
+              esc(r.after ?? "—"),
+              esc(r.delta ?? "—"),
+              badge(r.status),
+            ]),
+          )
+        : pad("No revised quarters in the common window."),
+      btn("pilot-filter", revisions ? "All quarters" : "Revised only"),
+    ) +
+    `<p class="credit">Source <a href="https://ec.europa.eu/eurostat/databrowser/view/EI_NA_Q_VTG/default/table" rel="noopener noreferrer" target="_blank">Eurostat ei_na_q_vtg</a> · DOI 10.2908/ei_na_q_vtg · accessed 2026-12-16. SeriesWeave filtered and compared these vintages. Eurostat is not responsible for these modifications or conclusions.</p>`
+  );
+}
 function render() {
+  if (section === 9) {
+    box.innerHTML = pilotPanel();
+    return;
+  }
   const status = decided("edition")?.choice || (!canAccept() ? "hold" : "pending");
   const title = section === 0 ? data.meta[1] + " revisions" : sections[section];
   box.innerHTML =
@@ -614,14 +733,43 @@ document.addEventListener("click", async (e) => {
     await load();
   }
   if (act === "reload") await load();
-  if (!["commit", "recover", "measure"].includes(act)) return;
+  if (act === "pilot-proof") sourceProof(Number(value));
+  if (act === "pilot-filter") {
+    revisions = !revisions;
+    render();
+    $('[data-act="pilot-filter"]').focus();
+  }
+  if (act === "pilot-review")
+    show(
+      "Review comparison",
+      "<p>Record a session-only lineage check or flag inconsistent evidence. This cannot publish, train a model or establish independent validation.</p>",
+      btn("pilot-save", "Flag inconsistency", "deny", "reject") +
+        btn("pilot-save", "Confirm lineage", "primary", "approve"),
+    );
+  if (!["commit", "recover", "measure", "pilot-save"].includes(act)) return;
   busy = true;
   for (const field of document.querySelectorAll(".filters select")) field.disabled = true;
   button.disabled = true;
   if (modal.open) modal.close();
   message.textContent = "Working…";
   try {
-    if (act === "commit") {
+    if (act === "pilot-save") {
+      await api("decision", {
+        source: "eurostat",
+        edition: pilot.evidence.series.dates[1],
+        scope: "edition",
+        choice: value,
+        op: crypto.randomUUID(),
+        revision: pilot.events.length,
+        feedback: {
+          version: 1,
+          reason: value === "approve" ? "lineage" : "inconsistent",
+          view: pilot.evidence.sha,
+        },
+      });
+      await load();
+      box.focus();
+    } else if (act === "commit") {
       await api("decision", {
         source: data.source,
         edition: data.edition,

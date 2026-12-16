@@ -3,6 +3,7 @@
 import json
 import secrets
 import sqlite3
+import sys
 import tempfile
 import time
 from contextlib import closing
@@ -25,7 +26,22 @@ ASSETS = {
 
 
 class Server(HTTPServer):
-    def __init__(self, root: Path, port: int = 0):
+    def __init__(self, root: Path, port: int = 0, *, pilot_dir: Path | None = None):
+        self.pilot = None
+        self.pilot_sha = None
+        if pilot_dir is not None:
+            from .controls import controls, eligibility
+            from .pilot import isolated
+
+            raw = isolated(pilot_dir)
+            self.pilot_sha = digest(raw)
+            comparison = controls(raw)
+            self.pilot = {
+                "series": json.loads(raw),
+                "comparison": comparison,
+                "gate": eligibility(comparison),
+                "sha": self.pilot_sha,
+            }
         super().__init__(("127.0.0.1", port), Handler)
         self.root = root
         self.origin = f"http://127.0.0.1:{self.server_port}"
@@ -33,7 +49,7 @@ class Server(HTTPServer):
         self.last_bench = -10.0
         self.file = root / "live.db"
         with closing(connect(root)) as db:
-            self.witness = Desk(db).checkpoint()
+            self.witness = Desk(db, pilot_sha=self.pilot_sha).checkpoint()
             self.identity = self.file.stat()
         self.recovery: list[dict] = []
 
@@ -135,6 +151,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/review",
             "/api/decision",
             "/api/models",
+            "/api/pilot",
             "/api/recover",
             "/api/benchmark",
         ):
@@ -154,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
             ):
                 return self.send_error(503)
             with closing(connect(server.root)) as db:
-                desk = Desk(db)
+                desk = Desk(db, pilot_sha=server.pilot_sha)
                 try:
                     current = desk.checkpoint()
                 except (Fault, ValueError, RecursionError):
@@ -174,6 +191,8 @@ class Handler(BaseHTTPRequestHandler):
                     }
                 elif data:
                     raise Fault("request")
+                elif self.path == "/api/pilot":
+                    out = {"evidence": server.pilot, "events": desk.log()}
                 elif self.path == "/api/models":
                     out = summary()
                 elif self.path == "/api/recover":
@@ -210,9 +229,19 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    args = sys.argv[1:]
+    if args and (len(args) != 2 or args[0] != "--pilot"):
+        raise SystemExit("Expected --pilot and an absolute private directory")
+    try:
+        serve(Path(args[1]) if args else None)
+    except (OSError, Fault):
+        raise SystemExit("Cannot verify local session. Service stopped.") from None
+
+
+def serve(pilot_dir: Path | None):
     with (
         tempfile.TemporaryDirectory() as folder,
-        Server(Path(folder).resolve()) as server,
+        Server(Path(folder).resolve(), pilot_dir=pilot_dir) as server,
     ):
         print(server.origin, flush=True)
         try:

@@ -126,7 +126,7 @@ def view_seal(view: dict, data: dict) -> str:
     return digest(encode(view))
 
 
-def validate(data: dict):
+def validate(data: dict, pilot_sha: str | None = None):
     require(
         set(data) - {"feedback"}
         == {"source", "edition", "scope", "choice", "revision", "op"}
@@ -138,6 +138,28 @@ def validate(data: dict):
         and data["scope"] in ("edition", *DISTRICTS),
         "request",
     )
+    if data["source"] == "eurostat":
+        from .pilot import OUTPUT_SHA, SPECS
+
+        feedback = data.get("feedback")
+        require(
+            pilot_sha == OUTPUT_SHA
+            and data["edition"] == SPECS[-1].vintage
+            and data["scope"] == "edition"
+            and type(feedback) is dict
+            and set(feedback) == {"view", "reason", "version"}
+            and type(feedback["version"]) is int
+            and feedback["version"] == 1
+            and feedback["view"] == OUTPUT_SHA
+            and feedback["reason"]
+            == ("lineage" if data["choice"] == "approve" else "inconsistent"),
+            "pilot_review",
+        )
+        return {
+            "eligible": True,
+            "report": OUTPUT_SHA,
+            "purpose": "private_coordinate_review",
+        }
     view = review(data["source"], data["edition"])
     if "feedback" in data:
         f = data["feedback"]
@@ -177,8 +199,9 @@ def check(data: dict, prior: list[dict], view: dict):
 
 
 class Desk:
-    def __init__(self, db: sqlite3.Connection):
+    def __init__(self, db: sqlite3.Connection, *, pilot_sha: str | None = None):
         self.db = db
+        self.pilot_sha = pilot_sha
         db.executescript("""
         PRAGMA trusted_schema=OFF;
         CREATE TABLE IF NOT EXISTS decisions(seq INTEGER PRIMARY KEY CHECK(seq BETWEEN 1 AND 64),
@@ -209,7 +232,7 @@ class Desk:
                 "corrupt",
             )
             signed = data.pop("review", None)
-            view = validate(data)
+            view = validate(data, self.pilot_sha)
             require(signed == view_seal(view, data), "revision_changed")
             check(data, events, view)
             events.append(data)
@@ -233,7 +256,7 @@ class Desk:
             return self._log()[0]
 
     def record(self, data: dict, hook=lambda: None):
-        view = validate(data)
+        view = validate(data, self.pilot_sha)
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             events, parent = self._log()
@@ -262,7 +285,7 @@ class Desk:
 
         with closing(sqlite3.connect(":memory:", isolation_level=None)) as copy:
             self.db.backup(copy)
-            restored = Desk(copy)
+            restored = Desk(copy, pilot_sha=self.pilot_sha)
             require(restored.log() == events, "backup")
             try:
                 with copy:
@@ -273,7 +296,7 @@ class Desk:
                 require(restored.log() == events, "rollback")
             with closing(sqlite3.connect(":memory:", isolation_level=None)) as dest:
                 copy.backup(dest)
-                require(Desk(dest).log() == events, "restore")
+                require(Desk(dest, pilot_sha=self.pilot_sha).log() == events, "restore")
         return {"count": len(events), "restored": True, "rollback": True}
 
 

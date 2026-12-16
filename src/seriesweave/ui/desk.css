@@ -718,3 +718,47 @@ dialog th {
     min-width: 0;
   }
 }
+.filters[hidden] {
+  display: none;
+}
+.pilotgrid {
+  display: grid;
+  grid-template-columns: 1.9fr minmax(286px, 1fr);
+  gap: 18px;
+}
+.pilotgrid svg {
+  display: block;
+  width: 100%;
+  max-height: 255px;
+}
+.credit {
+  font-size: 13px;
+  max-width: 85ch;
+}
+.credit a {
+  color: #006e61;
+}
+dialog h3 {
+  margin-top: 16px;
+}
+@media (max-width: 1090px) {
+  .pilotgrid {
+    display: block;
+  }
+}
+@media (max-width: 600px) {
+  .pilotgrid svg .axis {
+    font-size: 19px;
+  }
+}
+@media (max-width: 820px) {
+  .piloting header {
+    display: none;
+  }
+}
+.piloting summary {
+  scroll-margin-top: 90px;
+}
+.piloting .credit {
+  margin-bottom: 12px;
+}
