@@ -2,7 +2,7 @@
 
 **A private workbench for reviewing revised statistics.** A monthly network total still reads 5,986. Two of its districts changed by 120 trips in opposite directions. See which reports were affected, inspect the source rows and decide whether an edition is safe to accept.
 
-This is a local engineering demonstration on original fictional releases. Real inputs, public use, deployment and scientific evaluation remain closed. Deterministic reconciliation is active. Both learned challengers failed qualification.
+This is a local engineering demonstration on original fictional releases. Real inputs, public use, deployment and scientific evaluation remain closed. Deterministic reconciliation is active. All five learned challengers across E6, F3 and G3–G4 remain rejected. In the latest 96 synthetic decisions, a frequency lookup matched both replacements with 62 correct and zero wrong. See the [qualification verdict and five-minute tour](docs/G8.md).
 
 ## Run the workbench
 
@@ -19,7 +19,7 @@ Open the printed `http://127.0.0.1:<port>` in a local browser. Keep Terminal ope
 | Try this | What to verify |
 | --- | --- |
 | Halcyon Transit · E1 → E2 · Jun | Elm +120, Bank −120, network unchanged. Change month or chart series. Inspect a source hash and row offsets. |
-| Schema changes and Field mappings | Inspect versioned area aliases, compatibility, score and global gap. Approve Elm, then review and approve the edition. |
+| Schema changes and Field mappings | Inspect versioned area aliases, compatibility, score and global gap. Open Elm, select identity verified and approve. Review the edition with the source-checked reason. |
 | Impact graph and History & replay | Follow the network to districts. Replay E3 and inspect the new total. |
 | Arden Grid · E1 → E2 | Open either South mapping. Two optimal alternatives and incomplete evidence block approval. Record a rejection. |
 | Activity log | Rehearse an interrupted write and verify the restored decision count. |
@@ -37,11 +37,14 @@ Open the printed `http://127.0.0.1:<port>` in a local browser. Keep Terminal ope
 
 ## Verification and design
 
+- [Authorization and limits](docs/GATES.md), [failure analysis](docs/G1.md), [public documentation review and pending admission request](docs/G2.md)
+- [Residual protocol](docs/G3.md), [linear results](docs/G3-results.md), [neural checks](docs/G4.md), [optimizer comparison](docs/G5.md)
+- [Feedback and API changes](docs/G6.md), [local CI and M3 measurements](docs/G7.md)
 - [Architecture, storage, mathematical details and API](docs/WORKBENCH.md)
 - [F1–F8 decisions, checks and restrictions](docs/ADVANCED.md)
-- [New engineering comparison protocol](docs/F3.md) and [measured outcomes](docs/QUALIFICATION.md)
+- [Earlier engineering comparison protocol](docs/F3.md) and [measured outcomes](docs/QUALIFICATION.md)
 - [Original CLI contract](docs/MVP.md), [original comparison](docs/E6-CONTRACT.md) and [prior measurements](docs/MEASUREMENTS.md)
 
 `tests/check.py` uses only the standard library. For the complete local gate with existing developer tools run `bash tests/local-ci.sh`. Add `--browser` with a resolvable Playwright Node package and local Chrome. [Verification instructions](docs/WORKBENCH.md#reproduction) explain the environment and limits. There is no hosted CI claim.
 
-This work extends the private MVP on `engineering/advanced-flagship`. The engineering mandate is narrower than the future research and production roadmap. All historical evidence and the previous MVP remain at their original checkpoints. The project [license](LICENSE) grants no distribution rights.
+Branch `engineering/ai-qualification` extends the private workbench from `engineering/advanced-flagship`. The engineering mandate is narrower than the future research and production roadmap. All historical evidence and the previous MVP remain at their original checkpoints. The project [license](LICENSE) grants no distribution rights.
