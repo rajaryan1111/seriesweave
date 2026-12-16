@@ -164,7 +164,10 @@ def reconcile(
     rank_only: bool = False,
 ) -> list[Decision]:
     """Scores and cutoff are integer basis points, not calibrated probabilities."""
-    require(route in conventional and 0 <= cutoff <= 10000, "invalid_policy")
+    require(
+        route in conventional and type(cutoff) is int and 0 <= cutoff <= 10000,
+        "invalid_policy",
+    )
     src, dst = _ordered(sources), _ordered(targets)
     weights = []
     evidence = []

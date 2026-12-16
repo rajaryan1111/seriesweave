@@ -82,6 +82,7 @@ class Snapshot:
     digest: str
 
     def legacy(self) -> Edition:
+        require(decode(self.raw) == self, "invalid_evidence")
         require(
             self.period == "2026-01"
             and self.measure == "orders"

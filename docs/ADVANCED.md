@@ -1,0 +1,17 @@
+# Private advanced engineering mandate
+
+The owner supplied F1–F8 after the initial MVP verification. Base a57dd4c2df85981a24eb7a4cfb911a99d0ef4d92. Original 63 regressions, walkthrough and E6 comparison reproduced. Branch engineering/advanced-flagship. This mandate extends only the following private engineering provisions.
+
+- O03 and O11 permit authored fictional statistical publishers, synthetic fit and engineering evaluation. No real inputs, prior external sources, sealed data or publication.
+- O04–O05 and O10 remain scientifically closed. No claim of independent evaluation or preregistration. O06–O08 permit conventional controls and new prospective engineering comparisons with no assisted answers. The old evaluation remains exposed and rejected.
+- O09 and O17 permit serial CPU jobs on native M3 8 GB. Stop on a violated charter input ceiling, swap growth over 1 GiB, sustained red pressure, 3 GiB process tree or under 15 GiB free. Per evaluation stop at 5 CPU minutes or 10 minutes elapsed. One fixed fit per candidate per reproduction, no test tuning. Benchmark 30 samples per reported condition. Keep temporary and retained engineering data under 1 GiB. No paid services.
+- O12–O14 permit a local, single-user interface and loopback API, SQLite scratch, model validation, offline tests and bounded fault injection. No generic external admission, shared service, remote effects or production claims.
+- O15 permits milestone pushes to this branch and a new private draft PR only. No hosted CI without verified free capacity and permissions. O16 covers justified local algorithms only. O18 remains closed to distribution. Preserve prior draft PRs, original evidence, MVP and all research thresholds.
+
+F1 stabilize and mutate. F2 multi-publisher typed history. F3 reproduce the null and run a prospective comparison. F4 exact optimization. F5 calibration and model lifecycle. F6 interactive review. F7 controlled reliability and resource qualification. F8 clean reproduction, demonstration and honest comparison. Run regression, lint, type, targeted security and diff checks before every milestone commit. Record exceptions and stop dependent work if a gate fails.
+
+## Verified checkpoints
+
+### F1
+
+Reproduced the archived E6 result, walkthrough, MVP suite and remote file manifest. Four failing regression cases led to evidence rebinding, metadata and policy validation, and checking receipts before writes under the single serialized writer contract. Four targeted mutants affecting positive utility, confidentiality, pinning and clock rollback were killed. An earlier mutation of the suppression reason alone did not change the held disposition. No claim of complete mutation coverage.
