@@ -196,6 +196,41 @@ async function run() {
     await page.locator(".nodes button[aria-pressed=true]:focus").waitFor();
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await snap("mobile-impact");
+    const alignment = page.waitForResponse(url + "/api/classification");
+    await click("Classification");
+    const graphData = await (await alignment).json();
+    await has("Lumen craft register");
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await snap("alignment-mobile");
+    await page.setViewportSize({ width: 1400, height: 960 });
+    await click("05 Glass polishing");
+    await has("Review required");
+    await has(graphData.view);
+    assert.equal(
+      await page.locator(".weave path").count(),
+      graphData.rows.filter((r) => ["tie", "proposed"].includes(r.state)).length,
+    );
+    await snap("alignment");
+    await click("Inspect 51");
+    await has("Machine tools");
+    await snap("comparison");
+    await click("Reject link");
+    await has("Rejected");
+    await click("Inspect 50");
+    await click("Approve link");
+    await has("Approved");
+    await snap("approved");
+    await click("Original graph");
+    await has("Read-only replay");
+    await click("Inspect 50");
+    assert.equal(await button("Approve link").count(), 0);
+    await click("Close");
+    await click("Latest graph");
+    await has("Approved");
+    await click("Activity log");
+    await click("Test recovery");
+    await has(`Rollback verified · ${graphData.revision + 2} decisions restored`);
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.route(
       "**/api/review",
       (route) => route.fulfill({ status: 200, contentType: "application/json", body: "invalid" }),
@@ -228,7 +263,7 @@ async function run() {
       pilot
         ? "· Eurostat receipt parity, filters, provenance, review, restore, mobile"
         : "· pilot unavailable as expected",
-      "· API parity, timeline, graph, pin, approval, hold, rejection, recovery, model reports, timings, mobile width, inert metadata and no off-origin page requests",
+      "· classification graph, tie, correction, replay, recovery · API parity, timeline, graph, pin, approval, hold, rejection, recovery, model reports, timings, mobile width, inert metadata and no off-origin page requests",
     );
   } finally {
     if (browser) await browser.close();
