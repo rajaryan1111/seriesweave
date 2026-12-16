@@ -1,0 +1,8 @@
+"source","claim","gap","risk","threat","proposed_requirement","purpose","decision","phase","test","evidence","gate","result"
+"X1","CL08","G2","RISK-01","V14","FR-001","Separate changed from reachable","ADR-007","PH-proposed","TEST-01","","GATE-01","NOT EVALUATED"
+"S25","CL09","G12","RISK-02","V16","TR-001","Late receipt preserves accepted history","ADR-001","PH-proposed","TEST-02","","GATE-02","NOT EVALUATED"
+"S2","CL17","G5","RISK-03","V13","DR-001","No unknown rights on output","ADR-011","PH-proposed","TEST-03","","GATE-03","NOT EVALUATED"
+"X24","CL16","G9","RISK-04","V23","MLR-001","Compare scores under identical decisions","ADR-005","PH-proposed","TEST-04","","GATE-04","NOT EVALUATED"
+"X14","CL20","G32","RISK-05","V8","SEC-001","Deny cross-tenant export","ADR-001","PH-proposed","TEST-05","","GATE-05","NOT EVALUATED"
+"S15","CL12","G25","RISK-06","V35","RR-001","Keep two-publisher estimates descriptive","ADR-012","PH-proposed","TEST-06","","GATE-06","NOT EVALUATED"
+"X22","CL14","G19","RISK-07","V17","NFR-001","Preserve one visible manifest","ADR-008","PH-proposed","TEST-07","","GATE-07","NOT EVALUATED"

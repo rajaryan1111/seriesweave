@@ -1,0 +1,8 @@
+# Resume SeriesWeave
+
+Read the private research branch research/verified-foundation in rajaryan1111/seriesweave, starting at research/continuation-2026-12-16/RESEARCH_READINESS_REPORT.md. Preserve other work and inspect later changes first. The repository was empty before this continuation. Do not assume the earlier local history is present. Keep research private. This is a research-only phase. Do not implement, train, run feasibility experiments, provision services or approve canonical documents.
+
+1. Recover the earlier local research branch, frozen feasibility protocol, selection ledger and cached ONS bytes where available. Reconcile by hash and compare the proposed blind-count ordering, 60-hour ceiling, split allocation and ambiguity definition before revising any gate. Preserve both versions.
+2. Start with B3 and G11. Compare archived series v144/v145, MRET v147/v148 and publication workbooks v108/v109 using the URL ledger and archive table headings. Record hashes, date, unit notes and exact cell evidence only for files actually inspected. December observations are later evidence only.
+3. Verify asset-specific rights before each use. Resolve A6 and A10. Investigate paired independent publishers and sufficient releases for G30. Do not expose evaluation cases to development. Look beyond the disclosed ABS and BEA examples. Complete unreviewed publisher, full-text prior art, software support, hosting and role research recorded in the readiness report.
+4. Keep A1, B7 and E2 visible. Close only with evidence or formally approved changes. Track all open and blocked items by ID using the CSV as authoritative. Re-audit links, hashes, scope and status before committing. No force push or merge into main.

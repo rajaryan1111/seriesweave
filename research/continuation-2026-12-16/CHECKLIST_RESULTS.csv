@@ -1,0 +1,88 @@
+id,original_requirement,status,method_and_evidence,finding_limit_action
+A1,Every source in source_registry.md resolves and the status label matches what was actually read.,FAIL,Registry and source section comparison,S8 and five other original links inaccessible directly. Keep fallbacks separate and recover originals.
+A2,"Direct quotations are checked against the page, not a search snippet.",OPEN,Registry and source section comparison,Original quoted passages not fully cross-checked. Audit exact text before quoting.
+A3,No source is described as “verified” when only a snippet was read.,PASS,Registry and source section comparison,Source depth register distinguishes S8 search excerpt. Maintain downgrade.
+A4,Publication dates and titles are checked for the papers cited.,OPEN,Registry and source section comparison,S15–17 submission dates are not proceedings dates. Complete bibliographic checks.
+A5,The ONS revision-versus-correction definitions are quoted accurately. [S1],PASS,Registry and source section comparison,S1 revision and error sections match §2.2 distinction. Retain as paraphrase.
+A6,ONS terms and exemptions are checked for each proposed source. [S2],BLOCKED,Registry and source section comparison,S2 is general. Inspect file exemptions for each ONS asset.
+A7,Eurostat reuse conditions and individual-notice caveats are checked. [S6],PASS,Registry and source section comparison,S6 identifies source and geographic exceptions. Apply per-cell rights review.
+A8,GitTables licence conflict is resolved or the source is excluded. [S11][S12],PASS,Registry and source section comparison,S11–12 excluded. No reconciliation claimed.
+A9,SOTAB and WDC SMB licence status is resolved or they are excluded from redistribution. [S13][S14],PASS,Registry and source section comparison,S13–14 excluded from redistribution. Seek grants if needed.
+A10,StatSheets annotation and source-file licences are separated. [S8],BLOCKED,Registry and source section comparison,S8 component separation retained. Verify annotation terms from authoritative full record.
+A11,SpreadsheetBench card and source-workbook terms are separated. [S9],PASS,Registry and source section comparison,S9 card separated from underlying file rights. Keep files excluded.
+A12,No claim of “first” or “novel” appears without a prior-art search record.,PASS,Registry and source section comparison,S15 X23–25 establish overlap. No priority claim.
+B1,At least three candidate publishers are listed with source-file reuse terms.,PASS,Admission and annotation contract review,"ONS S2, ABS X9 and BEA X12 listed with default terms. File-level review pending."
+B2,"At least three publishers have retrievable pre-change and post-change releases, or the shortfall is documented.",PASS,Admission and annotation contract review,Ledger documents missing binaries. New admissible count zero.
+B3,"ONS release and version semantics are audited, including v144/v145 and current values. [S3][S4][S5]",BLOCKED,Admission and annotation contract review,S3–5 confirm v144 and scope. Current X36–37 checked. Obtain v145 bytes and corresponding workbooks.
+B4,Eurostat vintage retrieval is tested or marked unverified. [S7],PASS,Admission and annotation contract review,X34 vintage metadata only. Retrieval explicitly unverified.
+B5,The 60-block sample frame is defined before annotation.,OPEN,Admission and annotation contract review,Design and ranking rule proposed. Freeze actual source frame and reconcile original split.
+B6,The 12-ambiguous-mapping eligibility rule is distinguished from an effect estimate.,PASS,Admission and annotation contract review,Eligibility count separated from effect. Keep independent review.
+B7,"Annotation fields in Volume 3 are sufficient for mapping, change type and impact.",FAIL,Admission and annotation contract review,Volume 3 lacks isolated change proof and precision fields. Add impact contract.
+B8,Two-annotator and adjudication procedure is specified.,PASS,Admission and annotation contract review,Independent review and adjudication specified. Recruit before execution.
+B9,Agreement statistic and acceptable threshold are specified.,PASS,Admission and annotation contract review,Exact agreement and κ triggers specified as proposals. Ratify on development.
+B10,Negative and hard-negative examples are included.,OPEN,Admission and annotation contract review,Hard negative classes specified. No instances yet. Verify natural negatives.
+B11,Source-level/release-level split is specified.,PASS,Admission and annotation contract review,"Disjoint families, release components and publishers required. Audit hashes later."
+B12,No corrected-release values are used as prior-release features.,PASS,Admission and annotation contract review,Prediction time contract forbids future values. Verify feature trace later.
+B13,Public-data contamination risk for LLM evaluation is documented.,PASS,Admission and annotation contract review,Exposed examples excluded. Preserve cutoff log and unknown pretraining caveat.
+B14,Downstream labels are marked “not evaluable” where no dependency evidence exists.,PASS,Admission and annotation contract review,Unknown lineage not scoreable. Keep separate coverage.
+C1,"Revision taxonomy covers correction, revision, methodology, reclassification, rebase, seasonal, late, duplicate, unit, definition, suppression, layout.",PASS,Volume 2 and benchmark cross-check,All twelve Volume 2 causes retained as orthogonal flags. Validate on real releases.
+C2,Each type has a propagation rule and a user-facing meaning.,PASS,Volume 2 and benchmark cross-check,Annotation section defines response per cause. Check interpretation with reviewers.
+C3,“Proven impact” and “possible impact” are separated.,PASS,Volume 2 and benchmark cross-check,Impact contract adds proof tiers. Retain separate reporting.
+C4,“As known at transaction time” and “current best estimate” are separate queries.,PASS,Volume 2 and benchmark cross-check,Accepted interval and publication query separated. Test cutoff examples later.
+C5,The system does not claim automatic truth arbitration.,PASS,Volume 2 and benchmark cross-check,No automatic truth resolution. Retain unresolved state.
+C6,"A loss matrix for accept/clarify/reject exists, or the absence is explicit.",PASS,Volume 2 and benchmark cross-check,Symbolic costs specified. No numeric agreement. Elicit before use.
+D1,"B0–B8 baseline ladder is implemented only after authorization; here, the protocol is complete.",OPEN,Benchmark comparison design review,B0–B8 proposed. Freeze configurations and clarify review allocation.
+D2,Stable identifier and metadata baseline B0 is included.,PASS,Benchmark comparison design review,B0 identifiers and edition included. Report opportunity by publisher.
+D3,Fuzzy/schema-matching baselines B1–B3 are included.,PASS,Benchmark comparison design review,"B1–3 include rule, profile and schema comparisons. Select actual matcher later."
+D4,Linear/GBM baselines B4–B5 are included.,PASS,Benchmark comparison design review,B4–5 linear and trees specified. Audit training only after authorization.
+D5,Embedding baseline B6 and fine-tuned encoder B7 are conditional.,PASS,Benchmark comparison design review,B6–7 conditional on evidence and resources. No model commitment.
+D6,Equal human clarification budget is defined in decisions and minutes.,PASS,Benchmark comparison design review,Proposed dual budget applies per arm. Verify feasibility separately.
+D7,Primary endpoint is net correct accepted mappings at fixed budget.,PASS,Benchmark comparison design review,Count difference at equal budget defined. Retain paired losses.
+D8,Safety endpoint is silent incorrect staged releases.,PASS,Benchmark comparison design review,Staged release denominator specified. Audit every eligible stage.
+D9,Calibration and selective risk are reported.,OPEN,Benchmark comparison design review,Reporting contract present. No calibration or risk scores available.
+D10,Null-result rule is explicit: no baseline gain means no AI flagship claim.,PASS,Benchmark comparison design review,Null gain retires AI superiority claim. Report negative evidence.
+D11,"No GNN, diffusion, RL or multi-agent component is added without a requirement.",PASS,Benchmark comparison design review,Unsupported methods excluded. Require demonstrated use case.
+D12,No model training is claimed or implied by this research.,PASS,Benchmark comparison design review,Research-only inventory contains no model training. Keep boundary.
+E1,Unit of analysis and clustering are specified.,PASS,Benchmark endpoint algebra and design review,"Mapping sets nest in block, pair and publisher. Preserve dependence."
+E2,Cluster bootstrap by publisher/release is specified.,FAIL,Benchmark endpoint algebra and design review,Original publisher bootstrap unjustified for two clusters. Report both separately.
+E3,Paired test for mapping decisions is specified.,PASS,Benchmark endpoint algebra and design review,Exact paired test restricted to independent discordances. Withhold if invalid.
+E4,Multiple-comparison correction is specified.,PASS,Benchmark endpoint algebra and design review,Holm adjustment specified. Freeze family before evaluation.
+E5,"Confidence intervals are required, not only p-values.",PASS,Benchmark endpoint algebra and design review,Interval requirement retained with limits. Plan confirmatory clusters first.
+E6,The 12/60 eligibility rule is not reported as a general prevalence.,PASS,Benchmark endpoint algebra and design review,Eligibility is purposive. Do not infer population prevalence.
+E7,"The four-net-mapping threshold is tested against discordant pairs, not assumed.",PASS,Benchmark endpoint algebra and design review,Four wins and zero losses give .125. Record both discordant counts.
+E8,Zero silent errors is reported with denominator and upper bound.,PASS,Benchmark endpoint algebra and design review,Independent-release limit derived. Report actual release denominator later.
+E9,"“Both withheld publishers” is described as descriptive, not population inference.",PASS,Benchmark endpoint algebra and design review,Two publishers descriptive. Replicate for wider claim.
+E10,Gate budget is frozen at one value.,BLOCKED,Benchmark endpoint algebra and design review,Prior 60-hour cap reported. Recover frozen text before approving sequencing.
+E11,"Absolute precision threshold has numerator, denominator and confidence bound, or is marked unresolved.",PASS,Benchmark endpoint algebra and design review,Precision floor unresolved. Keep separate from agreement triggers.
+E12,No threshold was changed after seeing results.,OPEN,Benchmark endpoint algebra and design review,No experiment here. Verify prior freeze history against original branch.
+F1,Modular monolith versus SQLite/DuckDB/event-driven/lakehouse/Kubernetes is justified.,PASS,Engineering review against ADRs and sources,"ADR-001, 002, 010 compare lighter options. Revisit at measured need."
+F2,PostgreSQL RLS and isolation claims match official documentation. [S28][S29],PASS,Engineering review against ADRs and sources,S28–29 cover bypass and transaction retry. Test deployed configuration later.
+F3,SQLite single-writer and DuckDB single-writer-process limits are correctly stated. [S30][S31],PASS,Engineering review against ADRs and sources,"S30–31 distinguish access mode, thread and writer. Recheck selected runtime."
+F4,Publication state machine has no partial published state without recovery.,OPEN,Engineering review against ADRs and sources,Pointer protocol drafted. Verify crash and recovery invariants before acceptance.
+F5,"Outbox pattern is used for side effects, without claiming exactly-once. [S45]",PASS,Engineering review against ADRs and sources,S45 supports outbox with repeat delivery. Verify consumer idempotency.
+F6,Immutable versions and rollback are specified.,PASS,Engineering review against ADRs and sources,Immutable versions and compensating changes specified. Retention decision open.
+F7,Duplicate delivery and late arrival are tested in the protocol.,PASS,Engineering review against ADRs and sources,Duplicate and late scenarios required in future T6. No test conducted.
+F8,Backup/restore and migration requirements are specified.,PASS,Engineering review against ADRs and sources,Isolated restore and migration compatibility specified. Decide RPO and RTO.
+F9,Observability signals are specified. [S41],PASS,Engineering review against ADRs and sources,S41 telemetry and recovery signals specified. Validate redaction.
+F10,No production SLO or throughput is claimed.,PASS,Engineering review against ADRs and sources,No production objective claimed. Measure under representative workload.
+F11,No Kubernetes/microservices/graph DB/vector DB/agent runtime is added without a measured need.,PASS,Engineering review against ADRs and sources,No extra services adopted. Require workload evidence.
+G1,Formula/macro execution is prohibited by design. [S33],PASS,Threat review and proposed controls,"V1 and V4 inert input, prohibited active content. Verify export consumers."
+G2,XML DTD/external entity protections are specified. [S34][S37],PASS,Threat review and proposed controls,"V2, S37, X20 XML controls specified. Verify parser version later."
+G3,Compression and file-size limits are specified. [S36],PASS,Threat review and proposed controls,V3 and V5 explicit provisional caps. Validate against lawful files.
+G4,Upload allowlist and sandbox are specified. [S32],PASS,Threat review and proposed controls,V4 and upload section isolate worker. Require negative fixtures.
+G5,SSRF/egress controls are specified. [S35][S38],PASS,Threat review and proposed controls,V6 network denial and separate fetcher. Verify egress externally to worker.
+G6,SQL injection controls are specified. [S39],PASS,Threat review and proposed controls,V7 binds values and fixes identifiers. Audit dynamic reports.
+G7,Row-level/tenant isolation is specified if multi-user. [S28],PASS,Threat review and proposed controls,V8 and V28 include pool and cache boundaries. Verify after patch review.
+G8,Prompt injection is treated as a live threat. [S43],PASS,Threat review and proposed controls,V9 treats all evidence as untrusted. Require typed responses.
+G9,Supply-chain provenance and SBOM are specified. [S40][S42],PASS,Threat review and proposed controls,"V10, V21, V32 provenance and bill of materials. Verify in authorized CI."
+G10,Audit integrity and publication authorization are specified.,PASS,Threat review and proposed controls,V11 and V24–26 bind approval and external witness. Test stale parents.
+G11,Licence gate blocks unknown source terms.,PASS,Threat review and proposed controls,V13 and admission rule block unknown uses. Check all derivatives.
+G12,Residual risk and “not tested” status are explicit.,PASS,Threat review and proposed controls,Residual risks explicit. No executed checks claimed.
+H1,"No fabricated metrics, benchmark scores or publication details.",PASS,Claim scope review of this checkpoint,Evidence review distinguishes example arithmetic and unmeasured targets. Keep labels.
+H2,No claim that the benchmark exists before it is built.,PASS,Claim scope review of this checkpoint,Benchmark explicitly proposed. No data creation claimed.
+H3,No claim of generalizability from one publisher.,PASS,Claim scope review of this checkpoint,No publisher population inference. Keep scoped conclusions.
+H4,No claim that zero observed errors proves safety.,PASS,Claim scope review of this checkpoint,Rare-event caveat explicit. Report upper limit when applicable.
+H5,No claim that a projected score exceeds AEGIS.,PASS,Claim scope review of this checkpoint,No AEGIS rank implied. Use pinned X41–45 without cross-task ranking.
+H6,No claim that a model is necessary before a baseline comparison.,PASS,Claim scope review of this checkpoint,Learning conditional on incremental benefit. Preserve null option.
+H7,No claim that “impact” is complete when lineage is partial.,PASS,Claim scope review of this checkpoint,T5 limits evaluation to documented scope. Report unknowns.
+H8,No hidden assumption of paid cloud/API access.,PASS,Claim scope review of this checkpoint,Offline fallback and no paid assumptions. Recheck hosting costs if considered.
