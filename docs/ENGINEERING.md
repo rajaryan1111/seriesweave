@@ -32,3 +32,7 @@ E1 replayed before extension. 18 tests, matching text and JSON, peak 20.38 MiB a
 ### E3
 
 32 tests passed. Exact integer mask DP agreed with enumerated optima and all per-row alternatives on 128 seeded matrices through 4 × 4. The greedy counterexample scores 9 versus 16. Cap 10 × 10 and 120,000 charged transitions. Hungarian matching scales further but requires additional tie analysis. On two authored pairs the template, path, lexical and cascade picked East orders. No route matched Purchases Eastern to the intended Orders Atlantic. This designed synonym residual justifies an engineering-only E6 challenge. No external transfer inference. E4 remains within plan.
+
+### E4
+
+38 tests passed. A, C, B arrival distinguishes receipt from publication. All six declared cutoff views including notice and withdrawal matched hand expectations. An initially failing stale duplicate exposed a receipt ordering bypass, now checked before duplicate return. Sorted topological full recomputation rejects cycles and holds shared-leaf double counts. No incremental shortcut. E5 remains within plan.
