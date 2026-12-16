@@ -1,5 +1,7 @@
 # Contributing privately
 
+For the engineering release candidate use the [local verification pipeline](docs/L3.md) and [preserved PR plan](docs/L1.md). All release and data admission holds remain in effect.
+
 **Provisional** · Depends on [AGENT_INSTRUCTIONS.md](docs/governance/AGENT_INSTRUCTIONS.md) · Verify review and evidence rules.
 
 The owner must first approve contributors and their access. For this review, prefer a focused documentation diff with source IDs, the changed contract, a denial example and the gate affected. Keep exploratory notes outside the repository. A review request alone confers no permission to process data.

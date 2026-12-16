@@ -1,5 +1,7 @@
 # Private security reporting
 
+RC scope is one trusted owner on loopback with disposable storage. See [deployment boundaries](docs/L5.md) and the [unsigned review packet](docs/K1.md). Do not forward the port or expose a session token. Historical H approval is spent.
+
 **Provisional** · Depends on [THREAT_MODEL.md](docs/technical/THREAT_MODEL.md) · Confirm private contact and response owner.
 
 No response team, address, response time or public reporting program has been designated. Keep findings private. Use an existing authenticated owner-only channel if verified. Otherwise retain the finding privately until the owner designates a route. Do not post on issues, PRs or public forums. Do not probe deployments or use third-party data.
