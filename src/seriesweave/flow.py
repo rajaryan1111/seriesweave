@@ -61,16 +61,18 @@ def _best(
         a[node[1]] += 1
 
 
-def reconcile(
+def validate_graph(
     left: dict[str, int],
     right: dict[str, int],
     values: dict[Edge, int],
-    locked: frozenset[Edge] = frozenset(),
-) -> Alignment:
-    """Input consists only of admissible edges. None denotes an infeasible opposite state."""
+    locked: frozenset[Edge],
+    *,
+    vertices: int,
+    edges: int,
+) -> None:
     for side in (left, right):
         require(
-            len(side) <= 24
+            len(side) <= vertices
             and all(
                 type(x) is str and 0 < len(x) <= 32 and type(n) is int and 1 <= n <= 8
                 for x, n in side.items()
@@ -78,7 +80,7 @@ def reconcile(
             "capacity",
         )
     require(
-        len(values) <= 80 and len(locked) <= len(values) and locked <= values.keys(),
+        len(values) <= edges and len(locked) <= len(values) and locked <= values.keys(),
         "edges",
     )
     for edge, score in values.items():
@@ -91,6 +93,16 @@ def reconcile(
             and abs(score) <= 10000,
             "edge",
         )
+
+
+def reconcile(
+    left: dict[str, int],
+    right: dict[str, int],
+    values: dict[Edge, int],
+    locked: frozenset[Edge] = frozenset(),
+) -> Alignment:
+    """Input consists only of admissible edges. None denotes an infeasible opposite state."""
+    validate_graph(left, right, values, locked, vertices=24, edges=80)
     best = _best(left, right, values, locked)
     if best is None:
         from .intake import Fault
