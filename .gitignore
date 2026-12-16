@@ -1,0 +1,47 @@
+# Provisional exclusions. Review staged paths against DATA_CONTRACTS.md.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.log
+*.sqlite*
+*.db
+*.dump
+*.bak
+*.xlsx
+*.xls*
+*.ods
+*.parquet
+*.zip
+*.pdf
+*.pkl
+*.pt
+*.safetensors
+*.onnx
+.DS_Store
+.venv/
+__pycache__/
+raw/
+private/
+data/
+sealed/
+truth/
+artifacts/
+checkpoints/
+scratch/
+backups/
+*.csv
+*.jsonl
+*.json
+!/research/continuation-2026-12-16/*.csv
+!/research/continuation-2026-12-16/INPUT_MANIFEST.json
+
+# Future review candidates only. Every exception still needs staged-byte inspection.
+!/fixtures/authored/typed-states.csv
+!/fixtures/authored/manifest.json
+!/config/schema.example.json
+!/package.json
+!/package-lock.json
+# Keep raw source, labels, database dumps and private configs out of these paths.
