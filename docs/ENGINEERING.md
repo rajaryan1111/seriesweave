@@ -28,3 +28,7 @@ E1 replayed before extension. 18 tests, matching text and JSON, peak 20.38 MiB a
 ### E2
 
 25 tests passed. The reviewed two-column evolution keeps the E1 digest via pinned A/B bytes. A failing suppression test led to a legacy projection guard. macOS rejected a data-segment limit. The authored-only child uses a 64 KiB input cap, CPU and wall stops and a pre-export peak RSS check. This cannot enforce an OS memory boundary. External paths, archives and untrusted sources stay disabled. E3 remains within the planning envelope.
+
+### E3
+
+32 tests passed. Exact integer mask DP agreed with enumerated optima and all per-row alternatives on 128 seeded matrices through 4 × 4. The greedy counterexample scores 9 versus 16. Cap 10 × 10 and 120,000 charged transitions. Hungarian matching scales further but requires additional tie analysis. On two authored pairs the template, path, lexical and cascade picked East orders. No route matched Purchases Eastern to the intended Orders Atlantic. This designed synonym residual justifies an engineering-only E6 challenge. No external transfer inference. E4 remains within plan.
