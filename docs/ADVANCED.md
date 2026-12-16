@@ -23,3 +23,7 @@ Two fictional publishers, six releases and 144 observations. Strict unquoted CSV
 ### F3
 
 Old maximum score 6928 reproduced. New prospective validation chose pointwise logistic and cascade. Later 72 positions yielded 7 correct and 65 holds versus 41 and 31 with cascade. The alternative pairwise fit issued seven wrong recommendations. Neither qualifies. The frozen input and truth hashes bind each block jointly. No further fitting decisions on the exposed final block. The full plan and ledger are private artifacts.
+
+### F4
+
+486 random matrices of shapes 0–8 matched the subset oracle including unmatched support. Verified full 200 × 200 equal-weight ambiguity. In 30 warmed repetitions the 10 × 10 diagonal-dominant median was 0.0852 ms versus 7.4225 ms for the mask solver. Dense 200 × 200 median 30.5501 ms, 200 isolated edges 0.7692 ms. These are shape-specific timings. Sensitivity deletes a selected edge and solves again. Global utility difference and local row margin are not probabilities.
