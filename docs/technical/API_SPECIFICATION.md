@@ -4,7 +4,7 @@
 
 Prefer explicit versioned resources when shared review is approved. A solo CLI can use the same operations without a network listener. Base path `/v1/tenants/{tenant}/targets/{target}`. Resolve authenticated identity server-side and check tenant, object, action, cutoff and current rights on every request and retry. Separate analyst, reviewer, publisher, consumer and operator scopes. No direct storage URLs.
 
-Use UTF-8 JSON, opaque UUIDs, UTC timestamps with precision, decimal strings, lowercase hex SHA-256 and explicit typed states. Reject unknown write fields. Require Idempotency-Key for mutations, scoped to tenant, actor, concrete route and canonical payload including preconditions. Same key and body returns the recorded operation after reauthorization. Changed content conflicts. Return operation_id, status and resource_id when available. A 202 includes a status location and confers no visibility. Pin pagination to the same snapshot and scope.
+Use UTF-8 JSON, opaque UUIDs, UTC timestamps with precision, decimal strings, lowercase hex SHA-256 and explicit typed states. Reject unknown write fields. Require Idempotency-Key for mutations, scoped to tenant, actor, concrete route and canonical payload including preconditions. Same key and body returns the recorded operation after reauthorization. Changed content conflicts. Return operation_id, status and resource_id when available. Every admitted mutation records its operation before dispatch. Return the operation identifier with the resource or terminal conflict where authorized. A 202 includes a status location and confers no visibility. Pin pagination to the same snapshot and scope.
 
 | Relative route and role | Required request | Success and conflict |
 | --- | --- | --- |
@@ -24,3 +24,9 @@ Use UTF-8 JSON, opaque UUIDs, UTC timestamps with precision, decimal strings, lo
 Use a distinct genesis ETag for the empty head. A repeated successful commit resolves its original operation before evaluating the old precondition anew. A different operation with stale If-Match receives 412 and a held attempt. Use 400 for malformed input, 401 for missing identity, 403 for denied action, uniform 404 for inaccessible object lookups, 409 for key or state conflict, 413 for size, 422 for semantic violations, 429 for quota and 503 for unavailable authority or bytes. Errors contain code, opaque request_id, retryable and authorized resolution only. Never include raw text or signed URLs.
 
 If a response is lost after commit, query the operation, confirm the same digest and sequence, then fetch the authorized manifest. If still uncertain, keep delivery on hold. A new key cannot certify the first operation failed. A short transfer must fail digest verification. Validate replay, schema compatibility and cache isolation before enabling clients.
+
+## One illustrative retry
+
+A publisher submits a commit against sequence 12 with an unused key and bound approval. If the commit response is lost but sequence 13 exists, an identical retry after authorization returns the original sequence 13 and manifest, even if the head has since moved to 14. The same key with another digest yields 409. A fresh operation still expecting 12 yields 412. A revoked caller cannot recover the earlier response. These are proposed contract examples.
+
+Treat uploads as a separate approved intake channel. A receipt may identify only an already quarantined artifact in scope. A read of a historical edition still applies current grant and retention checks. Pin the manifest or edition before the first page and deny downstream delivery until the complete expected digest verifies.

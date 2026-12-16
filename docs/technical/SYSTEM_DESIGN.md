@@ -2,7 +2,7 @@
 
 **Provisional** · Depends on [ARCHITECTURE.md](../canonical/ARCHITECTURE.md) · Prove failure boundaries.
 
-An authorized intake coordinator records a receipt before starting a bounded parser job. Use a bounded queue, per-tenant quotas, cancellation and backpressure. Retry only from verified durable inputs. Reject malformed worker output. Match on a pinned snapshot and record alternatives. Only approved typed transformations can reach private staging. Compare a local serial runner with a shared service after load and isolation evidence.
+An authorized intake coordinator records a receipt before starting a bounded parser job. Use a bounded queue, per-tenant quotas, cancellation and backpressure. Retry only from verified durable inputs. Reject malformed worker output. The intake receipt is independent of the publication attempt. Create a RECEIVED attempt only after the analyst selects a proposal for private staging. Match on a pinned snapshot and record alternatives. Only approved typed transformations can reach private staging. Compare a local serial runner with a shared service after load and isolation evidence.
 
 ## Authoritative state machine
 

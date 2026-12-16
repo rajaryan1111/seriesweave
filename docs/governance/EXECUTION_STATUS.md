@@ -2,7 +2,7 @@
 
 **Desk draft** · Depends on WORKLOG · Check commits and evidence.
 
-**Current boundary: private D0/D1 draft for owner review.** No application, admitted blind data, training, feasibility run, scientific result or deployment. No phase acceptance or release recorded.
+**Private D0/D1 draft awaiting owner review.** No application, admitted blind data, training, feasibility run, scientific result or deployment. No phase acceptance or release recorded.
 
 - Remote inspection found private `rajaryan1111/seriesweave` with only `research/verified-foundation` at `bb4106c7d7899fba506bb6bffcdbffb22de6f0a1`. Prior checkpoint `ca01556312252e563efedb6d2bfd559f7669cb2c` remains in history. Work continues on `docs/canonical-foundation`.
 - [RESEARCH_READINESS_REPORT.md](../../research/continuation-2026-12-16/RESEARCH_READINESS_REPORT.md) records conditional drafting readiness. 80 of 87 desk checklist items passed (91.95%), two open, two blocked and three failed. This fraction describes the research checklist alone. The 45 original and 99 supplementary records, 25 artifact references, 39 gaps, 36 threats and 12 proposed ADRs remain scoped to that evidence.

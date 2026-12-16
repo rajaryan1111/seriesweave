@@ -12,7 +12,7 @@ Resolve bare source IDs only within `research/continuation-2026-12-16` at `bb410
 
 ## Local recovery · 16 December 2026
 
-A separate Mac repository has six commits from `92dfe8ffc223221206da3a947593d93fb551f6d3` to `0a88bdae090b37fc18223d64c31ee6ff59714ece`, tree `fdd954175e58407762db10fcc6629b36c2a25ec6`. All six commits are unsigned. Its root research manifest matches the six PDF digest entries and these four newly hashed files. The old research branch has a different lineage. No import, merge, retag or modification. Scope any legacy IDs by repository and path to avoid collisions.
+A separate Mac repository has six commits from `92dfe8ffc223221206da3a947593d93fb551f6d3` to `0a88bdae090b37fc18223d64c31ee6ff59714ece`, tree `fdd954175e58407762db10fcc6629b36c2a25ec6`. All six commits are unsigned. The original and final local research manifests match both the six PDF files rehashed from private storage and these four newly hashed files. The six PDF digests also match the GitHub manifest. The old research branch has a different lineage. No import, merge, retag or modification. Scope any legacy IDs by repository and path to avoid collisions.
 
 | Private input | SHA-256 |
 | --- | --- |

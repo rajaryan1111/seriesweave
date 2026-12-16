@@ -2,7 +2,7 @@
 
 **Desk draft** · Depends on [MASTER_ROADMAP.md](../governance/MASTER_ROADMAP.md) · Derive stage IDs only.
 
-Use [MASTER_ROADMAP.md](../governance/MASTER_ROADMAP.md) for the complete dependency and exit contract. Phase codes are stable references, not completion labels.
+Use [MASTER_ROADMAP.md](../governance/MASTER_ROADMAP.md) for the complete dependency and exit contract. Phase codes remain stable across status changes.
 
 | Phase | Purpose |
 | --- | --- |

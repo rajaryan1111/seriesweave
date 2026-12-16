@@ -14,6 +14,6 @@ These seven obligations govern publication. Approval of a design cannot substitu
 | I6 | Historical integrity | Late arrival or rollback rewrites an old accepted view |
 | I7 | Recoverable recovery | Restarting a restore reopens revoked access |
 
-Content stays inert throughout extraction, retrieval and preview. Preserve units, provenance, ambiguity and missingness through every transition. Unknown rights deny the action. Incomplete evidence permits an explicit hold. A model score cannot override a contradiction or sign an approval. A live read requires current authority even for an old version. Retention limits the historical availability claim.
+Content stays inert throughout extraction, retrieval and preview. Preserve units, provenance, ambiguity and missingness through every transition. Unknown rights deny the action. Incomplete evidence permits an explicit hold. Automatic acceptance means a mapping decision within an authorized policy. It never means release. A model score cannot override a contradiction or sign an approval. A live read requires current authority even for an old version. Retention limits the historical availability claim.
 
 Version changes add lineage. Duplicate receipts preserve evidence without adding facts. Test monotonic history under retries, concurrent writers and interruption. No weighted score can compensate for a safety violation.

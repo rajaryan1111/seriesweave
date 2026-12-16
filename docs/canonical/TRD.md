@@ -40,3 +40,7 @@ This index connects product outcomes to implementation obligations. Treat every 
 | RR-006 | Keep public claims within evidence | ADR-012 |
 
 Every interface carries a scoped identity and version, validates input before use and returns a typed hold or denial on uncertainty. Require an independent expected result for each contract. A lower-resource profile can reduce eligible workloads or disable an optional component. It cannot relax permissions, proof requirements or history guarantees.
+
+## Configuration boundaries
+
+For a solo trial, use explicit local scope with no shared users. For shared access require full tenant isolation and concurrent policy tests before enabling a second tenant. Security rows tied to a later phase also apply to any earlier pilot using the same capability, including training inputs and model loading. P0 must preregister its own minimal implementations and oracles under a separate mandate. A desktop demonstration cannot qualify a shared deployment.
