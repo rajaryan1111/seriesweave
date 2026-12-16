@@ -1,0 +1,100 @@
+{
+  "inputs": [
+    {
+      "name": "SeriesWeave Codex Verification Checklist.pdf",
+      "workspace_at_audit": "/workspace/scratch/08ebb84c0eae/inputs/SeriesWeave Codex Verification Checklist.pdf",
+      "private_reference": "libfile_4876ef617eec81919e8fcc4127feafe5",
+      "format": "PDF",
+      "bytes": 226740,
+      "pages": 4,
+      "sha256": "dc6aee81c9b109be06cd7f98043120117e64c8accb6748049e104cd638bc082a",
+      "source": "User-supplied Perplexity research",
+      "pdf_created": "2026-12-15",
+      "research_date": "See source, PDF creation is not verification date",
+      "extraction": "pdftotext -layout all pages, equations lossy",
+      "review": "Register cross-check in continuation",
+      "relationship": "standalone overlapping appendix, primary ID source"
+    },
+    {
+      "name": "SeriesWeave Comprehensive Research Base and Appendices (Markdown).pdf",
+      "workspace_at_audit": "/workspace/scratch/08ebb84c0eae/inputs/SeriesWeave Comprehensive Research Base and Appendices (Markdown).pdf",
+      "private_reference": "libfile_3949cbcdc510819190de535a743820d6",
+      "format": "PDF",
+      "bytes": 1643138,
+      "pages": 36,
+      "sha256": "4f5daea3a0a3845fefaf8cd730d04162d487639718a29301ab30c156a4770f6f",
+      "source": "User-supplied Perplexity research",
+      "pdf_created": "2026-12-15",
+      "research_date": "See source, PDF creation is not verification date",
+      "extraction": "pdftotext -layout all pages, equations lossy",
+      "review": "Prior review reported. Targeted continuation review of volumes 2, 3, 6, 7, 8, 12, 13, 15 and appendices",
+      "relationship": "alternate rendering with visual math, pp.11\u201312 inspected"
+    },
+    {
+      "name": "SeriesWeave Comprehensive Research Base and Appendices.pdf",
+      "workspace_at_audit": "/workspace/scratch/08ebb84c0eae/inputs/SeriesWeave Comprehensive Research Base and Appendices.pdf",
+      "private_reference": "libfile_eaeafd2510c081918e54e9346ab83d90",
+      "format": "PDF",
+      "bytes": 940505,
+      "pages": 34,
+      "sha256": "c25b355443b6a619dd937fdbb9be5fbe83c53bf2777406905b5016970ea47033",
+      "source": "User-supplied Perplexity research",
+      "pdf_created": "2026-12-15",
+      "research_date": "See source, PDF creation is not verification date",
+      "extraction": "pdftotext -layout all pages, equations lossy",
+      "review": "Prior review reported. Targeted continuation review of volumes 2, 3, 6, 7, 8, 12, 13, 15 and appendices",
+      "relationship": "combined original including overlapping appendices"
+    },
+    {
+      "name": "SeriesWeave Gap Register.pdf",
+      "workspace_at_audit": "/workspace/scratch/08ebb84c0eae/inputs/SeriesWeave Gap Register.pdf",
+      "private_reference": "libfile_7e98e3fa47488191ace2476acd274a8c",
+      "format": "PDF",
+      "bytes": 222811,
+      "pages": 2,
+      "sha256": "81d74e17cdd403aa0c7e8247c44d39fdb96d7087fb09e66879f4f9d1ee6654bc",
+      "source": "User-supplied Perplexity research",
+      "pdf_created": "2026-12-15",
+      "research_date": "See source, PDF creation is not verification date",
+      "extraction": "pdftotext -layout all pages, equations lossy",
+      "review": "Register cross-check in continuation",
+      "relationship": "standalone overlapping appendix, primary ID source"
+    },
+    {
+      "name": "SeriesWeave Source Registry.pdf",
+      "workspace_at_audit": "/workspace/scratch/08ebb84c0eae/inputs/SeriesWeave Source Registry.pdf",
+      "private_reference": "libfile_b61ec276d19c8191b4374695d75730f9",
+      "format": "PDF",
+      "bytes": 334934,
+      "pages": 4,
+      "sha256": "5b5ca9fa4ec5cfd71e5975f93788f8d6ede387be7ffaa12593e4d9acfa6534fb",
+      "source": "User-supplied Perplexity research",
+      "pdf_created": "2026-12-15",
+      "research_date": "See source, PDF creation is not verification date",
+      "extraction": "pdftotext -layout all pages, equations lossy",
+      "review": "Register cross-check in continuation",
+      "relationship": "standalone overlapping appendix, primary ID source"
+    },
+    {
+      "name": "SeriesWeave Vulnerability Matrix.pdf",
+      "workspace_at_audit": "/workspace/scratch/08ebb84c0eae/inputs/SeriesWeave Vulnerability Matrix.pdf",
+      "private_reference": "libfile_ae79298d840481919e8d696dc1f3b572",
+      "format": "PDF",
+      "bytes": 256537,
+      "pages": 3,
+      "sha256": "9f665d3c662bc5df94983816d02de7a3cfb0b0eda4d6b21bc4d81538fb4215e4",
+      "source": "User-supplied Perplexity research",
+      "pdf_created": "2026-12-15",
+      "research_date": "See source, PDF creation is not verification date",
+      "extraction": "pdftotext -layout all pages, equations lossy",
+      "review": "Register cross-check in continuation",
+      "relationship": "standalone overlapping appendix, primary ID source"
+    }
+  ],
+  "unavailable_here": [
+    "Prior Git checkout and verification records",
+    "Selection reports, earlier protocol and source ledger",
+    "Cached ONS workbooks and AEGIS checkout"
+  ],
+  "preservation": "Private originals retained in saved files. No binary copies in Git. Layout text temporary only."
+}
