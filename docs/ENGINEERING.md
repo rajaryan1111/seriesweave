@@ -36,3 +36,7 @@ E1 replayed before extension. 18 tests, matching text and JSON, peak 20.38 MiB a
 ### E4
 
 38 tests passed. A, C, B arrival distinguishes receipt from publication. All six declared cutoff views including notice and withdrawal matched hand expectations. An initially failing stale duplicate exposed a receipt ordering bypass, now checked before duplicate return. Sorted topological full recomputation rejects cycles and holds shared-leaf double counts. No incremental shortcut. E5 remains within plan.
+
+### E5
+
+52 tests passed, including process exit inside and after commit, SQLite page quota SQLITE_FULL, 7 precommit faults, reply loss, busy writer, policy change and 3 restore interruptions. Missing witness closes reads. Fixed a bool-as-int ticket equality defect and rejected backwards commit time. Single serialized local writer with process-local authority. A normal process cannot recover missing external truth. No independent signer, network effect or disk-loss claim. E6 remains bounded to the authorized synthetic comparison.
