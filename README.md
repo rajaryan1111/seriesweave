@@ -2,7 +2,7 @@
 
 **A private workbench for reviewing revised statistics.** A monthly network total still reads 5,986. Two of its districts changed by 120 trips in opposite directions. See which reports were affected, inspect the source rows and decide whether an edition is safe to accept.
 
-This is a local engineering demonstration on original fictional releases. Real inputs, public use, deployment and scientific evaluation remain closed. Deterministic reconciliation is active. All five learned challengers across E6, F3 and G3–G4 remain rejected. In the latest 96 synthetic decisions, a frequency lookup matched both replacements with 62 correct and zero wrong. See the [qualification verdict and five-minute tour](docs/G8.md).
+The default session uses original fictional releases. An optional [private Eurostat pilot](docs/H8.md) replays two specific, previously admitted EU GDP vintages. No other external inputs, public use, deployment or scientific evaluation are authorized. Deterministic reconciliation is active. All five learned challengers across E6, F3 and G3–G4 remain rejected. In the latest 96 synthetic decisions, a frequency lookup matched both replacements with 62 correct and zero wrong. See the [qualification verdict and five-minute tour](docs/G8.md).
 
 ## Run the workbench
 
@@ -24,6 +24,10 @@ Open the printed `http://127.0.0.1:<port>` in a local browser. Keep Terminal ope
 | Arden Grid · E1 → E2 | Open either South mapping. Two optimal alternatives and incomplete evidence block approval. Record a rejection. |
 | Activity log | Rehearse an interrupted write and verify the restored decision count. |
 | Model lab and Benchmarks | Inspect the failed qualification and reliability bins. Run an actual 30-sample local measurement. |
+
+## Private vintage pilot
+
+Use the [owner decision record](docs/H1-DECISIONS.md) and [run guide](docs/H8.md). The private files are deliberately separate from Git. The Eurostat view explains an unchanged overlap of 22 quarters, exact source coordinates and why training stopped. The fictional views demonstrate dependencies and ambiguous identities. Only the current H receipt pair can start the private mode.
 
 ## Terminal demonstration
 
@@ -47,4 +51,4 @@ Open the printed `http://127.0.0.1:<port>` in a local browser. Keep Terminal ope
 
 `tests/check.py` uses only the standard library. For the complete local gate with existing developer tools run `bash tests/local-ci.sh`. Add `--browser` with a resolvable Playwright Node package and local Chrome. [Verification instructions](docs/WORKBENCH.md#reproduction) explain the environment and limits. There is no hosted CI claim.
 
-Branch `engineering/ai-qualification` extends the private workbench from `engineering/advanced-flagship`. The engineering mandate is narrower than the future research and production roadmap. All historical evidence and the previous MVP remain at their original checkpoints. The project [license](LICENSE) grants no distribution rights.
+Branch `engineering/real-world-intelligence` continues the verified `engineering/ai-qualification` workbench. The engineering mandate is narrower than the future research and production roadmap. All historical evidence and the previous MVP remain at their original checkpoints. The project [license](LICENSE) grants no distribution rights.
