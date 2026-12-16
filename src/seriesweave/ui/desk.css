@@ -586,3 +586,56 @@ progress {
     gap: 7px;
   }
 }
+.arms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 14px;
+}
+.arms article {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.arms h3 {
+  text-transform: capitalize;
+  margin: 0;
+}
+.arms .result {
+  display: block;
+  font-size: 25px;
+  margin-top: 14px;
+}
+.result small {
+  font-size: 14px;
+  font-weight: 500;
+}
+.arms meter {
+  width: 100%;
+  height: 14px;
+}
+.arms .summaryline {
+  padding: 7px 0;
+}
+summary {
+  cursor: pointer;
+  color: #245897;
+  font-weight: 600;
+}
+.reason {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+  font-weight: 600;
+}
+.holdnote {
+  color: #7b4b10;
+  background: #fff4db;
+  padding: 12px;
+  border-radius: 8px;
+}
+details code {
+  display: block;
+  white-space: normal;
+  max-width: 240px;
+  overflow-wrap: anywhere;
+}

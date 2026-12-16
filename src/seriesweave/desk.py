@@ -9,7 +9,7 @@ from statistics import median
 
 from .intake import digest, require
 from .learning import encode
-from .match import Field, score, veto
+from .match import Field, explain_score, veto
 from .series import DISTRICTS, SOURCES, Release, changes, compare, read
 from .solver import sensitivity, solve
 
@@ -40,17 +40,17 @@ def mappings(a: Release, b: Release):
 
     left = [column(n, True) for n in labels]
     right = [column(n, False) for n in labels]
-    scores = [
-        [
-            0
-            if veto(x, y)
-            else 9000
-            if x.label == "South" and DISTRICTS[y.key] == "South"
-            else score(x, y, "cascade")
-            for y in right
-        ]
-        for x in left
-    ]
+
+    def evaluate(x: Field, y: Field):
+        reason = veto(x, y)
+        if reason:
+            return 0, reason
+        if x.label == "South" and DISTRICTS[y.key] == "South":
+            return 9000, "region"
+        return explain_score(x, y, "cascade")
+
+    explanations = [[evaluate(x, y) for y in right] for x in left]
+    scores = [[value for value, _ in row] for row in explanations]
     utility = [[s - 7000 for s in row] for row in scores]
     optimum, options = solve(utility)
     rows = []
@@ -68,6 +68,10 @@ def mappings(a: Release, b: Release):
                 else "Stable district ID",
                 "optimal": [labels[j] if j >= 0 else None for j in choices],
                 "scores": dict(zip(labels, scores[i], strict=True)),
+                "rules": {
+                    label: reason
+                    for label, (_, reason) in zip(labels, explanations[i], strict=True)
+                },
                 "utility": optimum,
                 "local_gap": gap["local_gap"],
                 "global_gap": gap["global_gap"],
@@ -110,9 +114,22 @@ def review(source: str, edition: int):
     }
 
 
+def view_seal(view: dict, data: dict) -> str:
+    if "feedback" not in data:
+        # Verify v0 events using their original representation.
+        view = {
+            **view,
+            "mappings": [
+                {k: v for k, v in m.items() if k != "rules"} for m in view["mappings"]
+            ],
+        }
+    return digest(encode(view))
+
+
 def validate(data: dict):
     require(
-        set(data) == {"source", "edition", "scope", "choice", "revision", "op"}
+        set(data) - {"feedback"}
+        == {"source", "edition", "scope", "choice", "revision", "op"}
         and type(data["revision"]) is int
         and 0 <= data["revision"] < 64
         and all(type(data[k]) is str for k in ("op", "scope", "choice"))
@@ -121,7 +138,25 @@ def validate(data: dict):
         and data["scope"] in ("edition", *DISTRICTS),
         "request",
     )
-    return review(data["source"], data["edition"])
+    view = review(data["source"], data["edition"])
+    if "feedback" in data:
+        f = data["feedback"]
+        require(
+            type(f) is dict
+            and set(f) == {"view", "reason", "version"}
+            and type(f["version"]) is int
+            and f["version"] == 1
+            and f["view"] == digest(encode(view))
+            and f["reason"]
+            in ("identity", "lineage", "ambiguous", "inconsistent", "other")
+            and (
+                f["reason"] == "other"
+                or (data["choice"] == "approve")
+                == (f["reason"] in ("identity", "lineage"))
+            ),
+            "feedback",
+        )
+    return view
 
 
 def check(data: dict, prior: list[dict], view: dict):
@@ -175,7 +210,7 @@ class Desk:
             )
             signed = data.pop("review", None)
             view = validate(data)
-            require(signed == digest(encode(view)), "revision_changed")
+            require(signed == view_seal(view, data), "revision_changed")
             check(data, events, view)
             events.append(data)
             previous = seal
@@ -207,7 +242,7 @@ class Desk:
                     require(event == data, "conflict")
                     return seq
             check(data, events, view)
-            body = encode({**data, "review": digest(encode(view))})
+            body = encode({**data, "review": view_seal(view, data)})
             seal = digest(parent.encode() + body)
             i = len(events) + 1
             self.db.execute(

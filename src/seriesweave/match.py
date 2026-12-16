@@ -119,18 +119,22 @@ def lexical(a: str, b: str) -> int:
 
 
 def score(a: Field, b: Field, route: str) -> int:
+    return explain_score(a, b, route)[0]
+
+
+def explain_score(a: Field, b: Field, route: str) -> tuple[int, str]:
     direct = a.key == b.key
     template = {"e": "east", "w": "west"}.get(a.key) == b.key
     stable = bool(a.identifier) and a.identifier == b.identifier
     path = normalize(a.label) == normalize(b.label)
     flags = {"direct": direct, "template": template, "id": stable, "path": path}
     if route in flags:
-        return 10000 * int(flags[route])
+        return 10000 * int(flags[route]), route
     if route == "cascade":
-        for i, hit in enumerate(flags.values()):
+        for i, (rule, hit) in enumerate(flags.items()):
             if hit:
-                return 10000 - i * 100
-    return lexical(a.label, b.label)
+                return 10000 - i * 100, rule
+    return lexical(a.label, b.label), "lexical"
 
 
 def _ordered(fields: Sequence[Field]) -> list[Field]:

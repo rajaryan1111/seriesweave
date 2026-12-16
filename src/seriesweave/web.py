@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import cast
 
 from .desk import Desk, benchmark, review
-from .intake import Fault
+from .intake import Fault, digest
 from .learning import encode
 from .ledger import connect
 from .lifecycle import summary
@@ -152,8 +152,10 @@ class Handler(BaseHTTPRequestHandler):
                     out = {"seq": desk.record(data)}
                     server.witness = desk.checkpoint()
                 elif self.path == "/api/review" and set(data) == {"source", "edition"}:
+                    view = review(data["source"], data["edition"])
                     out = {
-                        **review(data["source"], data["edition"]),
+                        **view,
+                        "view": digest(encode(view)),
                         "events": desk.log(),
                         "recovery": server.recovery,
                     }
