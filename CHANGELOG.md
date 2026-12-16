@@ -1,5 +1,14 @@
 # Change record
 
+## 1.0.0-rc.1 · Private candidate, untagged
+
+- Consolidated K and its eight original PR heads. All remain unmerged.
+- Protected SQLite transaction ownership and decision head checks. Kept the event schema and CLI stable.
+- Added destination inspection, explicit split, merge and tie counts, keyboard navigation and distinct historical evaluation context.
+- Prepared local verification, a disabled CI design, synthetic screenshots and the owner handoff. See [current status](docs/L8.md). No release, activation or distribution rights granted.
+
+## Historical documentation record
+
 **Provisional** · Depends on [EXECUTION_STATUS.md](docs/governance/EXECUTION_STATUS.md) · Require signed tags and evidence.
 
 ## Unreleased · 16 December 2026
