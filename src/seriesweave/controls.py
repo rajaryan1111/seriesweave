@@ -1,0 +1,102 @@
+"""Conventional pilot controls. No fitted production path or numerical predictors."""
+
+import json
+import math
+from collections import Counter
+
+from .annotation import Coordinate, annotate, axes
+from .match import lexical, normalize
+from .solver import solve
+
+
+def admissible(a: Coordinate, b: Coordinate) -> bool:
+    return (
+        a.dataset == b.dataset
+        and a.frequency == b.frequency
+        and a.unit == b.unit
+        and a.geo == b.geo
+        and a.adjustment == b.adjustment
+        and a.quarter == b.quarter
+    )
+
+
+def lexical_channels(left: str, right: str, n: int):
+    # Exactly two distinct document roles, repeated once per quarter per side.
+    x, y = normalize(left), normalize(right)
+
+    def overlap(p: set, q: set):
+        return round(10000 * len(p & q) / max(1, len(p | q)))
+
+    a, b = Counter(x.split()), Counter(y.split())
+    terms = sorted(a.keys() | b.keys())
+    weights = [
+        1 + math.log((2 * n + 1) / (1 + n * ((k in a) + (k in b)))) for k in terms
+    ]
+    v, w = (
+        [freq[k] * idf for k, idf in zip(terms, weights, strict=True)]
+        for freq in (a, b)
+    )
+    denom = math.hypot(*v) * math.hypot(*w)
+    return {
+        "lexical": lexical(left, right),
+        "tokens": overlap(set(a), set(b)),
+        "trigrams": overlap(
+            {x[i : i + 3] for i in range(len(x) - 2)},
+            {y[i : i + 3] for i in range(len(y) - 2)},
+        ),
+        "tfidf": round(10000 * math.sumprod(v, w) / denom) if denom else 0,
+        "frequency": round(10000 / n) if x == y and x else 0,
+    }
+
+
+def outcome(matrix: list[list[int]], truth: tuple[int, ...]):
+    optimum, support = solve(matrix)
+    answers = [v[0] if len(v) == 1 and v[0] >= 0 else None for v in support]
+    n = len(support)
+    correct = sum(k == j for k, j in zip(answers, truth, strict=True))
+    held = answers.count(None)
+    return {
+        "n": n,
+        "correct": correct,
+        "wrong": n - correct - held,
+        "held": held,
+        "ambiguous": sum(len(v) > 1 for v in support),
+        "coverage": (n - held) / n,
+        "objective": optimum,
+        "positive_edges": sum(s > 0 for row in matrix for s in row),
+        "candidate_recall": sum(matrix[i][j] > 0 for i, j in enumerate(truth)) / n,
+    }
+
+
+def controls(raw: bytes):
+    old, new = axes(raw)
+    reference = annotate(old, new)
+    truth = tuple(x["right"] for x in reference["labels"])
+    d = json.loads(raw)
+    a, b = (
+        " ".join([d["title"], *(fields[k] for k in ("geo", "unit", "freq", "s_adj"))])
+        for fields in d["dimensions"]
+    )
+    label = lexical_channels(a, b, len(old))
+    mask = [[int(admissible(x, y)) for y in new] for x in old]
+    tables = {
+        k: [[value * m for m in row] for row in mask] for k, value in label.items()
+    }
+    tables["coordinate"] = [[10000 * int(x == y) for y in new] for x in old]
+    tables["metadata"] = [[10000 * m * int(a == b) for m in row] for row in mask]
+    tables["period"] = [[10000 * int(x.quarter == y.quarter) for y in new] for x in old]
+    tables["combined"] = [
+        [m * round((label["tfidf"] + label["lexical"] + 20000) / 4) for m in row]
+        for row in mask
+    ]
+    return {
+        "candidate_pairs": len(old) * len(new),
+        "eligible": sum(map(sum, mask)),
+        "excluded": sum(1 - v for row in mask for v in row),
+        "controls": {name: outcome(table, truth) for name, table in tables.items()},
+        "without_period": {
+            name: outcome([[score] * len(new) for _ in old], truth)
+            for name, score in label.items()
+        },
+        "label_points": label,
+    }
