@@ -1,0 +1,33 @@
+# Comparison and inference design
+
+**Desk draft** · Depends on [RESEARCH_OBJECTIVES.md](RESEARCH_OBJECTIVES.md) · Inspect dependence assumptions.
+
+## Information available at decision time
+
+Fit on earlier development groups, select on disjoint later groups and calibrate on separate later groups. Keep publishers, release components and future labels sealed. Prior-only features stop at their cutoff. Incoming mapping may see both schemas, prior values, contemporaneous metadata and verifiably prior mappings. Hide incoming observations, future notices, future crosswalks and answer-bearing rows. Unmask admissible snapshots for T3 only after mapping lock. Report cold versus recurrent use and an ID-masked diagnostic separately.
+
+Normalize text with Unicode NFKC, case folding and whitespace normalization, retaining raw punctuation and scales. Use all compatible targets plus unmatched, flag unknowns for review. For costly reranking compare a common B2 top ten plus exact IDs, including all retrieval misses in the denominator. Audit full-set recall first. Never credit a scorer for a different pool.
+
+## D1-R candidate ladder
+
+| Arm | Proposed configuration | Control or failure to expose |
+| --- | --- | --- |
+| B0 | Unique exact stable code with grain, compatible unit and definition | Abstain on reuse, report ID availability |
+| B1 | Exact normalized full path, population, typed basis and documented conversions | No learned dictionary |
+| B2 | Equal mean token Jaccard and character trigram cosine. Header only versus header plus definition, cutoffs .70, .85, .95 | Missing features flagged. No incoming values |
+| B3 | Valentine 1.1.1 Coma schema only, use_instances false, use_schema true, max_n 0, delta .15 or .30, threshold 0, B2 acceptance grid | Verify exact implementation, offline resources and parity before eligibility |
+| B4 | Train-only character TF-IDF 3–5 grams, absolute difference, product and compatibility indicators. L2 logistic C .1, 1 or 10, intercept, max 1000 iterations | Fit from scratch. Test ID and publisher shortcuts |
+| B5 | Histogram gradient boosting on numeric similarities, basis, drift and missingness. Log loss, depth 2 or 3, 50 or 100 iterations, rate .05, minimum leaf 10, early stopping off | Compare B4 and inspect memorization |
+| B6 | Verified frozen S44 revision, 128-token cap, normalized mean pooling, cosine with B4 non-text features and same regularization grid | Conditional on rights, transfer and peak memory |
+| B7 | Conditional cross-encoder from same snapshot. Train final block and head only, BCE, two epochs, batch four, AdamW .00001 or .00002. One reviewed hard and one random verified negative per positive if available | Compare frozen head and B6 on identical lists. Log truncation |
+| B8 | Optional local cited extraction diagnostic only. Future signed snapshot and prompt, one call per block, temperature zero if supported, no tools | Ineligible in RP1. No selection credit |
+
+Use D1-R seed 16122026, at most six configurations and 30 CPU minutes per arm, with feature-cache cost logged separately. Preserve fixed methods. Lock conventional suite before counting difficulty. Select on development with zero known silent errors, most correct, then fewer wrong accepts, fewer minutes and smaller arm ID. No eligible winner means stop. Deterministic order by canonical ID never resolves a substantive ambiguity. Require all B0–B3 and at least one trained arm. Ineligible or timed-out arms remain untested. Preserve the extra v1 route comparisons in [EXPERIMENT_PROTOCOL.md](EXPERIMENT_PROTOCOL.md).
+
+Use the same vetoes, assignment and canonical question order in score attribution. Separate local versus global assignment, fixed versus adaptive questions, ID, definition, unit features, history, calibration and metadata ablations. Retain safety vetoes even when removing features. Compare stronger learners against the best eligible B0–B5. Rehearse active acquisition on development only against random, least confidence, margin and fixed disagreement controls. Rank estimated avoided loss per minute, keep a random audit and measure verified labels per hour. Never query evaluation labels for fitting. Counterbalance human order across independent readers without showing the same case twice. A fixed answer bank measures scripted decisions only.
+
+## E2-R confirmation design
+
+For one prespecified candidate and development-selected comparator define publisher effect as mean paired difference within publisher and primary estimate as the equal-weight mean across independent publishers. Freeze practical margin, error rates, desired power, attrition, components and variance assumptions before access. Estimate variance from lawful development or pilot evidence. Simulate coverage and power under nested dependence before confirming design. With adequate independent support resample publishers then sampled release components within each selected publisher, retaining pairs, 10,000 draws and percentile limits. Report leave-one-publisher-out sensitivity. Shared adaptive budgets require a full policy rerun or independent component budgets. Withhold intervals if unsupported. Apply Holm step-down at .05 across T1, T3, T4 and T5 prespecified contrasts, comparing ordered p-values to .05 divided by remaining hypotheses until first failure.
+
+For independent differences in {−1,0,1} with mean δ and discordance q, variance = q−δ². Rough independent count ≈ (1.96√q + .842√(q−δ²))²/δ², about 351 at q=.20 and δ=4/60. Equal clusters of size m and correlation ρ inflate variance by 1+(m−1)ρ. At m=10 and ρ=.1, 60/1.9 ≈ 31.6 effective observations. Neither approximation sizes a nested publisher study. Two publishers yield descriptive effects only.
