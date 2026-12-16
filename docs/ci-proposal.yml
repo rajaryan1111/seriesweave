@@ -1,0 +1,32 @@
+# Inactive design. Requires the private ephemeral runner and authorization in L3.md.
+name: SeriesWeave private regression
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seriesweave-private-regression
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.repository == 'rajaryan1111/seriesweave' && github.event.repository.private && github.sha == vars.SERIESWEAVE_REVIEWED_SHA
+    runs-on:
+      group: seriesweave-ephemeral
+      labels: [self-hosted, macOS, ARM64]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify the reviewed source and run the local gate
+        shell: bash
+        env:
+          SEMGREP_SEND_METRICS: "off"
+        run: |
+          set -euo pipefail
+          unset SERIESWEAVE_PILOT
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          python3 -I -B -S tests/monitor.py bash tests/local-ci.sh --browser
+          git diff --exit-code

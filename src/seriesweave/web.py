@@ -180,8 +180,8 @@ class Handler(BaseHTTPRequestHandler):
                 if current != server.witness:
                     return self.send_error(503)
                 if self.path == "/api/decision":
-                    out = {"seq": desk.record(data)}
-                    server.witness = desk.checkpoint()
+                    seq, server.witness = desk.record_at(data, server.witness)
+                    out = {"seq": seq}
                 elif self.path == "/api/review" and set(data) == {"source", "edition"}:
                     view = review(data["source"], data["edition"])
                     out = {
@@ -218,6 +218,8 @@ class Handler(BaseHTTPRequestHandler):
                     raise Fault("request")
             self.reply(200, encode(out))
         except Fault as exc:
+            if str(exc) == "witness":
+                return self.send_error(503)
             self.reply(
                 409
                 if str(exc)

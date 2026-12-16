@@ -88,9 +88,9 @@ async function api(route, payload = {}) {
   return result;
 }
 function menu() {
-  $("#menu").innerHTML = sections
+  $("#menu").innerHTML = [0, 1, 2, 3, 10, 4, 5, 6, 9, 7, 8]
     .map(
-      (title, i) =>
+      (i) =>
         (i === 0
           ? '<div class="group">Review</div>'
           : i === 4
@@ -98,7 +98,7 @@ function menu() {
             : i === 7
               ? '<div class="group">Evaluation</div>'
               : "") +
-        `<button class="nav ${i === section ? "active" : ""}" data-act="nav" data-value="${i}" ${i === section ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icons[i]}"/></svg>${esc(title)}</button>`,
+        `<button class="nav ${i === section ? "active" : ""}" data-act="nav" data-value="${i}" ${i === section ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${icons[i]}"/></svg>${esc(sections[i])}</button>`,
     )
     .join("");
   $("#location").textContent = sections[section];
@@ -108,7 +108,11 @@ function menu() {
 function failure(err) {
   message.textContent = err.message.startsWith("review_hold")
     ? "Review held · this graph exceeds the exact solver limits."
-    : "Request failed · " + err.message + ". Refresh to check current state.";
+    : err.message.startsWith("stale")
+      ? "The session changed. Refresh before making another decision."
+      : err.message.includes("(429)")
+        ? "Benchmark cooling down. Wait three seconds and retry."
+        : "Could not verify the local response. Refresh to check current state.";
   box.innerHTML = card(
     "Workspace unavailable",
     pad(
@@ -121,13 +125,20 @@ function failure(err) {
 async function load(prefix = null) {
   const id = ++request;
   menu();
-  $(".filters").hidden = section >= 8;
-  document.body.classList.toggle("piloting", section >= 8);
+  $(".filters").hidden = section >= 7;
+  document.body.classList.toggle("piloting", section >= 7);
   $(".foot p").textContent = section === 9 ? "Private development" : "Fictional data · Private";
   message.textContent = "";
   box.setAttribute("aria-busy", "true");
   box.innerHTML = "<h2>Loading workspace…</h2>";
   try {
+    if (section === 7) {
+      const result = await api("models");
+      if (id !== request) return;
+      model = result;
+      render();
+      return;
+    }
     if (section === 8) {
       render();
       return;
@@ -147,10 +158,8 @@ async function load(prefix = null) {
       return;
     }
     const record = await api("review", selection());
-    const lab = section === 7 ? await api("models") : null;
     if (id !== request) return;
     data = record;
-    model = lab;
     caseRun = data.recovery.at(-1);
     render();
   } catch (err) {
@@ -210,6 +219,7 @@ function offset(n) {
 function proof(r) {
   return (
     `<h2>${esc(r.name)} · ${months[month]}</h2><p>${esc(r.issues.join(", ") || "SHA-256 verified · row spans in bytes")}</p>` +
+    "<p>Each row shows the prior and revised byte ranges. The end offset is excluded.</p>" +
     r.spans
       .map(([d, x, y, j, k]) => line(d, `[${offset(x)}, ${offset(y)}) → [${offset(j)}, ${offset(k)})`))
       .join("") +
@@ -247,12 +257,12 @@ function overview() {
       fmt(e.after),
       delta(e.delta),
       badge(e.status),
-      btn("proof", "Inspect ↗", "link", e.name),
+      btn("proof", "Inspect " + e.name + " ↗", "link", e.name),
     ]),
   );
   return (
     `<div class="stats">${stats}</div><div class="split">${trend()}<section class="card pad">${summary}</section></div>` +
-    card("Revision details", detail, badge(r.status))
+    card("Revision details", detail, "Network " + badge(r.status))
   );
 }
 function fields() {
@@ -569,8 +579,6 @@ function page() {
             )
           : "")
       );
-    case 7:
-      return lab();
     case 8:
       return (
         card(
@@ -690,18 +698,76 @@ function pilotPanel() {
 let atlas,
   leaf = "05",
   link;
+const onMap = (r) => ["tie", "approve", "proposed"].includes(r.state);
+const settled = (r) => ["approve", "proposed"].includes(r.state);
+
+function reversal(r) {
+  if (r.state === "approve" || r.state === "reject") return "Fixed by a reviewer for this session.";
+  if (r.loss == null) return "Blocked by a confirmed link or capacity limit.";
+  if (r.loss === 0) return "Either choice preserves the best total score. The solver abstains.";
+  return `${r.state === "proposed" ? "Removing" : "Requiring"} this link would reduce the best total by ${fmt(r.loss)} points.`;
+}
+
+function incoming(code) {
+  const target = atlas.new.find((n) => n.code === code);
+  const links = atlas.rows.filter((r) => r.target === code && onMap(r));
+  const count = links.filter(settled).length;
+  const heading =
+    count > 1
+      ? "Merge proposal"
+      : links.some((r) => r.state === "tie")
+        ? "Ambiguous destination"
+        : count === 1
+          ? "Single incoming link"
+          : "No incoming proposal";
+  show(
+    code + " · " + target.title,
+    `<p class="rankhead"><strong>${heading}</strong> · Edition 2</p>` +
+      line("Parent", esc(atlas.new.find((n) => n.code === target.parent).title)) +
+      line("Link limit", fmt(target.capacity)) +
+      (links
+        .map((r) =>
+          line(
+            r.source + " · " + atlas.old.find((n) => n.code === r.source).title,
+            badge(r.state) + btn("leaf", "Show source " + r.source, "link", r.source),
+          ),
+        )
+        .join("") ||
+        "<p>No source currently points here. A missing proposal cannot establish a new category.</p>") +
+      "<p>Dashed links are alternatives. Only solid links count toward a proposed merge.</p>",
+  );
+}
+
 function register() {
   const a = atlas,
     old = a.old.filter((n) => n.parent),
     next = a.new.filter((n) => n.parent);
-  const current = old.find((n) => n.code === leaf);
-  const choices = a.rows.filter((r) => r.source === leaf);
-  const visible = a.rows.filter((r) => ["tie", "approve", "proposed"].includes(r.state));
+  const current = old.find((n) => n.code === leaf),
+    choices = a.rows.filter((r) => r.source === leaf);
+  const visible = a.rows.filter(onMap);
+  const count = (field) =>
+    new Set(
+      visible
+        .filter(settled)
+        .map((r) => r[field])
+        .filter((v, i, all) => all.indexOf(v) !== i),
+    ).size;
+  const held = choices.some((r) => r.state === "tie"),
+    active = choices.filter(settled);
+  const summary = held
+    ? "Review required · equal optima"
+    : active.length > 1
+      ? "Split proposal"
+      : active.length === 0
+        ? "No selected link"
+        : active[0].state === "approve"
+          ? "Reviewer confirmed"
+          : "Proposed link";
   const paths = visible
     .map((r) => {
       const y = old.findIndex((n) => n.code === r.source) * 48 + 24;
       const z = next.findIndex((n) => n.code === r.target) * 48 + 24;
-      return `<path class="${esc(r.state)}" d="M0 ${y} C52 ${y} 48 ${z} 100 ${z}"/>`;
+      return `<path class="${esc(r.state)} ${r.source === leaf ? "traced" : ""}" d="M0 ${y} C52 ${y} 48 ${z} 100 ${z}"/>`;
     })
     .join("");
   const replay = a.latest !== a.revision;
@@ -716,30 +782,39 @@ function register() {
             .join("")}</ul></li>`,
       )
       .join("");
-  const map = `<div class="weave"><div>${old.map((n) => btn("leaf", esc(n.code + " " + n.title), n.code === leaf ? "primary" : "", n.code)).join("")}</div>
- <svg viewBox="0 0 100 ${next.length * 48}" preserveAspectRatio="none" role="img" aria-label="Proposed links and unresolved ties">${paths}</svg>
- <div>${next.map((n) => `<div class="${visible.some((r) => r.target === n.code && r.source === leaf) ? "trace" : ""}">${esc(n.code)} ${esc(n.title)}</div>`).join("")}</div></div>`;
-  const held = choices.some((r) => r.state === "tie");
+  const map = `<div class="maplabels"><span>Edition 1 · Sources</span><span>Edition 2 · Destinations</span></div>
+ <div class="weave"><div>${old.map((n) => `<button type="button" data-act="leaf" data-value="${esc(n.code)}" aria-pressed="${n.code === leaf}" class="${n.code === leaf ? "primary" : ""}">${esc(n.code + " " + n.title)}</button>`).join("")}</div>
+ <svg viewBox="0 0 100 ${next.length * 48}" preserveAspectRatio="none" role="img" aria-label="Solid proposals and approvals, dashed ties">${paths}</svg>
+ <div>${next.map((n) => btn("incoming", n.code + " " + n.title, visible.some((r) => r.target === n.code && r.source === leaf) ? "trace" : "", n.code)).join("")}</div></div>
+ <div class="mapkey"><span>Proposal</span><span>Equal alternatives</span><span>Approved</span></div>
+ <p class="help">Choose a source to rank its links or a destination to see its incoming sources.</p>`;
   const ranks = choices
     .map(
       (
         r,
       ) => `<div class="rank"><div class="row"><b>${esc(next.find((n) => n.code === r.target).title)}</b>${badge(r.state)}</div>
- <div class="row"><span>${fmt(r.scores.blend)} bp · Δ ${fmt(r.loss)}</span>${btn("inspect", "Inspect " + esc(r.target), "link", r.id)}</div></div>`,
+ <div class="row"><span>${fmt(r.scores.blend)} bp · ${r.loss === null ? "Fixed or blocked" : "Δ " + fmt(r.loss)}</span>${btn("inspect", "Inspect " + r.target, "link", r.id)}</div></div>`,
     )
     .join("");
   return (
-    `<div class="row title"><div><h1>Lumen craft register</h1><p>Synthetic classification · Edition 1 → 2 · No learned scores</p></div>
+    `<div class="row title"><div><h1>Lumen craft register</h1><p>Synthetic classification · Deterministic matching</p></div>
  <div class="actions">${badge((replay ? "Read-only replay · " : "Revision ") + a.revision)}${a.revision ? btn("prefix", "Previous step", "", a.revision - 1) : ""}${replay ? btn("prefix", "Next step", "", a.revision + 1) : ""}${a.latest ? btn("prefix", replay ? "Latest graph" : "Original graph", "", replay ? a.latest : 0) : ""}</div></div>` +
-    `<div class="split">${card("Correspondence graph", map + pad('<div class="legend">Solid · proposal or approval &nbsp; Dashed · tied &nbsp; Blank · unmatched</div><p>One branch to several shows a split. Converging branches show a merge.</p>'), "E1 → E2")}
- ${card("Ranked links", `<div class="rankhead">${esc(leaf)} · ${esc(current.title)}<br><strong>${held ? "Review required · equal optima" : "Human confirmation only"}</strong></div>` + ranks)}</div>` +
+    `<div class="mapstats">${[
+      ["split source", count("source")],
+      ["merged destination", count("target")],
+      ["tied link", visible.filter((r) => r.state === "tie").length],
+      ["unmatched source", old.filter((n) => !visible.some((r) => r.source === n.code)).length],
+    ]
+      .map(([key, v]) => `<div><strong>${fmt(v)}</strong> ${key}${v === 1 ? "" : "s"}</div>`)
+      .join("")}</div>` +
+    `<div class="split">${card("Correspondence graph", map, btn("nav", "Log & recovery", "link", 6))}
+ ${card("Ranked links", `<div class="rankhead ${held ? "uncertain" : ""}" role="status">${esc(leaf)} · ${esc(current.title)}<br><strong>${summary}</strong></div>` + (ranks || pad("No compatible candidates.")))}</div>` +
     card(
       "Hierarchy & evidence",
-      pad(`<details><summary>Explore both trees and link limits</summary><div class="trees"><ul>Edition 1${tree(a.old)}</ul><ul>Edition 2${tree(a.new)}</ul></div></details>
- <p>${esc(a.version)} · compatible parent groups only · cut ${fmt(a.cut)} bp · objective ${fmt(a.value)} bp</p>
- <p>Δ is the objective loss from reversing a link. Zero means ambiguity. Similarity scores have no probability calibration.</p>
- <code>${esc(a.view)}</code>`),
-      btn("nav", "Log & recovery", "link", 6),
+      pad(`<details><summary>Explore both trees and link limits</summary><div class="trees"><div>Edition 1<ul>${tree(a.old)}</ul></div><div>Edition 2<ul>${tree(a.new)}</ul></div></div></details>
+ <p>${esc(a.version)} · compatible parent groups · cut ${fmt(a.cut)} bp · objective ${fmt(a.value)} bp</p>
+ <p>Δ measures the cost of reversing a choice. A tie costs zero. Scores use basis points (bp) and carry no probability estimate.</p>
+ <p>Snapshot SHA-256</p><code>${esc(a.view)}</code>`),
     )
   );
 }
@@ -758,6 +833,7 @@ function inspect(id) {
       Object.entries(r.scores)
         .map(([k, v]) => line(k, fmt(v) + " bp"))
         .join("") +
+      `<p class="holdnote">${esc(reversal(r))}</p>` +
       "<p>Blend uses 45% token overlap, 35% TF-IDF and 20% edit similarity. Tool notes are reviewer-only. A decision fixes this pair for the session.</p>",
     editable
       ? btn("align", "Reject link", "deny", "reject") + btn("align", "Approve link", "primary", "approve")
@@ -777,6 +853,12 @@ function render() {
     box.innerHTML =
       `<div class="row title"><div><h1>Benchmarks</h1><p>Local measurements · Fixed fictional workloads</p></div></div>` +
       page();
+    return;
+  }
+  if (section === 7) {
+    box.innerHTML =
+      `<div class="row title"><div><h1>Model lab</h1><p>Historical experiments · Synthetic evaluations only</p></div>${badge("disabled")}</div>` +
+      lab();
     return;
   }
   const status = decided("edition")?.choice || (!canAccept() ? "hold" : "pending");
@@ -881,8 +963,12 @@ document.addEventListener("click", async (e) => {
     $("#edition").value = value;
     section = 0;
     await load();
+    box.focus();
   }
-  if (act === "reload") await load();
+  if (act === "reload") {
+    await load();
+    box.focus();
+  }
   if (act === "pilot-proof") sourceProof(Number(value));
   if (act === "pilot-filter") {
     revisions = !revisions;
@@ -897,10 +983,12 @@ document.addEventListener("click", async (e) => {
         btn("pilot-save", "Confirm lineage", "primary", "approve"),
     );
   if (act === "leaf") {
+    if (modal.open) modal.close();
     leaf = value;
     render();
     $(".weave .primary").focus();
   }
+  if (act === "incoming") incoming(value);
   if (act === "inspect") inspect(value);
   if (act === "prefix") {
     await load(Number(value));
@@ -911,7 +999,8 @@ document.addEventListener("click", async (e) => {
   for (const field of document.querySelectorAll(".filters select")) field.disabled = true;
   button.disabled = true;
   if (modal.open) modal.close();
-  message.textContent = "Working…";
+  message.textContent = act === "measure" ? "Measuring local workloads…" : "Working…";
+  box.setAttribute("aria-busy", "true");
   try {
     if (act === "align") {
       await api("decision", {
@@ -957,6 +1046,7 @@ document.addEventListener("click", async (e) => {
       });
       caseRun = null;
       await load();
+      box.focus();
     } else {
       if (act === "recover") caseRun = await api("recover");
       else bench = await api("benchmark");
@@ -967,6 +1057,7 @@ document.addEventListener("click", async (e) => {
     failure(err);
   } finally {
     busy = false;
+    box.setAttribute("aria-busy", "false");
     for (const field of document.querySelectorAll(".filters select")) field.disabled = false;
     button.disabled = false;
   }

@@ -1,60 +1,62 @@
 # SeriesWeave
 
-**A private workbench for reviewing revised statistics.** A monthly network total still reads 5,986. Two of its districts changed by 120 trips in opposite directions. See which reports were affected, inspect the source rows and decide whether an edition is safe to accept.
+**Trace a statistical correction from its source row to every affected report.**
 
-The default session uses original fictional releases. An optional [private Eurostat pilot](docs/H8.md) replays two specific, previously admitted EU GDP vintages. No other external inputs, public use, deployment or scientific evaluation are authorized. Deterministic reconciliation is active. All five learned challengers across E6, F3 and G3–G4 remain rejected. In the latest 96 synthetic decisions, a frequency lookup matched both replacements with 62 correct and zero wrong. See the [qualification verdict and five-minute tour](docs/G8.md).
+June ridership still reads **5,986**. Elm gained 120 trips and Bank lost 120. The published total looks unchanged, yet both districts and their regional reports need a review. SeriesWeave reconstructs each edition, shows where the revisions cancel and records the evidence behind a human decision.
 
-## Classification review
+Private **1.0.0-rc.1** · Python and SQLite · Local, single-user demonstration · Deterministic matching
 
-Choose **Classification** to compare two fictional editions of the Lumen craft register. Inspect the 01 split, 30 merge and two equally ranked polishing links. Resolve them using reviewer-only notes and replay the graph before the correction. [Walkthrough](docs/J7.md) · [Exact solver](docs/J3.md) · [Controls](docs/J4.md) · [Evidence and limits](docs/J9.md) · [Conditional admission](docs/J10.md) · [Independent review dossier](docs/K1.md).
+[Three-minute tour](docs/L6.md) · [Architecture and algorithms](docs/L6.md#architecture) · [Benchmarks](docs/L7.md) · [Release status](docs/L8.md)
 
-Run **Benchmarks** for a live comparison of exact component solving and whole-component abstention. Compare the seven fictional controls, then open **Inspect links**. See [scale qualification](docs/K4.md), [local readiness](docs/K9.md) and the [K decision tracker](docs/K10.md).
+![Two district corrections cancel in the Halcyon Transit network](docs/screens/overview.png)
 
-## Run the workbench
+## Run locally
 
-Use a trusted checkout or the extracted source directory on macOS. Final qualification used arm64 CPython 3.15.3 with SQLite 3.55.0. No package installation, environment file, cloud account, GPU or build step is required for the product.
+Use the repository root or the extracted `source` directory on a trusted Mac. The tested stack is arm64 CPython 3.15.3 and SQLite 3.55.0, with Chrome for the interactive demo. No runtime package install, environment file, account, GPU or build step.
 
 ```sh
-python3 -I -B -S -c 'import sys,sqlite3; print(sys.version,sqlite3.sqlite_version)'
+unset SERIESWEAVE_PILOT
+python3 -I -B -S -c 'import sys, sqlite3; print(sys.version, sqlite3.sqlite_version)'
 python3 -I -B -S tests/check.py
 (cd src && python3 -E -B -S -m seriesweave.web)
 ```
 
-Open the printed `http://127.0.0.1:<port>` in a local browser. Keep Terminal open while reviewing. Close the server with Control-C. This discards the private SQLite session. Run only on a trusted, single-user computer. Keep the entire source tree and its pinned artifact together.
+Open the printed loopback address. Keep Terminal open. Control-C ends the disposable session. The service is intended for a trusted local owner. Do not share the port, session key or private pilot material.
 
-| Try this | What to verify |
-| --- | --- |
-| Halcyon Transit · E1 → E2 · Jun | Elm +120, Bank −120, network unchanged. Change month or chart series. Inspect a source hash and row offsets. |
-| Schema changes and Field mappings | Inspect versioned area aliases, compatibility, score and global gap. Open Elm, select identity verified and approve. Review the edition with the source-checked reason. |
-| Impact graph and History & replay | Follow the network to districts. Replay E3 and inspect the new total. |
-| Arden Grid · E1 → E2 | Open either South mapping. Two optimal alternatives and incomplete evidence block approval. Record a rejection. |
-| Activity log | Rehearse an interrupted write and verify the restored decision count. |
-| Model lab and Benchmarks | Inspect the failed qualification and reliability bins. Run an actual 30-sample local measurement. |
-
-## Private vintage pilot
-
-Use the [owner decision record](docs/H1-DECISIONS.md) and [run guide](docs/H8.md). The private files are deliberately separate from Git. The Eurostat view explains an unchanged overlap of 22 quarters, exact source coordinates and why training stopped. The fictional views demonstrate dependencies and ambiguous identities. Only the current H receipt pair can start the private mode.
-
-## Terminal demonstration
+For a terminal-only review run these commands separately from the same directory.
 
 ```sh
+(cd src && python3 -E -B -S -m seriesweave demo)
 (cd src && python3 -E -B -S -m seriesweave flagship)
 (cd src && python3 -E -B -S -m seriesweave flagship --json)
-(cd src && python3 -E -B -S -m seriesweave walkthrough)
 ```
 
-`flagship` scripts two reviews against a new disposable database. The original `demo`, `walkthrough`, `ingest`, `history`, `match`, `compare`, `impact`, `provenance`, `recovery` and denial commands remain available. `evaluate` explicitly reruns the **old rejected E6** comparison. The web application reads a pinned report and never fits a model.
+`demo` compares East and West with exact integers. `flagship` exercises two fictional publishers, historical comparison, a blocked review, model rejection and transaction recovery. See the [CLI guide](docs/MVP.md) for individual stages.
 
-## Verification and design
+## What can a reviewer check?
 
-- [Authorization and limits](docs/GATES.md), [failure analysis](docs/G1.md), [public documentation review and pending admission request](docs/G2.md)
-- [Residual protocol](docs/G3.md), [linear results](docs/G3-results.md), [neural checks](docs/G4.md), [optimizer comparison](docs/G5.md)
-- [Feedback and API changes](docs/G6.md), [local CI and M3 measurements](docs/G7.md)
-- [Architecture, storage, mathematical details and API](docs/WORKBENCH.md)
-- [F1–F8 decisions, checks and restrictions](docs/ADVANCED.md)
-- [Earlier engineering comparison protocol](docs/F3.md) and [measured outcomes](docs/QUALIFICATION.md)
-- [Original CLI contract](docs/MVP.md), [original comparison](docs/E6-CONTRACT.md) and [prior measurements](docs/MEASUREMENTS.md)
+|Question|Workbench action|
+|---|---|
+|Was the total unaffected or did changes cancel?|Follow a district through **Impact graph**, then inspect source byte offsets and SHA-256 fingerprints.|
+|Which version was available at a given time?|Use **History & replay** and compare the receipt and release clocks in the CLI walkthrough.|
+|Does a renamed field still mean the same thing?|Compare **Schema changes** with **Field mappings**. Inspect the two unresolved South fields in Arden Grid.|
+|Did one category split, or are there equally good alternatives?|Choose **Classification**. Source 01 splits, destination 30 merges two sources, and source 05 needs reviewer-only tool notes.|
+|Can a decision survive a failed write?|Record a choice, replay earlier revisions and run **Activity log → Test recovery** on a disposable copy.|
 
-`tests/check.py` uses only the standard library. For the complete local gate with existing developer tools run `bash tests/local-ci.sh`. Add `--browser` with a resolvable Playwright Node package and local Chrome. [Verification instructions](docs/WORKBENCH.md#reproduction) explain the environment and limits. There is no hosted CI claim.
+![Lumen classification graph with a split, a merge and a held polishing decision](docs/screens/alignment.png)
 
-Branch `engineering/real-world-intelligence` continues the verified `engineering/ai-qualification` workbench. The engineering mandate is narrower than the future research and production roadmap. All historical evidence and the previous MVP remain at their original checkpoints. The project [license](LICENSE) grants no distribution rights.
+## Engineering evidence
+
+The release uses a capacitated flow solver with exact per-edge sensitivity. On an 8 GiB Apple M3, two controlled runs measured **41.55× and 41.62×** speedups in median runtime over the reference solver on the same 80-edge fixture. The larger synthetic workload solved 2,460 candidate edges across 31 independent components. Joining them with 30 bridges forced a complete hold. These results exclude retrieval and parsing. [Method, raw workload definitions and limits](docs/L7.md).
+
+Five learned candidates failed their respective gates. On the latest 96 synthetic decisions, linear, shallow neural and lookup methods each returned 62 correct. No learned scorer is active. [Residual protocol](docs/G3.md) · [Linear results](docs/G3-results.md) · [Neural findings](docs/G4.md) · [Prior qualification](docs/QUALIFICATION.md).
+
+The default demonstration uses authored fixtures. The optional [historical Eurostat pilot](docs/H8.md) requires the owner's two separately protected receipts. The 22 shared quarters had unique coordinate matches. No NACE classification exports were acquired. [Independent review remains open](docs/K1.md). No scientific or public deployment claim.
+
+## Further reading
+
+- [Local CI and inactive workflow](docs/L3.md) · [Security and deployment decision](docs/L5.md) · [Private reporting](SECURITY.md)
+- [Journal protection](docs/L2.md) · [Exact sensitivity proof](docs/K4.md) · [API and storage](docs/WORKBENCH.md) · [Classification endpoint](docs/J6.md)
+- [Recruiter tour, interview questions and résumé examples](docs/L6.md) · [Integration plan](docs/L1.md) · [Final tracker](docs/L8.md)
+
+The private project notice in [LICENSE](LICENSE) applies. No public release or redistribution authorized.

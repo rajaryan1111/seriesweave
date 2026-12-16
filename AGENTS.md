@@ -1,5 +1,9 @@
 # Working in SeriesWeave
 
+The documentation-only mandate below is a historical record. For current RC status and remaining holds see [the release tracker](docs/L8.md). Follow the latest explicit owner mandate. No standing permission to continue implementation, merge, retrieve assets, train, publish or deploy.
+
+## Historical documentation mandate
+
 **Desk draft** · Depends on [PROJECT_CHARTER.md](docs/governance/PROJECT_CHARTER.md) · Check no implicit experiment approval.
 
 Read [EXECUTION_STATUS.md](docs/governance/EXECUTION_STATUS.md), [MEMORY.md](docs/canonical/MEMORY.md), [DECISION_LOG.md](docs/governance/DECISION_LOG.md) and [AGENT_INSTRUCTIONS.md](docs/governance/AGENT_INSTRUCTIONS.md) first. Confirm privacy, branch, base, remote divergence and local edits. A request to continue resumes the last authorized phase only.
