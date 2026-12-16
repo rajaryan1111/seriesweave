@@ -24,7 +24,9 @@ class Timeline:
 
     def _add(self, event: Event) -> "Timeline":
         require(
-            type(event.received) is int
+            bool(re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", event.period))
+            and not event.period.startswith("0000")
+            and type(event.received) is int
             and 0 <= event.received < 2**63
             and (not self.events or event.received >= self.events[-1].received),
             "invalid_receipt_order",

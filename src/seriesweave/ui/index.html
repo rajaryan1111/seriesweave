@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="review-key" content="SESSION_KEY" />
+    <link rel="icon" href="/icon.svg" />
+    <title>SeriesWeave · Revision desk</title>
+    <link rel="stylesheet" href="/desk.css" />
+    <script defer src="/desk.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to workspace</a>
+    <aside>
+      <div class="logo">
+        <svg width="31" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M2 8h8l11 16h9M2 24h8L21 8h9" stroke="#5ce2c6" stroke-width="4" fill="none" />
+          <path d="M2 16h6m16 0h6" stroke="#fff" stroke-width="4" /></svg
+        >SeriesWeave
+      </div>
+      <nav id="menu" aria-label="Workspace"></nav>
+      <div class="foot">
+        <span class="signal"></span> Local session
+        <p>Fictional data · Private</p>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div class="crumb">Workspace <span> / </span><b id="location">Overview</b></div>
+        <div class="filters">
+          <select id="source" aria-label="Publisher">
+            <option value="transit">Halcyon Transit</option>
+            <option value="grid">Arden Grid</option></select
+          ><select id="edition" aria-label="Edition pair">
+            <option value="2">E1 → E2</option>
+            <option value="3">E2 → E3</option>
+          </select>
+        </div>
+      </header>
+      <div id="notice" role="status"></div>
+      <div id="content" tabindex="-1" aria-busy="true"><h1>Loading editions…</h1></div>
+    </main>
+    <dialog id="modal" aria-labelledby="question"></dialog>
+  </body>
+</html>

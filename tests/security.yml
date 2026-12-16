@@ -1,0 +1,45 @@
+rules:
+  - id: seriesweave-no-dynamic-code
+    languages: [python]
+    severity: ERROR
+    message: No dynamic code or active deserialization
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.$F(...)
+      - pattern: marshal.$F(...)
+      - pattern: __import__(...)
+  - id: seriesweave-no-dynamic-sql
+    languages: [python]
+    severity: ERROR
+    message: Use constant SQL with parameters
+    pattern-either:
+      - pattern: $DB.execute(f"...", ...)
+      - pattern: $DB.execute($X + $Y, ...)
+      - pattern: $DB.executescript($ARG + $Y)
+  - id: seriesweave-offline
+    languages: [python]
+    severity: ERROR
+    message: No network or command interpreter
+    pattern-either:
+      - pattern: socket.$X(...)
+      - pattern: requests.$X(...)
+      - pattern: urllib.request.urlopen(...)
+      - pattern: os.system(...)
+      - pattern: subprocess.$X(..., shell=True, ...)
+  - id: seriesweave-errors
+    languages: [python]
+    severity: ERROR
+    message: No raw tracebacks or insecure temporary filenames
+    pattern-either:
+      - pattern: traceback.print_exc(...)
+      - pattern: tempfile.mktemp(...)
+  - id: no-executable-browser-code
+    languages: [javascript]
+    message: No dynamic execution or document writers
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: document.write(...)
+      - pattern: $E.insertAdjacentHTML(...)

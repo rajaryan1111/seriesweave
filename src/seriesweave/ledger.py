@@ -112,7 +112,14 @@ class Ledger:
         """)
 
     def receive(self, snap: Snapshot, received: int) -> str:
-        self._guard()
+        self.verify()
+        last = self.db.execute(
+            "SELECT received FROM receipts ORDER BY seq DESC LIMIT 1"
+        ).fetchone()
+        require(
+            type(received) is int and (not last or received >= last[0]),
+            "invalid_receipt_order",
+        )
         require(snap == fixture(snap.key), "untrusted_edition")
         require(
             self.db.execute("SELECT COUNT(*) FROM receipts").fetchone()[0] < 1024,
@@ -135,11 +142,14 @@ class Ledger:
             "corrupt_store",
         )
         seen: set[str] = set()
-        for i, (seq, key, pin, status) in enumerate(
-            db.execute("SELECT seq,id,hash,status FROM receipts ORDER BY seq"), 1
+        previous = -1
+        for i, (seq, key, pin, status, received) in enumerate(
+            db.execute("SELECT seq,id,hash,status,received FROM receipts ORDER BY seq"),
+            1,
         ):
             require(
                 i == seq
+                and received >= previous
                 and i <= 1024
                 and pin == fixture(key).digest
                 and status == ("duplicate" if key in seen else "stored"),
@@ -148,6 +158,7 @@ class Ledger:
             if key not in seen:
                 require(self._intake.read(key) == fixture(key), "untrusted_edition")
             seen.add(key)
+            previous = received
         require(
             len(seen) == db.execute("SELECT count(*) FROM editions").fetchone()[0],
             "missing_receipt",

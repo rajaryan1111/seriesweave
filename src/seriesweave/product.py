@@ -123,6 +123,10 @@ def recover(snaps: tuple[Snapshot, ...]):
 
 
 def scenario(command: str) -> dict[str, object]:
+    if command == "flagship":
+        from .flagship import demonstrate
+
+        return demonstrate()
     if command == "evaluate":
         from .learning import run
 
@@ -170,6 +174,10 @@ def scenario(command: str) -> dict[str, object]:
 
 
 def render(data: dict) -> str:
+    if "timeline" in data:
+        from .flagship import transcript
+
+        return transcript(data)
     lines = ["SeriesWeave | fictional orders | private offline engineering"]
     if "metrics" in data:
         for name, row in data["metrics"].items():
