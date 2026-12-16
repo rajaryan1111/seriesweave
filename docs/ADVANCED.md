@@ -19,3 +19,7 @@ Reproduced the archived E6 result, walkthrough, MVP suite and remote file manife
 ### F2
 
 Two fictional publishers, six releases and 144 observations. Strict unquoted CSV or a canonical JSON array, ASCII subset of UTF-8, 64 KiB and 24 coordinates per release. Explicit missing and suppressed readings withhold affected comparisons. Monthly aggregates rebuild from disjoint district observations. Receipt conflicts cannot replace the stored revision. Only internal reviewed pins enter the product. No arbitrary file ingestion.
+
+### F3
+
+Old maximum score 6928 reproduced. New prospective validation chose pointwise logistic and cascade. Later 72 positions yielded 7 correct and 65 holds versus 41 and 31 with cascade. The alternative pairwise fit issued seven wrong recommendations. Neither qualifies. The frozen input and truth hashes bind each block jointly. No further fitting decisions on the exposed final block. The full plan and ledger are private artifacts.
