@@ -639,3 +639,82 @@ details code {
   max-width: 240px;
   overflow-wrap: anywhere;
 }
+.nodes button span,
+.nodes button small {
+  display: block;
+}
+.nodes button small {
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+.nodes .changed {
+  background: #f4f2ff;
+}
+.nodes .selected {
+  background: #e5f8f4;
+  outline-offset: 2px;
+}
+.nodes button:focus-visible {
+  outline: 3px solid #d76a08;
+}
+.nodebox {
+  padding: 20px 12px 12px;
+}
+.hint {
+  font-size: 13px;
+  text-align: center;
+  padding: 0 14px;
+}
+.scroll:focus-visible {
+  outline-offset: -3px;
+}
+tbody tr:hover {
+  background: #f1f7fc;
+}
+dialog td,
+dialog th {
+  padding: 10px;
+}
+@media (max-width: 600px) {
+  dialog {
+    padding: 17px;
+  }
+  dialog td,
+  dialog th {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+  .nodebox {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .nodebox .nodes button {
+    padding: 10px 2px;
+    min-width: 0;
+    white-space: normal;
+    font-size: 12px;
+  }
+  .nodebox .nodes:not(.four) button {
+    width: 42%;
+  }
+  .nodes button small {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .branches {
+    height: 28px;
+  }
+  .scroll td,
+  .scroll th {
+    padding-inline: 10px;
+  }
+  .summaryline {
+    flex-wrap: wrap;
+  }
+  .filters select {
+    max-width: 52vw;
+    min-width: 0;
+  }
+}

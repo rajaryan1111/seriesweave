@@ -62,6 +62,8 @@ async function run() {
     await has("Dependencies");
     await page.locator(".nodes button").first().click();
     await has("North, South");
+    assert.equal(await page.locator(".nodes button[aria-pressed=true]").count(), 1);
+    await has("Top-level total");
     await snap("impact");
     await click("History & replay");
     await click("Replay E3");
@@ -123,6 +125,25 @@ async function run() {
     await has("Missing or suppressed");
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await snap("mobile");
+    await click("Impact graph");
+    await has("Select a node");
+    const graph = page.getByRole("region", { name: "Network dependency tree" });
+    await graph.focus();
+    await page.keyboard.press("Tab");
+    assert(await page.locator(".nodes button:focus").count());
+    await page.keyboard.press("Enter");
+    await page.locator(".nodes button[aria-pressed=true]:focus").waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await snap("mobile-impact");
+    await page.route(
+      "**/api/review",
+      (route) => route.fulfill({ status: 200, contentType: "application/json", body: "invalid" }),
+      { times: 1 },
+    );
+    await click("Overview");
+    await has("Workspace unavailable");
+    await click("Refresh workspace");
+    await has("Energy revisions");
     await page.route("**/api/review", async (route) => {
       const reply = await route.fetch();
       const json = await reply.json();

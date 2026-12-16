@@ -20,6 +20,9 @@ def sample():
     from seriesweave.desk import Desk, review
     from seriesweave.experiment import fit, tables
     from seriesweave.ledger import connect
+    from seriesweave.neural import network, train
+    from seriesweave.qualification import assess, fit_logit, linear, queries, samples
+    from seriesweave.residual import dictionary, panels, split
     from seriesweave.series import read
     from seriesweave.solver import solve
 
@@ -64,6 +67,22 @@ def sample():
         assert len(measure("log_5", desk.log)) == 5
         assert measure("restore_5", desk.rehearse)["count"] == 5
         size = (Path(folder) / "live.db").stat().st_size
+    blocks = split(panels())
+    aliases = dictionary(blocks["lexicon"])
+    pairs = samples(queries(blocks["fit"], aliases))
+    residual = queries(blocks["final"], aliases)
+    for k, trainer, build, cut in (
+        ("linear", fit_logit, linear, 7000),
+        ("neural", train, network, 9500),
+    ):
+        weights = measure("train_" + k, lambda train_fn=trainer: train_fn(pairs))
+        score = build(weights)
+        for n in (1, 8, 16):
+            actions = measure(
+                k + "_" + str(n * 6),
+                lambda x=residual[:n], f=score, c=cut: assess(x, f, c),
+            )
+            assert actions["n"] == 6 * n and actions["wrong"] == 0
     g = frozen()
     weights = measure("fit_both", lambda: fit(g["fit"]))
     assert (

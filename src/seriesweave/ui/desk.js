@@ -45,7 +45,7 @@ const badge = (s) =>
 const btn = (action, label, cls = "", value = "") =>
   `<button type="button" data-act="${action}" data-value="${esc(value)}" class="${esc(cls)}">${esc(label)}</button>`;
 const table = (head, rows) =>
-  `<div class="scroll"><table><thead><tr>${head.map((t) => `<th scope="col">${esc(t)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  `<div class="scroll" role="region" tabindex="0" aria-label="${esc(head.join(", "))}"><table><thead><tr>${head.map((t) => `<th scope="col">${esc(t)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const head = (title, extra = "") => `<div class="cardhead"><h2>${esc(title)}</h2>${extra}</div>`;
 const card = (title, body, extra = "") => `<section class="card">${head(title, extra)}${body}</section>`;
 const line = (label, value) =>
@@ -96,10 +96,19 @@ function menu() {
     )
     .join("");
   $("#location").textContent = sections[section];
+  document.title = sections[section] + " · SeriesWeave";
+  $(".nav.active").scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 function failure(err) {
   message.textContent = "Request failed · " + err.message + ". Refresh to check current state.";
-  box.innerHTML = pad(btn("reload", "Refresh workspace"));
+  box.innerHTML = card(
+    "Workspace unavailable",
+    pad(
+      "Check the local session before retrying. A decision may have been recorded. " +
+        btn("reload", "Refresh workspace"),
+    ),
+  );
+  box.focus();
 }
 async function load() {
   const id = ++request;
@@ -241,12 +250,7 @@ function fields() {
 }
 function graph() {
   const node = (r) =>
-    btn(
-      "node",
-      r.name + " · " + fmt(r.after),
-      r.status + (focusNode === r.name ? " selected" : ""),
-      r.name,
-    );
+    `<button type="button" data-act="node" data-value="${esc(r.name)}" aria-pressed="${focusNode === r.name}" class="${esc(r.status)}${focusNode === r.name ? " selected" : ""}"><span>${esc(r.name)} · ${fmt(r.after)}</span><small>${esc(r.status)} ${r.delta != null ? delta(r.delta) : ""}</small></button>`;
   const group = (names, k) =>
     `<div class="nodes ${esc(k)}">${names.map((n) => node(find(n))).join("")}</div>`;
   const links = (d) =>
@@ -266,7 +270,8 @@ function graph() {
   return (
     card(
       "Dependencies · " + months[month],
-      `<div class="scroll"><div class="nodebox">${diagram}</div></div>` + monthBar(),
+      `<div class="scroll" tabindex="0" role="region" aria-label="Network dependency tree"><div class="nodebox">${diagram}</div></div><p class="hint">Select a node to inspect its inputs. A changed input can leave its parent total unchanged.</p>` +
+        monthBar(),
     ) +
     card(
       focusNode,
@@ -274,6 +279,15 @@ function graph() {
         line("Change", delta(r.delta)) +
           line("Reachable", r.reachable == null ? "Unknown" : r.reachable ? "Yes" : "No") +
           line("Inputs", esc(r.children.join(", ") || "Source observation")) +
+          line(
+            "Feeds",
+            esc(
+              current()
+                .filter((parent) => parent.children.includes(focusNode))
+                .map((parent) => parent.name)
+                .join(", ") || "Top-level total",
+            ),
+          ) +
           btn("proof", "Inspect evidence", "link", r.name),
       ),
       badge(r.status),
@@ -602,6 +616,7 @@ document.addEventListener("click", async (e) => {
   if (act === "reload") await load();
   if (!["commit", "recover", "measure"].includes(act)) return;
   busy = true;
+  for (const field of document.querySelectorAll(".filters select")) field.disabled = true;
   button.disabled = true;
   if (modal.open) modal.close();
   message.textContent = "Working…";
@@ -628,6 +643,7 @@ document.addEventListener("click", async (e) => {
     failure(err);
   } finally {
     busy = false;
+    for (const field of document.querySelectorAll(".filters select")) field.disabled = false;
     button.disabled = false;
   }
 });
