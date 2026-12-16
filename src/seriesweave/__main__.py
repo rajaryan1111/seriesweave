@@ -69,6 +69,7 @@ def main(args: list[str]) -> int:
         selectors = args[:-1] if machine else args
         case = selectors[0] if selectors else "demo"
         if len(selectors) == 1 and case in (
+            "flagship",
             "walkthrough",
             "ingest",
             "compare",

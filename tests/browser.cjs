@@ -1,98 +1,145 @@
 // Optional local Playwright smoke suite. The runtime never imports this module.
-const {chromium} = require("playwright");
-const {spawn} = require("node:child_process");
-const {once} = require("node:events");
+const { chromium } = require("playwright");
+const { spawn } = require("node:child_process");
+const { once } = require("node:events");
 const path = require("node:path");
 const assert = require("node:assert/strict");
 const output = process.argv[2];
 
 async function run() {
-  const server=spawn("python3",["-E","-B","-S","-m","seriesweave.web"],{
-    cwd:path.resolve(__dirname,"../src"),stdio:["ignore","pipe","inherit"]});
+  const server = spawn("python3", ["-E", "-B", "-S", "-m", "seriesweave.web"], {
+    cwd: path.resolve(__dirname, "../src"),
+    stdio: ["ignore", "pipe", "inherit"],
+  });
   let browser;
   try {
-    const [buffer]=await once(server.stdout,"data",{signal:AbortSignal.timeout(10000)});
-    const url=buffer.toString().trim();
-    assert.match(url,/^http:\/\/127\.0\.0\.1:\d+$/);
-    browser=await chromium.launch({channel:"chrome",headless:true});
-    const page=await browser.newPage({viewport:{width:1440,height:1050}});
+    const [buffer] = await once(server.stdout, "data", { signal: AbortSignal.timeout(10000) });
+    const url = buffer.toString().trim();
+    assert.match(url, /^http:\/\/127\.0\.0\.1:\d+$/);
+    browser = await chromium.launch({ channel: "chrome", headless: true });
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1050 } });
     page.setDefaultTimeout(5000);
-    const errors=[],external=[];
-    page.on("pageerror",err=>errors.push(err.message));
-    page.on("console",m=>{if(m.type()==="error") errors.push(m.text());});
-    await page.route("**/*",r=>{
-      if(new URL(r.request().url()).origin!==url){external.push("external");return r.abort();}
+    const errors = [],
+      external = [];
+    page.on("pageerror", (err) => errors.push(err.message));
+    page.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
+    await page.route("**/*", (r) => {
+      if (new URL(r.request().url()).origin !== url) {
+        external.push("external");
+        return r.abort();
+      }
       return r.continue();
     });
-    const button=name=>page.getByRole("button",{name,exact:true});
-    const click=async name=>button(name).click();
-    const has=async text=>page.getByText(text,{exact:false}).first().waitFor();
-    const snap=async name=>{
-      if(output)await page.screenshot({path:path.join(output,name+".png"),fullPage:true});
+    const button = (name) => page.getByRole("button", { name, exact: true });
+    const click = async (name) => button(name).click();
+    const has = async (text) => page.getByText(text, { exact: false }).first().waitFor();
+    const snap = async (name) => {
+      if (output) await page.screenshot({ path: path.join(output, name + ".png"), fullPage: true });
     };
-    const response=page.waitForResponse(url+"/api/review");
+    const response = page.waitForResponse(url + "/api/review");
     await page.goto(url);
-    const payload=await (await response).json();
+    const payload = await (await response).json();
     await has("Ridership revisions");
-    const total=payload.effects.at(-1);
-    assert.equal(await page.locator(".big").nth(1).textContent(),Number(total.after).toLocaleString("en-US"));
-    assert.equal(await page.locator("tbody tr").count(),7);
+    const total = payload.effects.at(-1);
+    assert.equal(
+      await page.locator(".big").nth(1).textContent(),
+      Number(total.after).toLocaleString("en-US"),
+    );
+    assert.equal(await page.locator("tbody tr").count(), 7);
     await snap("overview");
-    await page.locator("#series").selectOption({label:"North"});
+    await page.locator("#series").selectOption({ label: "North" });
     await click("Apr");
     await has("Apr 2026");
     await click("Jun");
     await page.locator("tbody button").first().click();
     await has(payload.history[0].hash);
     await click("Close");
-    await click("Schema changes");await has("Harbor → Bank");
-    await click("Impact graph");await has("Dependencies");
+    await click("Schema changes");
+    await has("Harbor → Bank");
+    await click("Impact graph");
+    await has("Dependencies");
     await page.locator(".nodes button").first().click();
     await has("North, South");
     await snap("impact");
-    await click("History & replay");await click("Replay E3");await has("E2 → E3 · Jan");
-    await page.locator("#edition").selectOption("2");await has("E1 → E2 · Jan");
-    await click("Provenance");await has(payload.history[1].hash);
-    await click("Field mappings");await click("Elm ↗");await click("Approve");
+    await click("History & replay");
+    await click("Replay E3");
+    await has("E2 → E3 · Jan");
+    await page.locator("#edition").selectOption("2");
+    await has("E1 → E2 · Jan");
+    await click("Provenance");
+    await has(payload.history[1].hash);
+    await click("Field mappings");
+    await click("Elm ↗");
+    await click("Approve");
     await has("Approve");
-    await click("Review edition");await click("Approve");
-    await page.getByRole("heading",{name:"Field mappings"}).waitFor();
+    await click("Review edition");
+    await click("Approve");
+    await page.getByRole("heading", { name: "Field mappings" }).waitFor();
     await page.locator("#content .title .approve").waitFor();
-    await click("Activity log");await has("Session decisions");
-    await click("Test recovery");await has("2 decisions restored");
+    await click("Activity log");
+    await has("Session decisions");
+    await click("Test recovery");
+    await has("2 decisions restored");
     await snap("recovery");
-    await page.locator("#source").selectOption("grid");await has("Arden Grid ·");
-    await click("Field mappings");await has("Parent region only");
-    await page.getByRole("button",{name:"South · field 3 ↗"}).first().click();
-    await has("Approval is blocked");assert.equal(await button("Approve").count(),0);
+    await page.locator("#source").selectOption("grid");
+    await has("Arden Grid ·");
+    await click("Field mappings");
+    await has("Parent region only");
+    await page.getByRole("button", { name: "South · field 3 ↗" }).first().click();
+    await has("Approval is blocked");
+    assert.equal(await button("Approve").count(), 0);
     await snap("ambiguity");
-    await click("Close");await click("Review edition");await click("Reject");
+    await click("Close");
+    await click("Review edition");
+    await click("Reject");
     await page.locator("#content .title .reject").waitFor();
-    await click("Model lab");await has("Both advanced candidates");
-    assert.equal(await page.locator("tbody tr").count(),14);
+    await click("Model lab");
+    await has("Both advanced candidates");
+    assert.equal(await page.locator("tbody tr").count(), 14);
+    await has("Adjusted ECE");
+    assert((await page.locator("main svg circle").count()) > 0);
     await snap("models");
-    await click("Benchmarks");await has("No measurements");
-    await click("Run benchmark");await has("Transit review");
+    await click("Benchmarks");
+    await has("No measurements");
+    await click("Run benchmark");
+    await has("Transit review");
     await snap("benchmarks");
-    await page.setViewportSize({width:390,height:844});
-    await click("Overview");await has("Energy revisions");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await click("Overview");
+    await has("Energy revisions");
     await has("Missing or suppressed");
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await snap("mobile");
-    await page.route("**/api/review",async route=>{
-      const reply=await route.fetch();
-      const json=await reply.json();
-      json.meta[0]='<img src=x onerror="alert(1)">';
-      await route.fulfill({response:reply,json});
+    await page.route("**/api/review", async (route) => {
+      const reply = await route.fetch();
+      const json = await reply.json();
+      json.meta[0] = '<img src=x onerror="alert(1)">';
+      for (const effect of json.effects) effect.spans[0][1] = "<em>untrusted offset</em>";
+      await route.fulfill({ response: reply, json });
     });
-    await click("Overview");await has("<img src=x");
-    assert.equal(await page.locator("img").count(),0);
-    assert.deepEqual(external,[]);
-    assert.deepEqual(errors,[]);
-    console.log("Browser passed",browser.version(),"· API parity, timeline, graph, pin, approval, hold, rejection, recovery, model reports, timings, mobile width, inert metadata and no off-origin page requests");
+    await click("Overview");
+    await has("<img src=x");
+    assert.equal(await page.locator("img").count(), 0);
+    await page.locator("tbody button").first().click();
+    await has("Provenance");
+    await page.locator("#modal").waitFor();
+    assert.equal(await page.locator("#modal em").count(), 0);
+    assert.match(await page.locator("#modal").innerText(), /invalid/);
+    assert.deepEqual(external, []);
+    assert.deepEqual(errors, []);
+    console.log(
+      "Browser passed",
+      browser.version(),
+      "· API parity, timeline, graph, pin, approval, hold, rejection, recovery, model reports, timings, mobile width, inert metadata and no off-origin page requests",
+    );
   } finally {
-    if(browser)await browser.close();
+    if (browser) await browser.close();
     server.kill("SIGINT");
   }
 }
-run().catch(err=>{console.error(err);process.exitCode=1;});
+run().catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});

@@ -1,40 +1,47 @@
 # SeriesWeave
 
-**Private deterministic engineering MVP** · One fictional monthly orders report. A correction moves two orders from West to East. Which outputs changed, what could a reviewer have known on February 4, and can a failed write leave half a correction behind?
+**A private workbench for reviewing revised statistics.** A monthly network total still reads 5,986. Two of its districts changed by 120 trips in opposite directions. See which reports were affected, inspect the source rows and decide whether an edition is safe to accept.
 
-Run on the qualified native macOS environment with Python 3.15.2 and its SQLite 3.54.1 module. No installation, network, environment file or service is required. Start from the trusted checkout or extracted source folder.
+This is a local engineering demonstration on original fictional releases. Real inputs, public use, deployment and scientific evaluation remain closed. Deterministic reconciliation is active. Both learned challengers failed qualification.
+
+## Run the workbench
+
+Use a trusted checkout or the extracted source directory on macOS. Final qualification used arm64 CPython 3.15.3 with SQLite 3.55.0. No package installation, environment file, cloud account, GPU or build step is required for the product.
 
 ```sh
+python3 -I -B -S -c 'import sys,sqlite3; print(sys.version,sqlite3.sqlite_version)'
 python3 -I -B -S tests/check.py
-cd src
-python3 -E -B -S -m seriesweave walkthrough
-python3 -E -B -S -m seriesweave walkthrough --json
-python3 -E -B -S -m seriesweave evaluate
-cd ..
-python3 -I -B -S tests/benchmark.py > benchmark.json
+(cd src && python3 -E -B -S -m seriesweave.web)
 ```
 
-The CLI reads fixed commands only. Append `--json` to each. Errors return code 2 with a bounded JSON diagnostic on stderr. A hold is a valid report. `evaluate` explicitly reruns the rejected synthetic candidate. Normal operation never trains or loads a model.
+Open the printed `http://127.0.0.1:<port>` in a local browser. Keep Terminal open while reviewing. Close the server with Control-C. This discards the private SQLite session. Run only on a trusted, single-user computer. Keep the entire source tree and its pinned artifact together.
 
-| Command | What to inspect |
+| Try this | What to verify |
 | --- | --- |
-| `ingest` and `provenance` | Pinned source bytes, version drift, SHA-256 and zero-based half-open row spans excluding LF |
-| `history` | Receipt order A, C, B versus publisher order A, B, C |
-| `match` | Candidate scores and all optimal alternatives. The separate tie is held |
-| `compare` and `impact` | East +2, West −2. Total is reachable and unchanged at 100 |
-| `recovery` | Forced rollback, retry, duplicate suppression, verified restore and stale writer denial |
-| `walkthrough` | All the above in one process with disposable SQLite state |
-| `demo`, `unit-conflict`, `missing-west`, `duplicate` | Original E1 comparison and denial cases |
-| `evaluate` | Engineering holdout results only. The logistic candidate made no accepted matches |
+| Halcyon Transit · E1 → E2 · Jun | Elm +120, Bank −120, network unchanged. Change month or chart series. Inspect a source hash and row offsets. |
+| Schema changes and Field mappings | Inspect versioned area aliases, compatibility, score and global gap. Approve Elm, then review and approve the edition. |
+| Impact graph and History & replay | Follow the network to districts. Replay E3 and inspect the new total. |
+| Arden Grid · E1 → E2 | Open either South mapping. Two optimal alternatives and incomplete evidence block approval. Record a rejection. |
+| Activity log | Rehearse an interrupted write and verify the restored decision count. |
+| Model lab and Benchmarks | Inspect the failed qualification and reliability bins. Run an actual 30-sample local measurement. |
 
-Read the [operator and reviewer guide](docs/MVP.md), [engineering gates](docs/ENGINEERING.md) and [comparison contract](docs/E6-CONTRACT.md). The research and planning documents below retain their checkpoint status. The bulk mandate applies only to private engineering. No outside inputs, scientific activation, real publication, deployment or distribution.
+## Terminal demonstration
 
-## Historical governance references
+```sh
+(cd src && python3 -E -B -S -m seriesweave flagship)
+(cd src && python3 -E -B -S -m seriesweave flagship --json)
+(cd src && python3 -E -B -S -m seriesweave walkthrough)
+```
 
-- [EXECUTION_STATUS.md](docs/governance/EXECUTION_STATUS.md) and [DECISION_LOG.md](docs/governance/DECISION_LOG.md) distinguish the current authority from pending decisions.
-- [REMEDIATION_AUDIT.md](docs/governance/REMEDIATION_AUDIT.md) · [CORRECTION_MATRIX.md](docs/governance/CORRECTION_MATRIX.md) · [FINDING_DISPOSITIONS.md](docs/governance/FINDING_DISPOSITIONS.md)
-- [PRD.md](docs/canonical/PRD.md), [TRD.md](docs/canonical/TRD.md), [ARCHITECTURE.md](docs/canonical/ARCHITECTURE.md) and [RULES.md](docs/canonical/RULES.md) govern the proposed system.
-- [EXPERIMENT_PROTOCOL.md](docs/research/EXPERIMENT_PROTOCOL.md) contains the unsigned SW-P0-R2 design and earlier alternatives. [MASTER_ROADMAP.md](docs/governance/MASTER_ROADMAP.md) separates the local demonstration from later research and services.
-- [REQUIREMENTS_TRACEABILITY_MATRIX.md](docs/governance/REQUIREMENTS_TRACEABILITY_MATRIX.md) connects controls and tests to future evidence. [DATASET_LICENSE_AUDIT.md](docs/research/DATASET_LICENSE_AUDIT.md) records rights limits.
+`flagship` scripts two reviews against a new disposable database. The original `demo`, `walkthrough`, `ingest`, `history`, `match`, `compare`, `impact`, `provenance`, `recovery` and denial commands remain available. `evaluate` explicitly reruns the **old rejected E6** comparison. The web application reads a pinned report and never fits a model.
 
-Keep the repository private. There is no license grant, phase transition, publication permission or deployment authority.
+## Verification and design
+
+- [Architecture, storage, mathematical details and API](docs/WORKBENCH.md)
+- [F1–F8 decisions, checks and restrictions](docs/ADVANCED.md)
+- [New engineering comparison protocol](docs/F3.md) and [measured outcomes](docs/QUALIFICATION.md)
+- [Original CLI contract](docs/MVP.md), [original comparison](docs/E6-CONTRACT.md) and [prior measurements](docs/MEASUREMENTS.md)
+
+`tests/check.py` uses only the standard library. For the complete local gate with existing developer tools run `bash tests/local-ci.sh`. Add `--browser` with a resolvable Playwright Node package and local Chrome. [Verification instructions](docs/WORKBENCH.md#reproduction) explain the environment and limits. There is no hosted CI claim.
+
+This work extends the private MVP on `engineering/advanced-flagship`. The engineering mandate is narrower than the future research and production roadmap. All historical evidence and the previous MVP remain at their original checkpoints. The project [license](LICENSE) grants no distribution rights.
