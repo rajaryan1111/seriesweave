@@ -45,7 +45,7 @@ const badge = (s) =>
 const btn = (action, label, cls = "", value = "") =>
   `<button type="button" data-act="${action}" data-value="${esc(value)}" class="${esc(cls)}">${esc(label)}</button>`;
 const table = (head, rows) =>
-  `<div class="scroll"><table><thead><tr>${head.map((t) => `<th scope="col">${esc(t)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  `<div class="scroll" role="region" tabindex="0" aria-label="${esc(head.join(", "))}"><table><thead><tr>${head.map((t) => `<th scope="col">${esc(t)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 const head = (title, extra = "") => `<div class="cardhead"><h2>${esc(title)}</h2>${extra}</div>`;
 const card = (title, body, extra = "") => `<section class="card">${head(title, extra)}${body}</section>`;
 const line = (label, value) =>
@@ -96,10 +96,19 @@ function menu() {
     )
     .join("");
   $("#location").textContent = sections[section];
+  document.title = sections[section] + " · SeriesWeave";
+  $(".nav.active").scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 function failure(err) {
   message.textContent = "Request failed · " + err.message + ". Refresh to check current state.";
-  box.innerHTML = pad(btn("reload", "Refresh workspace"));
+  box.innerHTML = card(
+    "Workspace unavailable",
+    pad(
+      "Check the local session before retrying. A decision may have been recorded. " +
+        btn("reload", "Refresh workspace"),
+    ),
+  );
+  box.focus();
 }
 async function load() {
   const id = ++request;
@@ -172,7 +181,9 @@ function offset(n) {
 function proof(r) {
   return (
     `<h2>${esc(r.name)} · ${months[month]}</h2><p>${esc(r.issues.join(", ") || "SHA-256 verified · row spans in bytes")}</p>` +
-    r.spans.map(([d, x, y, j, k]) => line(d, `[${offset(x)}, ${offset(y)}) → [${offset(j)}, ${offset(k)})`)).join("") +
+    r.spans
+      .map(([d, x, y, j, k]) => line(d, `[${offset(x)}, ${offset(y)}) → [${offset(j)}, ${offset(k)})`))
+      .join("") +
     data.history
       .slice(data.edition - 2, data.edition)
       .map((v) => `<p>E${Number(v.edition)} · ${esc(v.published)}</p><code>${esc(v.hash)}</code>`)
@@ -239,13 +250,9 @@ function fields() {
 }
 function graph() {
   const node = (r) =>
-    btn(
-      "node",
-      r.name + " · " + fmt(r.after),
-      r.status + (focusNode === r.name ? " selected" : ""),
-      r.name,
-    );
-  const group = (names, k) => `<div class="nodes ${esc(k)}">${names.map((n) => node(find(n))).join("")}</div>`;
+    `<button type="button" data-act="node" data-value="${esc(r.name)}" aria-pressed="${focusNode === r.name}" class="${esc(r.status)}${focusNode === r.name ? " selected" : ""}"><span>${esc(r.name)} · ${fmt(r.after)}</span><small>${esc(r.status)} ${r.delta != null ? delta(r.delta) : ""}</small></button>`;
+  const group = (names, k) =>
+    `<div class="nodes ${esc(k)}">${names.map((n) => node(find(n))).join("")}</div>`;
   const links = (d) =>
     `<svg class="branches" viewBox="0 0 800 42" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#8ca7bc" stroke-width="2"/></svg>`;
   const top = find("Network"),
@@ -263,7 +270,8 @@ function graph() {
   return (
     card(
       "Dependencies · " + months[month],
-      `<div class="scroll"><div class="nodebox">${diagram}</div></div>` + monthBar(),
+      `<div class="scroll" tabindex="0" role="region" aria-label="Network dependency tree"><div class="nodebox">${diagram}</div></div><p class="hint">Select a node to inspect its inputs. A changed input can leave its parent total unchanged.</p>` +
+        monthBar(),
     ) +
     card(
       focusNode,
@@ -271,6 +279,15 @@ function graph() {
         line("Change", delta(r.delta)) +
           line("Reachable", r.reachable == null ? "Unknown" : r.reachable ? "Yes" : "No") +
           line("Inputs", esc(r.children.join(", ") || "Source observation")) +
+          line(
+            "Feeds",
+            esc(
+              current()
+                .filter((parent) => parent.children.includes(focusNode))
+                .map((parent) => parent.name)
+                .join(", ") || "Top-level total",
+            ),
+          ) +
           btn("proof", "Inspect evidence", "link", r.name),
       ),
       badge(r.status),
@@ -317,6 +334,39 @@ function reliability(report) {
   );
 }
 
+function residualPanel(report) {
+  if (!report)
+    return card(
+      "Residual evidence unavailable",
+      pad("Pinned comparison missing or changed. Cascade remains active."),
+    );
+  const entries = Object.entries(report.summary);
+  const arms = entries
+    .map(([name, m]) => {
+      const a = m.actions;
+      return `<article><div class="row"><h3>${esc(name)}</h3>${badge(m.status)}</div>
+    <strong class="result">${fmt(a.correct)} <small>/ ${fmt(a.n)} correct</small></strong>
+    <meter value="${Number(a.correct)}" max="${Number(a.n)}" aria-label="${esc(name)} correct"></meter>
+    <p>${fmt(a.wrong)} wrong · ${fmt(a.holds)} held</p>
+    ${line("Rank correct", fmt(m.rank))}${line("Shifted", fmt(m.shift) + " / 48")}
+    ${line("Brier", Number(m.calibrated.brier).toFixed(4))}${line("ECE", pct(m.calibrated.ece))}
+    <p>${m.failed.length ? "Failed · " + esc(m.failed.join(", ")) : "Training-only alias frequencies"}</p>
+    <details><summary>Calibration bins</summary>${m.calibrated.bins
+      .filter((b) => b.n)
+      .map((b) =>
+        line(fmt(b.n) + " pairs", pct(b.predicted) + " estimated · " + pct(b.observed) + " observed"),
+      )
+      .join("")}</details></article>`;
+    })
+    .join("");
+  return card(
+    "Residual comparison · synthetic freight",
+    pad(
+      `<p>${fmt(report.base.correct)} cascade decisions locked across ${fmt(report.base.n)} cases. Neither model beat the lookup control. No learned scores enter reviews.</p><div class="arms">${arms}</div><p>Calibration measures pairs on the final groups using frequencies frozen earlier. Rank removes the cut. Shift uses rarer aliases.</p>`,
+    ),
+  );
+}
+
 function lab() {
   if (!model?.available)
     return card("Model evidence unavailable", pad("Integrity check failed. Deterministic fallback only."));
@@ -329,6 +379,7 @@ function lab() {
       ),
       badge("stable"),
     ) +
+    residualPanel(model.residual) +
     card(
       "Evaluation",
       table(
@@ -406,13 +457,16 @@ function page() {
           "Session decisions",
           data.events.length
             ? table(
-                ["Sequence", "Source", "Edition", "Scope", "Decision"],
+                ["Sequence", "Source", "Edition", "Scope", "Decision", "Feedback"],
                 data.events.map((d, i) => [
                   i + 1,
                   esc(d.source),
                   "E" + Number(d.edition),
                   esc(d.scope),
                   badge(d.choice),
+                  d.feedback
+                    ? `<details><summary>v${Number(d.feedback.version)} · ${esc(d.feedback.reason)}</summary><code>${esc(d.feedback.view)}</code></details>`
+                    : "Legacy",
                 ]),
               )
             : pad("No decisions yet. Review an edition or a field mapping to begin."),
@@ -466,21 +520,47 @@ function show(title, body, buttons = "") {
   modal.innerHTML = `<h2 id="question">${esc(title)}</h2>${body}<div class="actions">${btn("close", "Close")}${buttons}</div>`;
   if (!modal.open) modal.showModal();
 }
+function evidence(m) {
+  const rows = Object.entries(m.scores)
+    .sort((a, b) => b[1] - a[1])
+    .map(([label, score]) => {
+      const chosen = m.optimal.includes(label);
+      const basis = esc(m.rules[label]);
+      return [
+        esc(label),
+        basis,
+        fmt(score),
+        fmt(score - 7000),
+        chosen ? (m.target ? "Selected" : "Tied") : "—",
+      ];
+    });
+  return (
+    line("Evidence", esc(m.evidence)) +
+    line("Optimal alternatives", esc(m.optimal.map((x) => x ?? "Unmatched").join(", "))) +
+    table(["Target", "Rule", "Score", "Net", "Plan"], rows) +
+    `<p>Compatible unit, period, grain and definition required. One target per source. Unmatched earns zero. Scores are rule points, never probabilities.</p>` +
+    (m.target
+      ? line("Global loss on removal", fmt(m.global_gap) + " bp") +
+        line("Local lead", fmt(m.local_gap) + " bp")
+      : `<p class="holdnote">${m.optimal.length > 1 ? "Multiple optimal plans. The region cannot distinguish these districts." : "No unique positive assignment."}</p>`)
+  );
+}
 function decision(scope) {
   pending = scope;
   const m = data.mappings.find((m) => m.id === scope);
   const ok = m ? m.target : canAccept();
-  const note = m
-    ? line("Evidence", esc(m.evidence)) +
-      line("Optimal alternatives", esc(m.optimal.join(", "))) +
-      Object.entries(m.scores)
-        .map(([k, v]) => line(k, fmt(v) + " bp"))
-        .join("")
-    : `<p>${esc(data.meta[0])} · E${Number(data.edition)} · All six months</p>`;
+  const note = m ? evidence(m) : `<p>${esc(data.meta[0])} · E${Number(data.edition)} · All six months</p>`;
   const already = decided(scope) || decided("edition");
   show(
     m ? "Mapping · " + m.label + " · field " + (data.mappings.indexOf(m) + 1) : "Review edition",
     note +
+      (already
+        ? ""
+        : `<label class="reason">Review reason<select id="reason">
+    <option value="other">Other / unspecified</option>
+    ${ok ? '<option value="identity">Approve · identity verified</option><option value="lineage">Approve · source checked</option>' : ""}
+    <option value="ambiguous">Reject · ambiguous mapping</option>
+    <option value="inconsistent">Reject · conflicting evidence</option></select></label>`) +
       `<p>${already ? "Decision recorded." : ok ? "Record a session-only decision. It cannot be edited." : "Approval is blocked by unresolved or rejected evidence."}</p>`,
     already
       ? ""
@@ -489,7 +569,13 @@ function decision(scope) {
   );
 }
 document.addEventListener("change", (e) => {
-  if (e.target.id === "series") {
+  if (e.target.id === "reason") {
+    const reason = e.target.value;
+    for (const b of modal.querySelectorAll('[data-act="commit"]')) {
+      b.disabled =
+        reason !== "other" && (b.dataset.value === "approve") !== ["identity", "lineage"].includes(reason);
+    }
+  } else if (e.target.id === "series") {
     focusNode = e.target.value;
     render();
     $("#series").focus();
@@ -530,6 +616,7 @@ document.addEventListener("click", async (e) => {
   if (act === "reload") await load();
   if (!["commit", "recover", "measure"].includes(act)) return;
   busy = true;
+  for (const field of document.querySelectorAll(".filters select")) field.disabled = true;
   button.disabled = true;
   if (modal.open) modal.close();
   message.textContent = "Working…";
@@ -542,6 +629,7 @@ document.addEventListener("click", async (e) => {
         choice: value,
         op: crypto.randomUUID(),
         revision: data.events.length,
+        feedback: { version: 1, reason: $("#reason").value, view: data.view },
       });
       caseRun = null;
       await load();
@@ -555,6 +643,7 @@ document.addEventListener("click", async (e) => {
     failure(err);
   } finally {
     busy = false;
+    for (const field of document.querySelectorAll(".filters select")) field.disabled = false;
     button.disabled = false;
   }
 });

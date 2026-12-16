@@ -29,9 +29,13 @@ def snapshot():
 
 def rss(group):
     raw = subprocess.check_output(
-        ["/bin/ps", "-axo", "pid=,ppid=,pgid=,rss="], text=True
+        ["/bin/ps", "-axo", "pid=,ppid=,pgid=,rss=,comm="], text=True
     )
-    rows = [tuple(map(int, line.split())) for line in raw.splitlines() if line.strip()]
+    fields = [line.split(None, 4) for line in raw.splitlines() if line.strip()]
+    rows = [tuple(map(int, line[:4])) for line in fields]
+    browsers = {
+        int(line[0]) for line in fields if len(line) > 4 and "chrome" in line[4].lower()
+    }
     children = {group}
     while True:
         added = {
@@ -40,7 +44,10 @@ def rss(group):
         if not added:
             break
         children.update(added)
-    return sum(r for pid, _, _, r in rows if pid in children) / 1024
+    return (
+        sum(r for pid, _, _, r in rows if pid in children) / 1024,
+        sum(r for pid, _, _, r in rows if pid in children and pid in browsers) / 1024,
+    )
 
 
 def main():
@@ -49,7 +56,7 @@ def main():
         raise SystemExit("host gate")
     print(json.dumps({"start": start}), file=sys.stderr, flush=True)
     t = time.monotonic()
-    peak = growth = red = 0.0
+    peak = growth = red = browser = 0.0
     last = t
     p = subprocess.Popen(sys.argv[1:], start_new_session=True)
     try:
@@ -58,7 +65,9 @@ def main():
             now = time.monotonic()
             red = red + now - last if h["pressure"] >= 4 else 0.0
             last = now
-            peak = max(peak, rss(p.pid))
+            total, chrome = rss(p.pid)
+            peak = max(peak, total)
+            browser = max(browser, chrome)
             growth = max(growth, h["swap_mib"] - start["swap_mib"])
             if (
                 min(h["free_gib"], start["free_gib"]) < 15
@@ -80,6 +89,7 @@ def main():
                 {
                     "end": snapshot(),
                     "sampled_tree_mib": peak,
+                    "sampled_chrome_mib": browser,
                     "swap_growth_mib": growth,
                     "elapsed": time.monotonic() - t,
                     "exit": p.returncode,

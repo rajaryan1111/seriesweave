@@ -126,6 +126,14 @@ def summary() -> dict:
         obj = reg.inspect(b"")
     if obj is None:
         return {"active": reg.active, "events": reg.events, "available": False}
+    residual = None
+    report = Path(__file__).with_name("residual-report.json")
+    try:
+        if not report.is_symlink() and report.is_file():
+            with report.open("rb") as stream:
+                residual = residual_evidence(stream.read(16385))
+    except (OSError, Fault):
+        residual = None
     reg.select("id")
     try:
         reg.select("point")
@@ -135,8 +143,20 @@ def summary() -> dict:
         "active": reg.active,
         "events": reg.events,
         "available": True,
+        "residual": residual,
         "artifact": ARTIFACT,
         "gates": obj["gates"],
         "reports": obj["reports"],
         "status": obj["status"],
     }
+
+
+def residual_evidence(raw: bytes) -> dict:
+    """Display only. The pin covers the precise offline evidence, never executable data."""
+    require(
+        len(raw) <= 16384
+        and digest(raw)
+        == "aa0061ef76da2341b392f0b7b4b1c3fc417c41836685144adf586b0b8a48bdb5",
+        "integrity",
+    )
+    return json.loads(raw)

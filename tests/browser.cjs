@@ -62,6 +62,8 @@ async function run() {
     await has("Dependencies");
     await page.locator(".nodes button").first().click();
     await has("North, South");
+    assert.equal(await page.locator(".nodes button[aria-pressed=true]").count(), 1);
+    await has("Top-level total");
     await snap("impact");
     await click("History & replay");
     await click("Replay E3");
@@ -72,6 +74,10 @@ async function run() {
     await has(payload.history[1].hash);
     await click("Field mappings");
     await click("Elm ↗");
+    await has("Global loss on removal");
+    await page.locator("#reason").selectOption("identity");
+    assert(await button("Reject").isDisabled());
+    await snap("explain");
     await click("Approve");
     await has("Approve");
     await click("Review edition");
@@ -80,6 +86,7 @@ async function run() {
     await page.locator("#content .title .approve").waitFor();
     await click("Activity log");
     await has("Session decisions");
+    await has("v1 · identity");
     await click("Test recovery");
     await has("2 decisions restored");
     await snap("recovery");
@@ -90,15 +97,21 @@ async function run() {
     await page.getByRole("button", { name: "South · field 3 ↗" }).first().click();
     await has("Approval is blocked");
     assert.equal(await button("Approve").count(), 0);
+    await has("Multiple optimal plans");
     await snap("ambiguity");
     await click("Close");
     await click("Review edition");
+    await page.locator("#reason").selectOption("ambiguous");
     await click("Reject");
     await page.locator("#content .title .reject").waitFor();
     await click("Model lab");
     await has("Both advanced candidates");
     assert.equal(await page.locator("tbody tr").count(), 14);
     await has("Adjusted ECE");
+    await has("Residual comparison");
+    assert.equal(await page.locator(".arms article").count(), 3);
+    await page.locator(".arms summary").last().click();
+    await page.locator(".arms details[open]").getByText("estimated ·").first().waitFor();
     assert((await page.locator("main svg circle").count()) > 0);
     await snap("models");
     await click("Benchmarks");
@@ -112,6 +125,25 @@ async function run() {
     await has("Missing or suppressed");
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await snap("mobile");
+    await click("Impact graph");
+    await has("Select a node");
+    const graph = page.getByRole("region", { name: "Network dependency tree" });
+    await graph.focus();
+    await page.keyboard.press("Tab");
+    assert(await page.locator(".nodes button:focus").count());
+    await page.keyboard.press("Enter");
+    await page.locator(".nodes button[aria-pressed=true]:focus").waitFor();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await snap("mobile-impact");
+    await page.route(
+      "**/api/review",
+      (route) => route.fulfill({ status: 200, contentType: "application/json", body: "invalid" }),
+      { times: 1 },
+    );
+    await click("Overview");
+    await has("Workspace unavailable");
+    await click("Refresh workspace");
+    await has("Energy revisions");
     await page.route("**/api/review", async (route) => {
       const reply = await route.fetch();
       const json = await reply.json();

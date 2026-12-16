@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import cast
 
 from .desk import Desk, benchmark, review
-from .intake import Fault
+from .intake import Fault, digest
 from .learning import encode
 from .ledger import connect
 from .lifecycle import summary
@@ -62,6 +62,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", kind + "; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
+        self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+        self.send_header(
+            "Permissions-Policy", "camera=(), microphone=(), geolocation=()"
+        )
         self.send_header("Connection", "close")
         self.send_header("Referrer-Policy", "no-referrer")
         self.send_header("X-Content-Type-Options", "nosniff")
@@ -81,7 +85,12 @@ class Handler(BaseHTTPRequestHandler):
         s = cast(Server, self.server)
         return (
             self.headers.get_all("Host") == [s.origin[7:]]
-            and self.headers.get("Sec-Fetch-Site", "none") in ("none", "same-origin")
+            and self.headers.get_all("Sec-Fetch-Site")
+            in (None, ["none"], ["same-origin"])
+            and not self.headers.get_all("Content-Encoding")
+            and not self.headers.get_all("Expect")
+            and not self.headers.get_all("Upgrade")
+            and sum(len(k) + len(v) for k, v in self.headers.items()) <= 8192
             and len(self.headers) <= 32
             and not self.headers.get_all("Transfer-Encoding")
         )
@@ -146,14 +155,20 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_error(503)
             with closing(connect(server.root)) as db:
                 desk = Desk(db)
-                if desk.checkpoint() != server.witness:
+                try:
+                    current = desk.checkpoint()
+                except (Fault, ValueError, RecursionError):
+                    return self.send_error(503)
+                if current != server.witness:
                     return self.send_error(503)
                 if self.path == "/api/decision":
                     out = {"seq": desk.record(data)}
                     server.witness = desk.checkpoint()
                 elif self.path == "/api/review" and set(data) == {"source", "edition"}:
+                    view = review(data["source"], data["edition"])
                     out = {
-                        **review(data["source"], data["edition"]),
+                        **view,
+                        "view": digest(encode(view)),
                         "events": desk.log(),
                         "recovery": server.recovery,
                     }

@@ -5,7 +5,8 @@ from contextlib import closing
 from pathlib import Path
 
 from .desk import Desk, review
-from .intake import Fault, require
+from .intake import Fault, digest, require
+from .learning import encode
 from .ledger import connect
 from .lifecycle import summary
 
@@ -29,8 +30,23 @@ def demonstrate():
             "op": "approved",
             "scope": "edition",
             "choice": "approve",
+            "feedback": {
+                "version": 1,
+                "reason": "lineage",
+                "view": digest(encode(transit)),
+            },
         }
-        second = {**first, "source": "grid", "revision": 1, "op": "held"}
+        second = {
+            **first,
+            "source": "grid",
+            "revision": 1,
+            "op": "held",
+            "feedback": {
+                "version": 1,
+                "reason": "lineage",
+                "view": digest(encode(grid)),
+            },
+        }
         try:
             book.record(first, fail)
         except InterruptedError:
@@ -44,7 +60,13 @@ def demonstrate():
             require(str(exc) == "unresolved", "unexpected_hold")
         else:
             raise Fault("approval_bypass")
-        book.record({**second, "choice": "reject"})
+        book.record(
+            {
+                **second,
+                "choice": "reject",
+                "feedback": {**second["feedback"], "reason": "ambiguous"},
+            }
+        )
         recovery = book.rehearse()
         events = book.log()
     models = summary()
@@ -61,6 +83,8 @@ def demonstrate():
         "holds": sum(x["status"] == "hold" for x in grid["mappings"]),
         "mappings": grid["mappings"],
         "decisions": [e["choice"] for e in events],
+        "feedback": [e["feedback"] for e in events],
+        "residual": models["residual"],
         "rollback": True,
         "recovery": recovery,
         "model": {k: models[k] for k in ("active", "events", "status", "artifact")},
@@ -69,6 +93,18 @@ def demonstrate():
 
 def transcript(r: dict) -> str:
     network = r["network"]
+    comparison = "Residual report unavailable | deterministic only"
+    if r["residual"]:
+        rows = r["residual"]["summary"]
+        comparison = (
+            "Synthetic correct / "
+            + str(r["residual"]["base"]["n"])
+            + " | "
+            + " | ".join(
+                f"{name} {s['actions']['correct']} ({s['status']})"
+                for name, s in sorted(rows.items())
+            )
+        )
     return "\n".join(
         [
             "SeriesWeave | scripted private review | fictional data",
@@ -82,6 +118,8 @@ def transcript(r: dict) -> str:
             f"{network['period']} Network | {network['before']} → {network['after']} | reachable {network['reachable']} | {network['status']}",
             f"Arden Grid | {r['holds']} unresolved fields | approval blocked",
             "Decisions | " + " / ".join(r["decisions"]),
+            "Review reasons | " + " / ".join(f["reason"] for f in r["feedback"]),
+            comparison,
             f"Interrupted write rolled back {r['rollback']} | {r['recovery']['count']} decisions restored",
             f"Pointwise {r['model']['status']['point']} | pairwise {r['model']['status']['pair']} | active {r['model']['active']}",
         ]
