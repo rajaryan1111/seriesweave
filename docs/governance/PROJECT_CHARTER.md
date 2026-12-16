@@ -1,5 +1,7 @@
 # Project charter
 
+> **16 December 2026 · Private charter proposal.** The owner selected [Pathway C](PATHWAY_C_CHARTER.md) for drafting only. See the [E1 decision sheet](PATHWAY_C_DECISIONS.md). The following mandate records the earlier documentation scope. The proposed engineering exception is pending and grants no implementation, study or data authority.
+
 **Desk draft** · Depends on User mandate · Confirm phase limits.
 
 The owner selected standalone SeriesWeave. The first user is the maintainer of a recurring statistical report. Success requires a permissioned recurring exception, defensible comparisons at a fixed review cost, and recoverable history. Portfolio value depends on reproducible evidence, including losses and abstentions. Keep fallback projects separate.

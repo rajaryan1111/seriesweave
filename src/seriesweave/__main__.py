@@ -1,4 +1,4 @@
-"""E1 accepts a fixed case name and an optional JSON switch only."""
+"""Fixed offline case names and one optional JSON switch."""
 
 import json
 import sys
@@ -68,6 +68,20 @@ def main(args: list[str]) -> int:
         machine = args[-1:] == ["--json"]
         selectors = args[:-1] if machine else args
         case = selectors[0] if selectors else "demo"
+        if len(selectors) == 1 and case in (
+            "walkthrough",
+            "ingest",
+            "compare",
+            "match",
+            "history",
+            "impact",
+            "provenance",
+            "recovery",
+            "evaluate",
+        ):
+            from .product import execute
+
+            return execute(case, machine)
         if len(selectors) > 1 or case not in CASES:
             raise InvalidCase("invalid_request")
         report = compare(ACCEPTED, Edition("B", CASES[case]))
