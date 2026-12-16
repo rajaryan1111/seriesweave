@@ -119,6 +119,8 @@ async function run() {
     await click("Reject");
     await page.locator("#content .title .reject").waitFor();
     await click("Model lab");
+    await has("Historical experiments");
+    assert.equal(await button("Review edition").count(), 0);
     await has("Both advanced candidates");
     assert.equal(await page.locator("tbody tr").count(), 14);
     await has("Adjusted ECE");
@@ -226,6 +228,21 @@ async function run() {
     await has("Lumen craft register");
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await snap("alignment-mobile");
+    await button("01 Lamp glass").focus();
+    await page.keyboard.press("Enter");
+    await has("Split proposal");
+    assert.equal(await button("01 Lamp glass").getAttribute("aria-pressed"), "true");
+    await click("30 Lantern lamp repair");
+    await has("Merge proposal");
+    await click("Show source 03");
+    assert.equal(await button("03 Lamp repair").getAttribute("aria-pressed"), "true");
+    await click("06 Lamp hire");
+    await has("No selected link");
+    await click("06 Kiln inspection");
+    await has("No incoming proposal");
+    await page.keyboard.press("Escape");
+    await page.setViewportSize({ width: 320, height: 720 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.setViewportSize({ width: 1400, height: 960 });
     await click("05 Glass polishing");
     await has("Review required");
@@ -234,18 +251,27 @@ async function run() {
       await page.locator(".weave path").count(),
       graphData.rows.filter((r) => ["tie", "proposed"].includes(r.state)).length,
     );
+    await has("1 split source");
+    await has("1 merged destination");
+    await has("2 tied links");
     await snap("alignment");
+    await click("30 Lantern lamp repair");
+    await snap("merge");
+    await click("Close");
     await click("Inspect 51");
     await has("Machine tools");
+    await has("Either choice preserves");
     await snap("comparison");
     await click("Reject link");
     await has("Rejected");
     await click("Inspect 50");
     await click("Approve link");
     await has("Approved");
+    await has("0 tied links");
     await snap("approved");
     await click("Previous step");
     await has("Read-only replay");
+    await page.locator(".weave [aria-pressed=true]").waitFor();
     await click("Next step");
     await has("Approved");
     await click("Original graph");
@@ -266,6 +292,7 @@ async function run() {
     );
     await click("Overview");
     await has("Workspace unavailable");
+    assert.equal(await page.locator("#content").getAttribute("aria-busy"), "false");
     await click("Refresh workspace");
     await has("Energy revisions");
     await page.route("**/api/review", async (route) => {

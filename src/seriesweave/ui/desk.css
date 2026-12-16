@@ -768,8 +768,7 @@ dialog h3 {
   padding: 0 16px;
   font-size: 13px;
 }
-.weave button,
-.weave > div > div {
+.weave button {
   display: flex;
   align-items: center;
   text-align: left;
@@ -780,11 +779,11 @@ dialog h3 {
   border-radius: 8px;
   line-height: 1.18;
 }
-.weave > div > div {
+.weave [data-act="incoming"] {
   background: #f4f6fa;
   border: 1px solid var(--line);
 }
-.weave > div > .trace,
+.weave [data-act="incoming"].trace,
 .rankhead {
   background: #e1f5ef;
   color: #085d54;
@@ -825,8 +824,136 @@ dialog h3 {
     padding: 0 8px;
     grid-template-columns: minmax(0, 1fr) 12% minmax(0, 1fr);
   }
-  .weave button,
-  .weave > div > div {
+  .weave button {
     padding: 0 4px;
+  }
+}
+.mapstats,
+.mapkey,
+.maplabels {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.mapstats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--line);
+  margin-bottom: 18px;
+}
+.mapstats div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 14px 20px;
+}
+.mapstats strong {
+  color: #16243c;
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.maplabels {
+  justify-content: space-between;
+  margin: 0 20px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.mapkey,
+.help {
+  margin: 12px 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.mapkey span:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  margin-right: 7px;
+  border-top: 2px solid var(--indigo);
+}
+.mapkey span:nth-child(2):before {
+  border-top: dashed 2px #a3590e;
+}
+.mapkey span:nth-child(3):before {
+  border-color: var(--teal);
+}
+.weave [data-act="incoming"]:hover {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px var(--teal);
+}
+.weave .traced {
+  stroke-width: 3;
+}
+.rankhead.uncertain,
+.badge.tie {
+  background: #fff3d9;
+  color: #794609;
+}
+.badge.proposed {
+  background: #edeaff;
+  color: #4335a9;
+}
+.trees {
+  gap: 24px;
+  margin-top: 12px;
+}
+.trees ul {
+  margin: 4px 0;
+}
+.trees li {
+  padding-left: 5px;
+  border-left: 1px solid var(--line);
+}
+.trees li::marker {
+  color: var(--teal);
+}
+details summary {
+  cursor: pointer;
+}
+@media (max-width: 1090px) {
+  .mapstats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mapstats div {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .maplabels {
+    font-size: 11px;
+    gap: 4px;
+    margin: 0 9px 8px;
+  }
+  .mapkey {
+    gap: 8px;
+    font-size: 11px;
+    margin: 12px 10px;
+  }
+  .mapkey span:before {
+    width: 11px;
+    margin-right: 4px;
+  }
+  .mapstats div {
+    gap: 6px;
+  }
+  .mapstats strong {
+    font-size: 19px;
+  }
+  .weave button {
+    font-size: 12px;
+  }
+  .help {
+    margin: 8px 10px 14px;
   }
 }
