@@ -124,3 +124,58 @@ def eligibility(report: dict) -> dict:
         "fit_allowed": False,
         "qualified_models": [],
     }
+
+
+def verify_optimizer(old: tuple[Coordinate, ...], new: tuple[Coordinate, ...]):
+    """Audit the complete disjoint coordinate graph and loss of every edge."""
+    from .intake import Fault, require
+    from .lifecycle import Registry
+    from .match import assign
+    from .solver import sensitivity
+
+    require(
+        len(old) == len(new) == len(set(old)) == 22 and set(old) == set(new),
+        "pilot_keys",
+    )
+    matrix = [[10000 * admissible(a, b) for b in new] for a in old]
+    targets = [new.index(a) for a in old]
+    value, plans = solve(matrix)
+    require(
+        value == 220000 and plans == tuple((i,) for i in targets), "coordinate_plan"
+    )
+    blocks = 0
+    for start in range(0, len(old), 8):
+        sub = [row[start : start + 8] for row in matrix if any(row[start : start + 8])]
+        require(solve(sub) == assign(sub), "oracle")
+        blocks += 1
+    for i, j in enumerate(targets):
+        require(sensitivity(matrix, i)["global_gap"] == 10000, "gap")
+        missing = [r.copy() for r in matrix]
+        missing[i][j] = 0
+        loss, options = solve(missing)
+        require(
+            loss == value - 10000 and options == plans[:i] + ((-1,),) + plans[i + 1 :],
+            "forced",
+        )
+    registry = Registry()
+    denied = []
+    for name in ("e6", "point", "pair", "linear", "neural"):
+        try:
+            registry.select(name)
+        except Fault as exc:
+            require(
+                str(exc) == "not_qualified" and registry.active == "cascade",
+                "promotion",
+            )
+            denied.append(name)
+    registry.select("id")
+    registry.rollback()
+    require(len(denied) == 5 and registry.active == "cascade", "isolation")
+    return {
+        "oracle_blocks": blocks,
+        "deletions": len(targets),
+        "held_after_one_loss": 1,
+        "denied": denied,
+        "active": registry.active,
+        "learned_enabled": False,
+    }
