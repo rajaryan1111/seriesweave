@@ -14,3 +14,7 @@
 | Review | Replication record, contrary evidence, scoped verdict, reviewer, expiry and disposition | Retire exposed data before amended confirmation |
 
 Append corrections as new events pointing to the original hash. Preserve both label versions and score both when lawful. Log all accesses and keep identifiers or sealed truth out of the repository.
+
+## Separation of attempts
+
+No study or run entry exists. A future preflight refusal goes to the authorization log. Once authorized, append an attempt even on startup failure. Before scoring require the signed frame and code hashes, primary and sensitivity seeds, independent lock of the predictions, all adverse events and the time of authorized truth join. Keep the custodian's private locations outside Git. Corrections append a linked version and cannot overwrite the observed failure or restore blindness.

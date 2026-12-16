@@ -2,10 +2,10 @@
 
 **Desk draft** · Depends on [EXECUTION_STATUS.md](../governance/EXECUTION_STATUS.md) · Expire stale summaries.
 
-Standalone temporal reconciliation for reporting analysts. Start with a versioned correction and an independent rebuild. Require evidence of meaning, bounded human review and recoverable publication. Keep the negative AI outcome available. No generalization from two publishers. All four inspected producers are disclosed. Preserve the MRET exclusion.
+**Checkpoint · O01/O02, 16 December 2026.** Private standalone SeriesWeave. One reporting maintainer, two small UTF-8 CSV editions, one target, scoped impacts. Keep MRET and raw workbooks out. No demonstrated learning gain. Compare direct routes honestly. AEGIS remains the demonstrated flagship.
 
-The research base is `bb4106c7`. The old Mac branch is a separate six-commit lineage, with v1 text recovered but no authenticated historical freeze. See [EXPERIMENT_PROTOCOL.md](../research/EXPERIMENT_PROTOCOL.md) before interpreting any budget. No approved ADR, threshold, licence, dataset for blind evaluation or experiment. Replace this summary when the status revision or governing decisions change.
+Research `bb4106c7d7899fba506bb6bffcdbffb22de6f0a1` and documentation `8ffef093dbcb659bb2bbfc5055865ae4f4e51546` precede the unpushed correction diff. The Mac lineage is separate. Recovered v1 bytes agree with historical manifests. No historical preregistration established. SW-P0-R2 remains prospective. All inspected producers are disclosed. Independent staffing, early containment, fresh rights and the 60-hour fit are open. No activity beyond documentation review.
 
 ## Continuation prompt
 
-Resume private rajaryan1111/seriesweave on docs/canonical-foundation. Verify current remote refs, diff and local edits. Read AGENTS, [EXECUTION_STATUS.md](../governance/EXECUTION_STATUS.md), [DECISION_LOG.md](../governance/DECISION_LOG.md) and the [audit](../governance/PRE_IMPLEMENTATION_AUDIT.md). Preserve research and old history separately. Continue only the requested documentation review. Resolve v1 versus RP1 and staffing with the owner. No study, implementation, data access for evaluation, installation, deployment, spending, merge or public release on “continue”.
+Resume the private local docs/canonical-foundation diff. Verify both remote refs, PR #1 draft state and local changes. Read [AGENTS.md](../../AGENTS.md), [EXECUTION_STATUS.md](../governance/EXECUTION_STATUS.md), [DECISION_LOG.md](../governance/DECISION_LOG.md) and [the new audit](../governance/REMEDIATION_AUDIT.md). Preserve local edits and historical material. “Continue” stays within documentation review. No push, merge, P0, sealed access or implementation. Expire this summary on any changed ref, decision or review outcome.

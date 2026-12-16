@@ -8,3 +8,7 @@
 - The documentation branch adds design drafts, an audit and the recovered v1 comparison. The local Mac history remains separate. No software release or protocol freeze.
 
 The release owner must choose signing and archival custody before the first release. Until then keep changes unreleased. For a future tag record the signed commit, scope, compatible schema range, evidence references, known failures and reversal path under [RELEASE_POLICY.md](docs/governance/RELEASE_POLICY.md).
+
+## Unreleased · 16 December 2026 · private review delta
+
+Local correction pass against `8ffef093dbcb659bb2bbfc5055865ae4f4e51546`. The owner authorized O01 and O02. This revision narrows the first task, separates the SW-P0-R2 proposal from earlier screens and adds a private audit record, bounded controls and revised estimates. No tag, new remote revision or release. See [EXECUTION_STATUS.md](docs/governance/EXECUTION_STATUS.md).

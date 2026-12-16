@@ -1,6 +1,8 @@
 # Pre-implementation documentation audit
 
-16 December 2026 · D1 desk review · **Owner review required**
+> Historical D1 review at `8ffef093`. Counts, choices and outstanding permissions below describe that checkpoint. See [current verification](REMEDIATION_AUDIT.md) and [current authority](DECISION_LOG.md).
+
+16 December 2026 · D1 desk review
 
 ## Scope and method
 
@@ -105,3 +107,7 @@ Read [decision register](DECISION_LOG.md) before any change of phase. There is n
 | [docs/research/SOURCE_REGISTRY.md](../research/SOURCE_REGISTRY.md) | Desk draft | INPUT_MANIFEST | Review blocked originals |
 | [docs/research/EXPERIMENT_REGISTRY.md](../research/EXPERIMENT_REGISTRY.md) | Provisional | EXPERIMENT_PROTOCOL | Require run manifests |
 | [docs/research/ANNOTATION_PROTOCOL.md](../research/ANNOTATION_PROTOCOL.md) | Desk draft | DATA_DICTIONARY | Verify independent staffing |
+
+## Superseding desk review
+
+The preceding counts and wording describe the 8ffef093 checkpoint. They do not describe the current diff. The [remediation audit](REMEDIATION_AUDIT.md) records the later O01/O02 authorization, corrected estimate, source limitations, fresh checks and open issues. The original independent audit is retained under [private sources](../research/SOURCE_REGISTRY.md). Neither review is human qualification, a release approval or empirical evidence.

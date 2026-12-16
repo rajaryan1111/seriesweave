@@ -14,3 +14,5 @@ Prefer a local structured event log and bounded counters. Consider OpenTelemetry
 | Restore age, recovery seconds, witness lag and lost versions | Missing witness or agreed objectives exceeded | Remain closed, escalate to incident owner |
 
 Use opaque request and operation IDs in restricted traces, bounded labels in metrics and accountable identity only in protected audit. Exclude cells, prompts, identities, paths, tokens, payloads, truth and tenant-specific metric labels. Exercise errors and sink outages with fixture markers. Restricted marker count must be zero. A failed telemetry export cannot bypass the durable audit requirement.
+
+Budget the number of metric series, events per job, retention and bytes per sink before enabling instrumentation. Allow only bounded dimensions, never raw object or user labels. Assign operations to queue alarms, security to privacy canaries and the model reviewer to delayed truth. Zero restricted markers in all sinks is required. If ground truth is delayed, report its age and coverage. Missing labels cannot certify accuracy. Audit append failure blocks commitment. Optional telemetry failure must never remove audit obligations.

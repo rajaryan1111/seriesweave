@@ -37,3 +37,11 @@ backups/
 *.json
 !/research/continuation-2026-12-16/*.csv
 !/research/continuation-2026-12-16/INPUT_MANIFEST.json
+
+# Future review candidates only. Every exception still needs staged-byte inspection.
+!/fixtures/authored/typed-states.csv
+!/fixtures/authored/manifest.json
+!/config/schema.example.json
+!/package.json
+!/package-lock.json
+# Keep raw source, labels, database dumps and private configs out of these paths.

@@ -44,3 +44,9 @@ Every interface carries a scoped identity and version, validates input before us
 ## Configuration boundaries
 
 For a solo trial, use explicit local scope with no shared users. For shared access require full tenant isolation and concurrent policy tests before enabling a second tenant. Security rows tied to a later phase also apply to any earlier pilot using the same capability, including training inputs and model loading. P0 must preregister its own minimal implementations and oracles under a separate mandate. A desktop demonstration cannot qualify a shared deployment.
+
+## Additional obligations under the existing requirements
+
+Apply the [supplemental cases](../governance/REQUIREMENTS_TRACEABILITY_MATRIX.md) at first exposure. TR-002 requires independently observed OS containment, deny-by-default input type and process-tree enforcement. TR-001 and DR-003 require the complete scoped period key, versioned evidence, composition-safe suppression and distinct unauthorized states. TR-003, TR-004 and NFR-001 require guard-time freshness, durable replay, read pins, deletion fences and an incomplete-response outcome. NFR-003 requires an independent witness for protected reopening. MLR-001 and RR-003 require real independent labels, matched score-only attribution, a complete scoring denominator and a signed clock. SEC-SV-01 through SEC-SV-15 refine the historical controls. None is qualified.
+
+TR-007 shared transport and NFR-006 service qualification do not block a local non-networked report. Scope exclusion requires a recorded reason and withholds the corresponding claim. The parser, rights, scientific custody and fallback behavior cannot be excluded when their inputs or actions are enabled.

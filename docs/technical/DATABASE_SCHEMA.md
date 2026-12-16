@@ -2,6 +2,12 @@
 
 **Provisional** · Depends on [BACKEND-SCHEMA.md](../canonical/BACKEND-SCHEMA.md) · Test migration and history.
 
+## Minimum local design
+
+Propose SQLite with a single writer, foreign keys verified on every connection, exact decimal text, integer sequence and constrained state fields. Store small bytes in the same SQL transaction as their verified references where measured fit permits. Keep receipts, claims, spans, proposals, version history, local decisions, operation outcomes and recovery records distinct. No shared-tenant or RLS claim. Test disk full, interrupted flush, busy lock, checkpoint, old-reader visibility and recovery under the actual journal and sync settings.
+
+## Conditional shared PostgreSQL profile
+
 Shared PostgreSQL profile. Each relation has a tenant_id UUID and a primary key prefixed by tenant_id. Every reference below uses the same tenant prefix, including composite references. IDs are UUID, seq and epoch are bigint, timestamps are timestamptz in UTC with source precision stored separately, hashes are checked 32-byte SHA-256 values, counts are nonnegative bigint, decimals are numeric and state fields use constrained text. Require non-null fields unless explicitly optional. Use immutable revisions for accepted records. Review with database and security leads before DDL.
 
 | Relation and key after tenant | Selected columns | Constraint or access path |
@@ -25,7 +31,7 @@ Shared PostgreSQL profile. Each relation has a tenant_id UUID and a primary key 
 | target (target_id) | head_id optional, seq, serving_state | Lock even empty root at seq 0 |
 | manifest (manifest_id) | target_id, parent_id optional, digest, epoch, audience_id, policy_hash, proposal revision, transform revision | Immutable. manifest_item keyed by manifest and output, references retained artifact version and digest |
 | attempt (attempt_id) | target_id, parent_id optional, manifest_id optional until staged, state, prior_attempt_id optional, proposer_id | Require manifest from STAGED through COMMITTED. Check target and parent, preserve transition log |
-| operation (operation_id) | target_id, actor_id, route, idempotency_key, request_hash, attempt_id optional, status, result_ref optional | Unique scoped actor, route and idempotency key. Index request identity |
+| operation (operation_id) | target_id, actor_id, route, idempotency_key, request_hash, attempt_id optional, status, result_ref optional | Unique tenant, actor, target, concrete route and idempotency key. Index request identity |
 | approval (approval_id) | attempt_id, nonce, signer_id, binding_hash, epoch, expires_at, signature, consumed_seq optional | Unique tenant nonce. Binding covers all I2 fields. Consume conditionally once |
 | history (target_id, seq) | manifest_id, parent_seq, approval_id, operation_id, accepted_at | Unique target and parent_seq including root 0, seq = parent_seq + 1, unique approval and operation |
 | outbox (event_id) | target_id, seq, manifest_id | Unique target and seq. Same transaction as history |
@@ -53,3 +59,11 @@ Use a non-owner application role with no row-security bypass and deny unscoped r
 Include tenant and target on references to history. Pin selection.seq and outbox.seq to the same target history entry, and check its manifest_id. Reject any head lacking a complete chain to genesis. An approval's binding_hash covers the canonical envelope in the [runtime design](SYSTEM_DESIGN.md), with the signed bytes retained under the same policy. Keep one operation per scoped idempotency key under a uniqueness constraint. Record the request durably before asynchronous work. A status read cannot infer an outcome from a missing replica row.
 
 Validate one typed region and definition per member before accepting a mapping. Preserve separate source membership for legitimate duplicates by including region_id in the member key. Store consumer inbox keys and effect atomically at the destination. An external system lacking this capability cannot claim deduplicated effects.
+
+## Mandatory integrity checks before migration
+
+- **Relational integrity.** Require tenant and target in all target references, genesis sequence zero, unique successor of each parent, consistent approval, history and operation, immutable accepted facts, checked date bounds, per-connection FK enforcement and no cross-target ancestry. Keep region in duplicate membership. Require an independent pure replay oracle and migration reversibility. No DDL is supplied here.
+
+Materialize the complete [BACKEND-SCHEMA.md](../canonical/BACKEND-SCHEMA.md) key as a versioned tuple with an injective canonical encoding. Enforce nonempty half-open periods and no unresolved overlapping selections within a canonical grain. Partition by the complete period key before taking the last selection. A subsequent June selection cannot hide May. A tombstone at the cutoff wins over an earlier numeric value. Regression cases must include reversed arrival, same-grain duplicate members in different regions and unresolvable issuer ties.
+
+Require exactly one tenant guard and one target head. Genesis has sequence zero and no committed parent. Each committed successor references the same tenant and target on parent, manifest, attempt, history, selection and event. Enforce one authorizing approval, one consumed nonce and one operation per successor. Reference the full membership key including region ID. Reject mutation of accepted content under writer privileges. Policy change and rollback append new records. Define actual checks, restricted privileges, migration DDL and independent rollback validation only under a build mandate.

@@ -16,3 +16,7 @@ Treat the following as a candidate versioned dictionary. The metadata steward mu
 | Vote | packet digest, guideline revision, pseudonym, initial and final choices, alternatives, decisive evidence and time available, confidence, elapsed seconds, revisions | Preserve individual votes and third decision separately |
 
 Compatibility axes for dimension, scale, currency, base and definition each take same, documented transform, conflict or unknown. Keep interval precision distinct from numeric precision. Restrict original text, vote identities and target truth to their authorized views.
+
+## Keys, precision and nullable states
+
+Use the [logical key](../canonical/BACKEND-SCHEMA.md) with versioned dimensions, valid period and grain. A CSV span uses artifact revision, record and field position from one, and byte bounds where available. Sheet coordinates apply only to disclosed or future workbook cases. Preserve decimal scale, uncertainty, zone, time precision and a source for each meaning axis. A missing optional field has a reason. Suppression requires a protected state, deletion requires explicit evidence, a no-counterpart requires an exhaustive universe and unknown truth remains nullable. Never fill one with another.

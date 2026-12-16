@@ -18,3 +18,9 @@
 Retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) notices where applicable. See [DATASET_ADMISSION.md](../../research/continuation-2026-12-16/DATASET_ADMISSION.md) for the inspected boundaries.
 
 For each component record owner, terms digest, jurisdiction, evidence, reviewer, date, expiry, allowed audience, credit, modifications, exceptions and retention. Decide acquisition, internal processing, annotation, training, embedding, derived publication, original distribution, commercial use, model release and public repository separately. Unknown or expired authority denies that action and triggers descendant review, including backups. Resolve conflicts through specialist review. Repository licensing remains independent.
+
+## Decision record required for each use
+
+For each item preserve the publisher, rights holder, origin and redirect evidence, acquisition time, exact bytes and version, terms hash and date, jurisdiction, sensitivity, third-party exceptions, human reviewer, signed scope, expiry, withdrawal path and applicable derivative obligations. Bind permitted action and audience to the actual component. Assess source data, labels, dictionaries, model weights, exported reports, reconstructable annotations and later training or embedding independently. A valid statistical split cannot grant permission. A general policy cannot certify an individual asset.
+
+O11 is pending. No fresh acquisition or training authority. An unresolved grant blocks that step, including after restore. Hold any public tree containing original locator metadata. A separate O18 distribution decision and repository rights determination are required. Do not reopen the original history to sanitize it.

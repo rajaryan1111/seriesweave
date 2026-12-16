@@ -2,3 +2,7 @@
 # Verify contributor consent, author order, work identity, release and
 # persistent identifier against docs/research/SOURCE_REGISTRY.md.
 # The owner must approve the record before a valid CFF can be issued.
+
+# O18 remains open. Require contributor consent, author order, identified
+# release and validation of a future citation file before distribution.
+# This comment-only notice is deliberately not a usable CFF record.

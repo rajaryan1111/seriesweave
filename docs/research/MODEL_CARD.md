@@ -9,3 +9,7 @@ Before registration supply owner, version, training and inference revisions, has
 For every intended stratum attach support, retrieval omissions, paired gains and losses, wrong accepts, coverage, calibration, review minutes, unscored cases and uncertainty under [VALIDATION_AND_TESTING.md](VALIDATION_AND_TESTING.md). Inspect reused codes, adjustments, geographic and language gaps, suppression, drift and missing definitions. Report developer access and unknown pretraining exposure.
 
 Require independently reviewed residual harms, approved operating thresholds, expiry, drift alarms and rollback to a signed prior snapshot or rules with human review. Record who can disable scoring. Leave performance and approval fields unissued until evidence exists.
+
+## Evidence required before enabling a scorer
+
+Attach split and model lineage, negative-sampling prior, exact-set calibration fit and held-out support by group, threshold policy, shift triggers and disabled populations. Record unknown pretraining exposure for any later external weights. Rights to underlying labels, encoder and derived distribution are separate. Unqualified set scores remain ranks. A withdrawn artifact invalidates dependent caches, policies and predictions. No model or results are attached.

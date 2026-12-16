@@ -17,3 +17,7 @@ The impact pane lists possible descendants, publisher statements, compared outpu
 Make Hold the safe exit. Reviewers can ask one focused question, cite a span, reject with reason or send a validated diff for approval. A separate confirmation names the audience, changes, current parent and expiry. Clear stale approval actions on refresh. Announce denial and preserve safe work without retaining revoked content.
 
 Test tab and reverse order, visible focus, screen reader labels, non-color state cues, zoom, table navigation, context restoration and zero pointer-only steps. Ask reviewers to distinguish changed, unchanged and unknown without coaching. Any silent scope misreading requires revision before acceptance.
+
+## Task validation before visual polish
+
+Use an offline evidence report for the first walkthrough. Give a permitted maintainer one displaced measurement, a suppressed value, an unresolved dependency and a stale parent. Require an explanation of the evidence cutoff, refused action and unchanged descendant using only keyboard and the reading order. Never expose an inferred protected amount in labels, alt text or aggregate differences. Record completion, errors, effort and feedback before considering a richer interface. No user result is available.

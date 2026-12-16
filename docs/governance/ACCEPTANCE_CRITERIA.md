@@ -2,19 +2,22 @@
 
 **Provisional** · Depends on [RESEARCH_METHODOLOGY.md](../research/RESEARCH_METHODOLOGY.md) · Resolve precision and sample.
 
-Proposals for owner review. The phase exit table in [MASTER_ROADMAP.md](MASTER_ROADMAP.md) assigns scope and responsible roles. Each applicable test below must meet its individual criterion. Require complete test coverage of the enabled surface and no unaccounted failure. An unavailable or omitted prerequisite blocks its claim. No evidence is populated by a proposal.
+The owner has approved only O01 and O02. Gate definitions and test assignments remain proposals. [EXPERIMENT_PROTOCOL.md](../research/EXPERIMENT_PROTOCOL.md) owns all numerical study rules. A historical RP1 alternative or worked example cannot substitute for that complete decision. The [roadmap](MASTER_ROADMAP.md) owns phase scope. Apply security and rights obligations from first exposure, even when the integrated gate comes later.
 
-## Scientific gates
+## Gate packets
 
-**A · Eligibility.** Under the RP1 proposal, screen within 4–12 person-hours, check at cumulative 24 and stop by 60 total including review. Require signed rights, role separation, inventory, leak audit, one development and two withheld publisher roles, 60 scoreable primary decisions split 30/30 by B5-R, ≥12 natural cases and ≥12 adjudicable cases in the intersection with failure of every locked B0–B3 arm before clarification. Require a documented correction, routine revision, scoped chain and late and duplicate scenarios. Controlled fixtures cannot pad counts. Missing primary truth stops the complete gate. A sufficient direct route defeats the learning premise.
+| Gate | Independent evidence required | Hold or rejection |
+| --- | --- | --- |
+| D1 documentation | Check original tree, diff, links, IDs, audit byte digest, claim boundaries, O01/O02 limits and named deferrals. Owner reviews the result. | An edit earns no implementation evidence. Unexplained drift or disclosure blocks handoff. |
+| Before P0 | Separate dated authority, signed protocol and budget, permitted screening, staffed roles, conflict review, oracle plan and safe-fixture policy. | No study on documentation approval. Solo work requires another scope. |
+| A eligibility | Clock ledger at both checkpoints, approved containment before external input, signed lawful frame, disjoint labels, verified controls and steward-only aggregate counts against R2. | Missing staffing or truth, a broken split, excessive forecast or unavailable comparator cannot pass. Sufficient simple route ends the AI premise. |
+| B exploratory | Independently reproduce every enrolled outcome and margin, fixed-policy gain, coverage and complete stage audit under R2. Require exact replay and applicable failure schedules. | Apply all vetoes even on a positive mean. Unknown required denominators and zero stage cannot pass. |
+| Product and local build | Permissioned unresolved recurring case, simpler-workflow comparison, signed build scope and all applicable engineering oracles. | No automatic build. A narrower deterministic effort requires a new decision. |
+| Local presentation | Distinct operator reproduces documented results and failures. Verify audience, allowed data, keyboard walkthrough and simulated labels. | No real independent publication claim from local fixtures. |
+| C confirmation | New approval and untouched powered study. Evaluate the signed margin with the lower bound, coverage and corrected secondary family. | If only positive relative to zero, prohibit superiority-over-margin wording. |
+| D production | Independent enabled-surface qualification, workload, full audited denominators, signed per-stratum limits, incident custody and recovery objectives. | No extrapolation from a pilot or disabled features. Refuse unapproved service or unsafe scope. |
 
-**B · Exploratory.** Stop at six questions or 20 active minutes per arm per publisher, whichever comes first. Meter unanswered questions, no carryover. Require ≥4 net additional correct nonempty accepted sets and positive net for both publishers against the locked conventional comparator. Require matched score-only benefit, no excess wrong accepts, zero silent errors under independent complete audit of a nonempty staged set, exact replay, duplicate and recovery checks. Keep the recovered v1 requirements visible separately, including ≥4 against the highest-scoring conventional and matched no-learning controls, positive per publisher, staging in each, a correct replay change and no hidden intervention. Resolve differences in [EXPERIMENT_PROTOCOL.md](../research/EXPERIMENT_PROTOCOL.md) before proceeding. No significance claim. Without a policy gain retire that hypothesis. Require documented maintainer need before a full build.
-
-**C · Confirmatory.** New approval, independently powered frame and one preregistered primary comparison under [RESEARCH_METHODOLOGY.md](../research/RESEARCH_METHODOLOGY.md). Require a positive lower two-sided 95% limit for the equal-publisher mean gain plus an approved practical point margin (proposal ≥4/60), and separately ratified risk and coverage limits. Report negative results. Withhold inference without validated sampling support.
-
-**D · Production.** Require signed per-stratum limits, eligible denominators, full qualification audit, independent security and restore evidence and operational objectives. Illustrations only are a one-sided 95% lower bound ≥99% correct automatic sets among all automatic accepts (unknown accepts wrong), upper bound <1% audited releases with a silent error and ≥50% automatic coverage per intended stratum. Under zero failures each single 1% bound needs ≥299 independent units of its own kind. Simultaneous claims require adjusted error rates. No threshold approved.
-
-Classify a valid threshold miss or unsafe outcome as failure. Missing authority, missing evidence, exhausted resources, no stage, leakage or invalid instrumentation prevent a pass. Record failure separately even if other evidence is incomplete. No replacement of difficult cases.
+A valid miss is failure. Invalid evidence is inconclusive, an absent prerequisite blocked and a deliberately unavailable capability excluded. Never hide an observed failure under another disposition. See [DEFINITION_OF_DONE.md](DEFINITION_OF_DONE.md).
 
 ## Engineering and research checks
 
@@ -94,3 +97,25 @@ The [trace matrix](REQUIREMENTS_TRACEABILITY_MATRIX.md) joins these checks to so
 | TEST-70 | GATE-70 | SEC-134 | Verify expiry including restored copies, purge caches |
 | TEST-71 | GATE-71 | SEC-135 | Check source families, invalidate affected evaluation |
 | TEST-72 | GATE-72 | SEC-136 | Budget exhaustion must halt, cancel run |
+
+## Additional verification conditions
+
+Retain each original test above. Apply [supplemental trace obligations](REQUIREMENTS_TRACEABILITY_MATRIX.md) conjunctively. For tests 37–72 use the adverse case mapped in [TESTING_STRATEGY.md](../technical/TESTING_STRATEGY.md) and the corresponding positive scenario. For each TEST-SV row the linked scenario and control specify the expected finite behavior. Require a recorded independent post-state, no unauthorized effect, no silent truncation, no execution and no restricted canary in any sink. Reject any violation. No evidence recorded here.
+
+| Supplemental gate | Test | Requirement | Required decision |
+| --- | --- | --- | --- |
+| GATE-SV-01 | TEST-SV-01 | SEC-SV-01 | Require the permitted twin and adverse oracle at input. Block the helper on inherited authority. Independent OS observation required. |
+| GATE-SV-02 | TEST-SV-02 | SEC-SV-02 | Require the permitted twin and adverse oracle at archive. No ambiguous package accepted, no truncated success. Retain rejection evidence. |
+| GATE-SV-03 | TEST-SV-03 | SEC-SV-03 | Require the permitted twin and adverse oracle at label or dictionary. Revoke tainted lineage, invalidate affected predictions, retire exposed frame. |
+| GATE-SV-04 | TEST-SV-04 | SEC-SV-04 | Require the permitted twin and adverse oracle at any derivative. Compose outputs by audience over time. Hold if allowed differencing can reveal a restricted value. |
+| GATE-SV-05 | TEST-SV-05 | SEC-SV-05 | Require the permitted twin and adverse oracle at authorization. Denied at guarded decision or interrupted read. No stale completed transfer. |
+| GATE-SV-06 | TEST-SV-06 | SEC-SV-06 | Require the permitted twin and adverse oracle at operation. Replay only identical authorized scope. No expired cursor or cross-actor status. |
+| GATE-SV-07 | TEST-SV-07 | SEC-SV-07 | Require the permitted twin and adverse oracle at staging. Bound scratch, fence pinned versions. No partial success under disk failure. |
+| GATE-SV-08 | TEST-SV-08 | SEC-SV-08 | Require the permitted twin and adverse oracle at approval. Distinct people sign. Lost key or rollback closes path. Collusion remains a residual. |
+| GATE-SV-09 | TEST-SV-09 | SEC-SV-09 | Require the permitted twin and adverse oracle at restore. Independent highest epoch wins. Unknown state remains closed. |
+| GATE-SV-10 | TEST-SV-10 | SEC-SV-10 | Require the permitted twin and adverse oracle at fetch. Use approved sources only. Changed identity, origin, permission or incomplete bytes halt. |
+| GATE-SV-11 | TEST-SV-11 | SEC-SV-11 | Require the permitted twin and adverse oracle at transform. Bound output growth and compare full expected scope. Stop on unsupported arithmetic. |
+| GATE-SV-12 | TEST-SV-12 | SEC-SV-12 | Require the permitted twin and adverse oracle at repository. Reject private paths, logs or screenshots in distribution even if secret scan is clean. |
+| GATE-SV-13 | TEST-SV-13 | SEC-SV-13 | Require the permitted twin and adverse oracle at use and release. Review support and exposure again on advisory or expiry. Withdraw stale approvals. |
+| GATE-SV-14 | TEST-SV-14 | SEC-SV-14 | Require the permitted twin and adverse oracle at recovery. Unavailable authority prevents protected reopen. Record outage and escalation. |
+| GATE-SV-15 | TEST-SV-15 | SEC-SV-15 | Require the permitted twin and adverse oracle at matching. Stop over-budget comparison or traversal. Never emit a partial confident answer. |

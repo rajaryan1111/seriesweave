@@ -15,3 +15,9 @@ Keep the MRET A1 dimension warning attached to the example. The July sheet conta
 ## Cohort ledger
 
 Keep ONS examples on the disclosed side. Australian Bureau of Statistics trade, U.S. Bureau of Economic Analysis GDP and Stats NZ GDP pairs illustrate adjustment, vintage and moving coordinates. See [DATASET_LICENSE_AUDIT.md](DATASET_LICENSE_AUDIT.md) for scope and credit. Registration of a fresh family needs authority, origin URL, capture UTC, redirects, version and supersession precision, digest, size, component key, prior exposures, exclusions, custodian, terms snapshot, expiry and purpose. Link every extraction, label, transformation and release to that version. Preserve duplicate receipts and quarantine conflicts. Do not publish paths to withheld manifests.
+
+## Scope and exclusion check
+
+The ledger lists v147 and v148 at 7,410,542 and 7,410,539 bytes. The reported 1,918,316 streamed elements exceed the proposed limit by 1,418,316. A compressed-size check would miss this problem. The existing denial is retained and O02 additionally excludes all raw workbooks. Historical values are comparison evidence, not ingestion results. Only a separately authorized, separately hashed CSV surface or authored fixture can enter the narrow path. No smaller surface inherits blind status. The original files were not reopened in this correction pass.
+
+Record each publisher surface and its timing precision separately. Verify origin, digest, terms and control of a new candidate before dependent use, without transferring assumed rights or inferring availability from a timestamp. Include redirects, encoding, identity conflicts, family and template links, exposure time and exclusion reason. For the proposed holdout exclude all disclosed agencies.

@@ -18,3 +18,7 @@ The analyst initiates work. Only the service can advance authoritative state und
 ## Walkthrough
 
 For the disclosed July case select May as the observation period. Keep the July correction separate from August. Locate row-specific unit evidence before comparing values. Display the two archive replacement instants and mark local receipt unknown. Show the publisher's stated scope and withhold computational proof. A raw MRET upload would stop at the small-file boundary. Use only an authorized extract or independent fixture for the later walkthrough.
+
+## State and denial examples
+
+At intake reject an unsupported source before a comparison exists. A valid comparison can still have an unknown output or unsupported cause. Neither means no change. STAGED is private, APPROVED can expire, COMMITTED changes authoritative history, VERIFIED permits a whole authorized read and ACKED refers to a specific destination. The proposed pilot permits private staging simulations only. No delivery. A revoked read denies content and unauthorized metadata. A permitted user may learn of an unavailable version without silently receiving another. Show denial separately from an authorized observation of absence.

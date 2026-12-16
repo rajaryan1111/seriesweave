@@ -14,3 +14,7 @@ No infrastructure exists under this draft. Use an offline demonstration unless o
 A future CI/CD path should build an immutable signed artifact with isolated jobs, provenance, tests and scan reports. Compare native packaging with a minimal Docker image for portability. Pin dependencies, restrict identities and egress, separate tenants and secrets, verify backup restoration and rehearse expand/backfill/contract. Promote through private staging with explicit review, a narrow initial audience and rollback checks. On regression fence writes, restore a compatible service revision and preserve authoritative history.
 
 Budget storage versions, backups, transfer, monitoring, redundancy, response labor and taxes. Require explicit financial approval. A cloud deployment or Kubernetes needs measured capacity and recovery justification. Validate a local fallback first. No production capacity or uptime is claimed.
+
+## Optional service boundary
+
+Local profiles require neither a server nor deployment authorization. An offline report can satisfy the local interaction scope. Profile B is an option for measured interaction issues. Shared service migration requires real role matrices, per-destination recovery, item permissions, isolation, independently operated witness, current rights provider, backup capacity and funding. Record actual storage, transfer, headroom, monitoring and restore costs before review. No cloud, Docker or Kubernetes assumption in local estimates.

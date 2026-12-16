@@ -47,7 +47,7 @@ Each row is a proposed obligation derived from [THREAT_REVIEW.csv](../../researc
 
 Before request decoding, cap incoming data at 16 MiB. In a short-lived unprivileged worker meter actual expanded bytes up to 128 MiB, ratio up to 100:1, 2,000 entries, no nesting, 500,000 populated cells, 32 KiB per text value, 512 MiB worker memory, 30 seconds CPU and 60 seconds wall. Count actual streamed elements, including styled and sparse entries, dimensions, shared strings and metadata independently. Use a conservative 500,000 streamed-cell ceiling too, pending explicit qualification. Reject the MRET class even when declared A1. No automatic cap increase. Stop at the first breach, clear scratch and report excluded legitimate inputs.
 
-Permit only positively identified UTF-8 CSV and supported XLSX. Reject encryption, active content, macros, ambiguous packages, embedded objects, linked data, unknown relationships and unsupported dependencies. Disable DTD, entity and XInclude resolution independently. Keep formulas as inert tokens. Strip inert hyperlinks without visiting them. Use generated private keys, read-only input, no credentials or egress, bounded scratch and one validated return channel. Refuse unsafe spreadsheet exports. Require compatibility evidence per reader.
+Permit only positively identified UTF-8 CSV for the initial scope. Reject XLSX and all workbook formats. The additional package controls below are prerequisites for any separately approved extension. Reject encryption, active content, macros, ambiguous packages, embedded objects, linked data, unknown relationships and unsupported dependencies. Disable DTD, entity and XInclude resolution independently. Keep formulas as inert tokens. Strip inert hyperlinks without visiting them. Use generated private keys, read-only input, no credentials or egress, bounded scratch and one validated return channel. Refuse unsafe spreadsheet exports. Require compatibility evidence per reader.
 
 ## Defense and response
 
@@ -58,3 +58,31 @@ Review applicable advisories at selection and release. Track affected versions, 
 ## Qualification boundary
 
 Each SEC-101 through SEC-136 check inherits its accountable role from the threat register. For shared access exercise cross-tenant row, cache, trace, preview, download and restore denials before onboarding. For the first pilot apply the relevant controls immediately, including label separation, package integrity and isolated decoding. If model tools are ever enabled, the model has no direct capabilities. An independent broker must verify purpose, scope, result type, token, time and call limits on every request. Log and terminate an exhausted workflow. Revoke stale indexes on rights changes. Keep an operator-controlled disable path.
+
+## Pre-exposure enforcement
+
+- **Authority.** Specify an [App Sandbox](https://developer.apple.com/documentation/xcode/configuring-the-macos-app-sandbox) helper candidate with no networking entitlements, no user-file scope, a clean environment, closed inherited descriptors, bounded single-channel input/output and disposable private storage. Validate actual denial and process-tree termination independently. OS confinement, resource metering and payload validation are separate obligations. No assurance follows from choosing a mechanism. If it cannot be demonstrated on the actual Mac, forbid untrusted input.
+
+The CSV worker counts actual fields against the same streamed and populated cell ceilings. Meter scratch, depth and concurrent child costs even for an unsupported type. Preserve zero nesting and verify content before any format-specific conversion. No new permission follows from the extension controls. Enforce limits before allocation, on streaming reads and across the process tree. Apply a separate disk reserve and the host stop rules from [PERFORMANCE_REQUIREMENTS.md](PERFORMANCE_REQUIREMENTS.md).
+
+## Supplementary controls · design only
+
+Keep V1–V36 unchanged as source identities. These successors close specification gaps only. C means critical before the named use, H high. All actual control outcomes remain pending. Review each permission and denial with a real observer. See [TESTING_STRATEGY.md](TESTING_STRATEGY.md) for the linked cases.
+
+| Successor | Priority | Parents | Exposure | Required control and failure response |
+| --- | --- | --- | --- | --- |
+| SEC-SV-01 | C | V5 V6 V12 | Input | Block the helper on inherited authority. Independent OS observation required. |
+| SEC-SV-02 | H | V2 V3 V4 V5 | Archive | No ambiguous package accepted, no truncated success. Retain rejection evidence. |
+| SEC-SV-03 | H | V14 V27 V35 | Label or dictionary | Revoke tainted lineage, invalidate affected predictions, retire exposed frame. |
+| SEC-SV-04 | C | V13 V14 V34 | Any derivative | Compose outputs by audience over time. Hold if allowed differencing can reveal a restricted value. |
+| SEC-SV-05 | C | V17 V24 V25 V26 | Authorization | Denied at guarded decision or interrupted read. No stale completed transfer. |
+| SEC-SV-06 | H | V8 V25 V30 | Operation | Replay only identical authorized scope. No expired cursor or cross-actor status. |
+| SEC-SV-07 | C | V3 V5 V17 | Staging | Bound scratch, fence pinned versions. No partial success under disk failure. |
+| SEC-SV-08 | H | V11 V24 V25 | Approval | Distinct people sign. Lost key or rollback closes path. Collusion remains a residual. |
+| SEC-SV-09 | H | V11 V33 V34 | Restore | Independent highest epoch wins. Unknown state remains closed. |
+| SEC-SV-10 | H | V6 V13 V15 | Fetch | Use approved sources only. Changed identity, origin, permission or incomplete bytes halt. |
+| SEC-SV-11 | H | V14 V27 | Transform | Bound output growth and compare full expected scope. Stop on unsupported arithmetic. |
+| SEC-SV-12 | H | V19 V20 V32 | Repository | Reject private paths, logs or screenshots in distribution even if secret scan is clean. |
+| SEC-SV-13 | M/H | V10 V21 V32 | Use and release | Review support and exposure again on advisory or expiry. Withdraw stale approvals. |
+| SEC-SV-14 | H | V11 V22 V33 | Recovery | Unavailable authority prevents protected reopen. Record outage and escalation. |
+| SEC-SV-15 | H | V5 V22 V27 | Matching | Stop over-budget comparison or traversal. Never emit a partial confident answer. |

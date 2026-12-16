@@ -80,3 +80,43 @@ The EV column reserves a **slot name**. The observed evidence column is delibera
 | S2 CL17 G33 | RISK-70 | V34 | SEC-134 | ADR-011 | PH-P2 | TEST-70 | EV-70 |  | GATE-70 |
 | S15 CL04 G8 | RISK-71 | V35 | SEC-135 | ADR-012 | PH-P0 | TEST-71 | EV-71 |  | GATE-71 |
 | S43 CL05 G31 | RISK-72 | V36 | SEC-136 | ADR-004 | PH-P8 | TEST-72 | EV-72 |  | GATE-72 |
+
+## Supplemental paths · original IDs unchanged
+
+For each audit supplement, the original V rows provide supporting context and [the supplied audit §8.2](../research/audits/2026-12-16/SeriesWeave_Independent_Engineering_Audit.md) gives the additional challenge. Apply controls from first exposure, including P0 where applicable. Phase denotes the integration review, never a permission to defer a necessary guard. New risks are defined in [RISKS_AND_OPEN_QUESTIONS.md](RISKS_AND_OPEN_QUESTIONS.md), obligations in [SECURITY.md](../technical/SECURITY.md), schedules in [TESTING_STRATEGY.md](../technical/TESTING_STRATEGY.md) and gate decisions in [ACCEPTANCE_CRITERIA.md](ACCEPTANCE_CRITERIA.md).
+
+| Audit | Risk | Related V | Requirement | Decision | Phase | Test | EV slot | Observed evidence | Gate |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SV-01 | RISK-SV-01 | V5 V6 V12 | SEC-SV-01 | ADR-003 | PH-P2 | TEST-SV-01 | EV-SV-01 |  | GATE-SV-01 |
+| SV-02 | RISK-SV-02 | V2 V3 V4 V5 | SEC-SV-02 | ADR-003 | PH-P2 | TEST-SV-02 | EV-SV-02 |  | GATE-SV-02 |
+| SV-03 | RISK-SV-03 | V14 V27 V35 | SEC-SV-03 | ADR-012 | PH-P0 | TEST-SV-03 | EV-SV-03 |  | GATE-SV-03 |
+| SV-04 | RISK-SV-04 | V13 V14 V34 | SEC-SV-04 | ADR-011 | PH-P2 | TEST-SV-04 | EV-SV-04 |  | GATE-SV-04 |
+| SV-05 | RISK-SV-05 | V17 V24 V25 V26 | SEC-SV-05 | ADR-008 | PH-P9 | TEST-SV-05 | EV-SV-05 |  | GATE-SV-05 |
+| SV-06 | RISK-SV-06 | V8 V25 V30 | SEC-SV-06 | ADR-001 | PH-P10 | TEST-SV-06 | EV-SV-06 |  | GATE-SV-06 |
+| SV-07 | RISK-SV-07 | V3 V5 V17 | SEC-SV-07 | ADR-008 | PH-P9 | TEST-SV-07 | EV-SV-07 |  | GATE-SV-07 |
+| SV-08 | RISK-SV-08 | V11 V24 V25 | SEC-SV-08 | ADR-009 | PH-P9 | TEST-SV-08 | EV-SV-08 |  | GATE-SV-08 |
+| SV-09 | RISK-SV-09 | V11 V33 V34 | SEC-SV-09 | ADR-009 | PH-P9 | TEST-SV-09 | EV-SV-09 |  | GATE-SV-09 |
+| SV-10 | RISK-SV-10 | V6 V13 V15 | SEC-SV-10 | ADR-011 | PH-P2 | TEST-SV-10 | EV-SV-10 |  | GATE-SV-10 |
+| SV-11 | RISK-SV-11 | V14 V27 | SEC-SV-11 | ADR-007 | PH-P7 | TEST-SV-11 | EV-SV-11 |  | GATE-SV-11 |
+| SV-12 | RISK-SV-12 | V19 V20 V32 | SEC-SV-12 | ADR-011 | PH-D1 | TEST-SV-12 | EV-SV-12 |  | GATE-SV-12 |
+| SV-13 | RISK-SV-13 | V10 V21 V32 | SEC-SV-13 | ADR-010 | PH-P1 | TEST-SV-13 | EV-SV-13 |  | GATE-SV-13 |
+| SV-14 | RISK-SV-14 | V11 V22 V33 | SEC-SV-14 | ADR-009 | PH-P9 | TEST-SV-14 | EV-SV-14 |  | GATE-SV-14 |
+| SV-15 | RISK-SV-15 | V5 V22 V27 | SEC-SV-15 | ADR-005 | PH-P3 | TEST-SV-15 | EV-SV-15 |  | GATE-SV-15 |
+
+## Additional semantic links
+
+| Trace group | Gap in the present oracle | Required additional observation |
+| --- | --- | --- |
+| 01, 14 and V27 | Cancellation tests reachability but V14 covers semantic mismatch | Also link V27 and the independent output inventory. Require true changed, unchanged, unsupported and omitted cases. |
+| 02, 09, 19 and V16 | Out-of-order alone cannot demonstrate precision boundaries | Test overlapping periods, unknown issuer time, prospective notice and conflict without new facts. |
+| 03 and V13/V20/V34 | One removed grant omits inherited outputs | Revoke after labels, embeddings, aggregate and backup. Assert current denial after restore. |
+| 04, 20, 23 and V23 | Matched score inputs alone cannot establish improvement | Preserve original parity oracle. Add signed gains, attribution, subgroup and probability refusal checks. |
+| 05, 16 and V8/V30 | Zero bytes alone misses metadata and cursor leaks | Check denied operation IDs, timing envelopes, counts, reset after rollback and cross-target references. |
+| 06, 24–27 and V35 | Descriptive reporting alone cannot certify custody | Require independent signed exposure, frame, unknown outcomes, attrition and stakeholder evidence separately. |
+| 07, 12–13, 29 and V17/V33 | One head alone cannot guarantee delivery or recovery | Separate authorization, atomicity, read integrity, destination evidence and witness freshness. |
+| 08–36 overall | Individual observations do not jointly prove a phase | Keep critical preconditions attached to earlier exposure even if the named integrated phase is later. |
+| 37–72 overall | Copied checks such as inspect, verify or exercise lack a complete expected state | Add the adverse and permitted states above, concrete environment, actual independent observer, expiry and residual. Do not fill EV by reference. |
+
+**Future evidence contract.** Use an immutable manifest ID, mandate, requirement and test revision, environment and code digest, input rights and fixture hashes, independent expected result, actual outcome including all failures, effect inventory, clocks, observer, date, retention, decision and supersession. A desk check never writes EV-01 through EV-72. Coverage exclusions carry rationale and a disabled feature.
+
+For example TEST-04 demonstrates parity, not improvement. It must be joined with the locked paired endpoint and the complementary controls in SW-P0-R2. A matching ID in two files never supplies the observed evidence.

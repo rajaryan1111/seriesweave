@@ -19,4 +19,10 @@ A block is a bounded contiguous measure region sharing a header tree, unit, freq
 
 Within each withheld publisher rank eligible components, then pairs, then blocks by SHA-256 of signed seed, publisher and IDs through the current level. Propose length-prefixed UTF-8 with four-byte big-endian byte counts and lexicographic digest order, canonical ID tie-break. Freeze encoding and test vectors before selection. Take three disjoint components each with an eligible pair of at least ten blocks. Take one pair per component, ten blocks per pair and first eligible group in signed order per block. No replacement after labels. Fewer than six components stops the study. Selection favors large pairs, precluding prevalence inference.
 
-Keep only opaque steward references for signed seed, components, exclusions, exposures, access history and attrition. A fresh agency policy is unresolved. A family-only alternative requires explicit amendment and narrower claims. Score no hidden substitutions.
+Keep only opaque steward references for signed seed, components, exclusions, exposures, access history and attrition. Fresh agency exclusion is proposed and awaits O05. A family-only alternative requires explicit amendment and narrower claims. Score no hidden substitutions.
+
+## R2 frame amendments
+
+For the first design use admitted CSV blocks and versioned accompanying spans. Count at least twelve normalized layouts before outcome access. Frozen layout identity uses axis order, shared header topology and normalized measure and unit positions. Strip edition text only under signed rules. Record hash vectors and support for each group. Use a separate sampling seed and never infer a population rate. A minimum-sized frame is insufficient if all cases share a template component. Require an independent connected-component review including publisher ancestry, code aliases and translations.
+
+The recommended R2 holdout excludes all inspected producers. Family-only transfer needs another protocol. Preserve enrollment, unknown labels and all attrition. Stop rather than selecting a replacement after seeing truth or prevalence. The protocol owns the final rule where an older B5-R alternative differs.

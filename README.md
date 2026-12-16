@@ -4,19 +4,20 @@
 
 **Understand. Reconcile. Trace. Trust.**
 
-A proposed AI-powered temporal data intelligence and engineering platform for reporting analysts. When a spreadsheet changes, what did a number mean at the last reporting cutoff? Which outputs actually changed? Who can approve a corrected edition?
+**Private design under review. No runnable product, trained model or demonstrated learning gain.** The owner approved a narrow first workflow for documentation. A maintainer compares two small UTF-8 CSV editions of a recurring statistical report against one target and a bounded list of outputs. The question is whether learning improves on direct feeds, stable identifiers, templates and lexical matching at the same review cost.
 
-**Private design review, 16 December 2026.** This branch contains research and drafts. There is no runnable application, released dataset, trained model or deployment. See [EXECUTION_STATUS.md](docs/governance/EXECUTION_STATUS.md) for the observed checkpoint.
+## Start with a correction
 
-## Read a case
+The Office for National Statistics [July trade case](research/continuation-2026-12-16/DATASET_ADMISSION.md) illustrates how an edition, observation period and unit can disagree. It is disclosed research. The raw MRET workbook exceeds the proposed parser limit. A later demonstration would use a separately cleared small surface or a labeled authored fixture. XLSX is outside the first path.
 
-Start with the Office for National Statistics [July trade correction](research/continuation-2026-12-16/DATASET_ADMISSION.md). A row-level unit matters more than a broad heading. Three archive namespaces identify the same correction at different times. Agreement across surfaces leaves the calculation chain unknown. Follow [APP-FLOW.md](docs/canonical/APP-FLOW.md) to see how a reviewer would handle that uncertainty.
+A reviewer would compare typed facts, hold ambiguous matches, trace a registered output and reconstruct the prior accepted view. An unchanged total may be reachable through changed inputs. See [APP-FLOW.md](docs/canonical/APP-FLOW.md).
 
-## Review the design
+## Owner review
 
-1. Check [PROJECT_CHARTER.md](docs/governance/PROJECT_CHARTER.md), [PRD.md](docs/canonical/PRD.md) and [RULES.md](docs/canonical/RULES.md) for scope and failure boundaries.
-2. Follow [TRD.md](docs/canonical/TRD.md) through [ARCHITECTURE.md](docs/canonical/ARCHITECTURE.md), [SYSTEM_DESIGN.md](docs/technical/SYSTEM_DESIGN.md) and [REQUIREMENTS_TRACEABILITY_MATRIX.md](docs/governance/REQUIREMENTS_TRACEABILITY_MATRIX.md).
-3. Compare the recovered v1 and RP1 in [EXPERIMENT_PROTOCOL.md](docs/research/EXPERIMENT_PROTOCOL.md). Neither may run. See [RESEARCH_OBJECTIVES.md](docs/research/RESEARCH_OBJECTIVES.md) for what would disprove the learning claim.
-4. Inspect [MASTER_ROADMAP.md](docs/governance/MASTER_ROADMAP.md), [ACCEPTANCE_CRITERIA.md](docs/governance/ACCEPTANCE_CRITERIA.md) and [DECISION_LOG.md](docs/governance/DECISION_LOG.md). The [audit and file index](docs/governance/PRE_IMPLEMENTATION_AUDIT.md) covers every mapped artifact.
+- [EXECUTION_STATUS.md](docs/governance/EXECUTION_STATUS.md) and [DECISION_LOG.md](docs/governance/DECISION_LOG.md) distinguish the current authority from pending decisions.
+- [REMEDIATION_AUDIT.md](docs/governance/REMEDIATION_AUDIT.md) · [CORRECTION_MATRIX.md](docs/governance/CORRECTION_MATRIX.md) · [FINDING_DISPOSITIONS.md](docs/governance/FINDING_DISPOSITIONS.md)
+- [PRD.md](docs/canonical/PRD.md), [TRD.md](docs/canonical/TRD.md), [ARCHITECTURE.md](docs/canonical/ARCHITECTURE.md) and [RULES.md](docs/canonical/RULES.md) govern the proposed system.
+- [EXPERIMENT_PROTOCOL.md](docs/research/EXPERIMENT_PROTOCOL.md) contains the unsigned SW-P0-R2 design and earlier alternatives. [MASTER_ROADMAP.md](docs/governance/MASTER_ROADMAP.md) separates the local demonstration from later research and services.
+- [REQUIREMENTS_TRACEABILITY_MATRIX.md](docs/governance/REQUIREMENTS_TRACEABILITY_MATRIX.md) connects controls and tests to future evidence. [DATASET_LICENSE_AUDIT.md](docs/research/DATASET_LICENSE_AUDIT.md) records rights limits.
 
-Repository licensing and citation authority are unresolved. Consult [DATASET_LICENSE_AUDIT.md](docs/research/DATASET_LICENSE_AUDIT.md) before considering any source reuse. Keep all material private.
+Keep the repository private. There is no license grant, phase transition, publication permission or deployment authority.
