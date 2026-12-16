@@ -4,6 +4,10 @@
 
 The default session uses original fictional releases. An optional [private Eurostat pilot](docs/H8.md) replays two specific, previously admitted EU GDP vintages. No other external inputs, public use, deployment or scientific evaluation are authorized. Deterministic reconciliation is active. All five learned challengers across E6, F3 and G3–G4 remain rejected. In the latest 96 synthetic decisions, a frequency lookup matched both replacements with 62 correct and zero wrong. See the [qualification verdict and five-minute tour](docs/G8.md).
 
+## Classification review
+
+Choose **Classification** to compare two fictional editions of the Lumen craft register. Inspect the 01 split, 30 merge and two equally ranked polishing links. Resolve them using reviewer-only notes and replay the graph before the correction. [Walkthrough](docs/J7.md) · [Exact solver](docs/J3.md) · [Controls](docs/J4.md) · [Evidence and limits](docs/J9.md) · [Proposed next gate](docs/J10.md).
+
 ## Run the workbench
 
 Use a trusted checkout or the extracted source directory on macOS. Final qualification used arm64 CPython 3.15.3 with SQLite 3.55.0. No package installation, environment file, cloud account, GPU or build step is required for the product.
