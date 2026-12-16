@@ -100,3 +100,27 @@ def controls(raw: bytes):
         },
         "label_points": label,
     }
+
+
+def eligibility(report: dict) -> dict:
+    """Explain the closed pilot gate. No path here grants a fit."""
+    from .intake import require
+
+    reference = report["controls"]["coordinate"]
+    counts = [reference[k] for k in ("correct", "wrong", "held")]
+    require(
+        reference["n"] == 22
+        and all(type(c) is int and c >= 0 for c in counts)
+        and sum(counts) == 22,
+        "baseline",
+    )
+    room = 22 - counts[0]
+    blocks = ["no_semantic_labels", "one_series", "no_disjoint_groups"]
+    if not room:
+        blocks.append("no_residual")
+    return {
+        "headroom": room,
+        "blocks": blocks,
+        "fit_allowed": False,
+        "qualified_models": [],
+    }
