@@ -140,3 +140,14 @@ def summary() -> dict:
         "reports": obj["reports"],
         "status": obj["status"],
     }
+
+
+def residual_evidence(raw: bytes) -> dict:
+    """Display only. The pin covers the precise offline evidence, never executable data."""
+    require(
+        len(raw) <= 16384
+        and digest(raw)
+        == "aa0061ef76da2341b392f0b7b4b1c3fc417c41836685144adf586b0b8a48bdb5",
+        "integrity",
+    )
+    return json.loads(raw)
