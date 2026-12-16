@@ -130,7 +130,31 @@ async function run() {
     await snap("models");
     await click("Benchmarks");
     await has("No measurements");
+    const timings = page.waitForResponse(url + "/api/benchmark");
     await click("Run benchmark");
+    const measured = (await (await timings).json()).at(-1);
+    await has("80-edge sensitivity");
+    await has(measured.p95.toFixed(3) + " ms");
+    const scale = measured.classification;
+    assert.equal(scale.cases[1].objective, null);
+    assert.equal(scale.cases[0].solved, 2460);
+    await has("Entire component held");
+    const cases = page.locator("#scale-results tbody tr");
+    assert.equal(await cases.count(), scale.cases.length);
+    for (const [i, c] of scale.cases.entries()) {
+      const cells = await cases.nth(i).locator("td").allTextContents();
+      assert.equal(cells[3], c.solved.toLocaleString("en-US"));
+      assert.equal(cells[4], c.held.toLocaleString("en-US"));
+    }
+    assert.equal(
+      await page.locator("#control-results tbody tr").count(),
+      Object.keys(scale.controls).length,
+    );
+    assert.equal(await page.locator("#content .title .badge").count(), 0);
+    await snap("scale");
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.setViewportSize({ width: 1440, height: 1050 });
     await has("Transit review");
     await snap("benchmarks");
     const gotPilot = page.waitForResponse(url + "/api/pilot");
@@ -220,6 +244,10 @@ async function run() {
     await click("Approve link");
     await has("Approved");
     await snap("approved");
+    await click("Previous step");
+    await has("Read-only replay");
+    await click("Next step");
+    await has("Approved");
     await click("Original graph");
     await has("Read-only replay");
     await click("Inspect 50");

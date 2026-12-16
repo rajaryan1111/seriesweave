@@ -106,7 +106,9 @@ function menu() {
   $(".nav.active").scrollIntoView({ block: "nearest", inline: "nearest" });
 }
 function failure(err) {
-  message.textContent = "Request failed · " + err.message + ". Refresh to check current state.";
+  message.textContent = err.message.startsWith("review_hold")
+    ? "Review held · this graph exceeds the exact solver limits."
+    : "Request failed · " + err.message + ". Refresh to check current state.";
   box.innerHTML = card(
     "Workspace unavailable",
     pad(
@@ -119,13 +121,17 @@ function failure(err) {
 async function load(prefix = null) {
   const id = ++request;
   menu();
-  $(".filters").hidden = section >= 9;
-  document.body.classList.toggle("piloting", section >= 9);
+  $(".filters").hidden = section >= 8;
+  document.body.classList.toggle("piloting", section >= 8);
   $(".foot p").textContent = section === 9 ? "Private development" : "Fictional data · Private";
   message.textContent = "";
   box.setAttribute("aria-busy", "true");
   box.innerHTML = "<h2>Loading workspace…</h2>";
   try {
+    if (section === 8) {
+      render();
+      return;
+    }
     if (section === 10) {
       const record = await api("classification", prefix === null ? {} : { at: prefix });
       if (id !== request) return;
@@ -437,6 +443,52 @@ function lab() {
     )
   );
 }
+function scaleEvidence(report) {
+  const rows = report.cases.map((c, i) => [
+    i ? "Bridged" : "Sparse",
+    fmt(c.edges),
+    fmt(c.components),
+    fmt(c.solved),
+    fmt(c.held),
+    c.held ? badge("hold") : badge("solved"),
+  ]);
+  const labels = {
+    code: "Identifier",
+    title: "Normalized title",
+    parent: "Parent only",
+    tfidf: "TF-IDF",
+    token: "Token overlap",
+    edit: "Edit similarity",
+    blend: "Weighted blend",
+  };
+  return (
+    card(
+      "Classification scale",
+      `<div id="scale-results">${table(["Graph", "Edges", "Components", "Solved", "Held", "Status"], rows)}</div>` +
+        pad(
+          `<strong>${report.cases[1].held ? "Entire component held" : "All components solved"}</strong><p>Both synthetic graphs have ${fmt(report.cases[0].old)} old and ${fmt(report.cases[0].new)} new categories. Adding ${fmt(report.cases[1].edges - report.cases[0].edges)} bridges joins the groups. Above 80 edges or 24 categories per side, the solver withholds the whole component. Solved counts include alternatives.</p>`,
+        ),
+      badge("synthetic"),
+    ) +
+    card(
+      "Lumen controls",
+      `<div id="control-results">${table(
+        ["Control", "Correct", "Wrong", "Uncovered", "Tied edges"],
+        Object.entries(report.controls).map(([name, r]) => [
+          esc(labels[name] ?? name),
+          fmt(r.hits),
+          fmt(r.miss),
+          fmt(r.uncovered),
+          fmt(r.ties),
+        ]),
+      )}</div>` +
+        pad(
+          "Fictional links only. Ties count competing edges. No external classification data or trained model was used.",
+        ),
+      btn("nav", "Inspect links", "link", 10),
+    )
+  );
+}
 function page() {
   switch (section) {
     case 0:
@@ -520,15 +572,17 @@ function page() {
     case 7:
       return lab();
     case 8:
-      return card(
-        "Local performance",
-        bench
-          ? table(
-              ["Workload", "Median", "p95", "Maximum"],
-              bench.map((r) => [esc(r.name), ...[r.p50, r.p95, r.max].map((n) => n.toFixed(3) + " ms")]),
-            )
-          : pad("No measurements in this session. Run 30 warmed observations per workload."),
-        btn("measure", "Run benchmark", "primary"),
+      return (
+        card(
+          bench ? "Local performance · 30 warmed runs" : "Local performance",
+          bench
+            ? table(
+                ["Workload", "Median", "p95", "Maximum"],
+                bench.map((r) => [esc(r.name), ...[r.p50, r.p95, r.max].map((n) => n.toFixed(3) + " ms")]),
+              )
+            : pad("No measurements in this session. Run 30 warmed observations per workload."),
+          btn("measure", "Run benchmark", "primary"),
+        ) + (bench ? scaleEvidence(bench.at(-1).classification) : "")
       );
   }
 }
@@ -717,6 +771,12 @@ function render() {
   }
   if (section === 9) {
     box.innerHTML = pilotPanel();
+    return;
+  }
+  if (section === 8) {
+    box.innerHTML =
+      `<div class="row title"><div><h1>Benchmarks</h1><p>Local measurements · Fixed fictional workloads</p></div></div>` +
+      page();
     return;
   }
   const status = decided("edition")?.choice || (!canAccept() ? "hold" : "pending");
