@@ -11,7 +11,7 @@ This is a map only. Nothing here authorizes drafting, development or testing. Ea
 | I | Impact and publication | X1 | CL08 | G19 | 008 | Confirm failure and approval behavior |
 | S | Threat review | X14 | CL20 | G18 | 003 | Test selected controls |
 | B | Benchmark | S15 | CL12 | G25 | 012 | Recover frozen methodology and cluster assumptions |
-| T | Mathematics | S25 | CL09 | G11 | 001 | Verify temporal interpretation and scale |
+| T | Mathematics | S25 | CL09 | G11 | 001 | Verify new vintages and typed intervals |
 | M | Prior art | X24 | CL16 | G9 | 005 | Establish incremental gain |
 | H | Resources | X26 | CL18 | G22 | 002 | Measure supported configurations |
 
@@ -105,3 +105,22 @@ The technical SECURITY file owns controls, the root file owns disclosure. The da
 ## Trace through future acceptance
 
 Use S/X for source, CL for claim, G for gap, RISK for exposure, V for threat, FR/TR/DR/MLR/SEC/RR/NFR for functional, technical, data, learning, security, research and non-functional requirements. Use ADR, PH, TEST, EV and GATE for decisions through acceptance. Maintain immutable IDs and record revisions separately. See [trace examples](TRACE.csv). Evidence stays empty until observed.
+
+## Reassessment after ca015563
+
+All 59 entries retain distinct scopes. Read the dependency column as the minimum direct predecessor. WORKLOG and INPUT_MANIFEST are existing research inputs, and the mandate is external authority. A draft with an unfinished predecessor must name the assumption and cannot close that dependency. For example the threat model can list assets today but needs the technical requirements before its scope can be signed. The trace matrix may define columns before populated acceptance criteria exist. No extra canonical files are required.
+
+| Input key | Accountable role | Additional evidence, unresolved dependency and review rule |
+|---|---|---|
+| A | Project owner | WORKLOG, E10/E12 and G38. Cite only verified history. Require a phase mandate for any permission change. |
+| P | Product lead | PRODUCT_AND_SKILLS and G34. Confirm the analyst task and wording before accepting designs. |
+| L | Rights steward | DATASET_ADMISSION and CL28–32. Verify scope per use, provenance and expiry. Repository licensing and author credit require owner sign-off. |
+| D | Engineering lead | ENGINEERING_REVIEW and CL37–39. Record capacity assumptions, conflicts and rollback paths. |
+| I | Publication lead | CL08 and CL37. Link each visible effect to a proof class and each state transition to I1–I7. |
+| S | Security lead | V1–V36 and CL40. Require a denial path, residual risk owner and future test per control. |
+| B | Science lead | RP1, CL33–34 and CL36. Record amendments, denominators and freeze dates. Require independent reviewer signatures before a study. |
+| T | Metadata lead | CL28, B7-R and G14. Audit typed units and clocks. G11 closes only for the inspected observations. |
+| M | ML lead | CL35–36. Distinguish reproduced results from source reports and require leakage checks. |
+| H | Platform lead | CL38–39. Preserve environment and cost assumptions separately from measured peaks. |
+
+**Drafting boundary.** 20 D entries are candidates for a later desk draft. 28 P entries can carry alternatives only. Seven E entries require evidence for the described deliverable, including measured performance, model and feasibility records. Four B entries await owner or rights input (repository licence, citation, experiment protocol and complete dataset licence audit). Partial rights evidence belongs in provenance. Keep blind manifests with the steward and record opaque references in BENCHMARKS. RESEARCH_METHODOLOGY owns confirmation design, ACCEPTANCE_CRITERIA owns gate decisions, TESTING_STRATEGY owns runtime checks, and RECOVERY_AND_BACKUP owns restore validation. No future draft may silently convert RP1 into original history or mark a proposed control as tested.

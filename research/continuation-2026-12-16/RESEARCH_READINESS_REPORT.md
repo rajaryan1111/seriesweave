@@ -1,39 +1,39 @@
-# SeriesWeave · Research readiness
+# SeriesWeave foundation audit · 16 December 2026
 
-**NOT READY · 16 December 2026.** Continue desk verification. The strongest next step is to establish that independent publishers offer enough lawful, unseen, comparable release pairs. There is still no defensible estimate of learning benefit. No application, experimental run, trained model, operational security assurance or approved architecture is represented here.
+**CONDITIONALLY READY FOR CANONICAL DOCUMENTATION.** The owner can commission a limited draft of the research-backed sections. The benchmark, scientific feasibility, security guarantees, architecture and production release remain unapproved. No experiments, model runs, software installation, implementation or deployment took place. The prior NOT READY assessment remains in ca01556312252e563efedb6d2bfd559f7669cb2c. No earlier local history was recovered.
 
-## What changed
+## Evidence that changed the decision
 
-The prior research correctly required conventional comparisons, source-specific rights and uncertainty reporting. Three corrections matter most.
+* **A real correction.** July 2026 archived series CSV and JSON, MRET and publication workbooks agree. For May, BOQM changed from 21552.37 to 2.15 million tonnes and BPBN from 0 to 877 GBP per tonne. FD8–9 and the notes settle the unit issue. Supersessions differed by 980.534 seconds. The publisher's operational reason for that interval is unknown. August and December revisions stay separate. [Admission findings](DATASET_ADMISSION.md) tie each release to the ledger.
+* **Real comparison material.** ONS, ABS, BEA and Stats NZ supply paired observations for limited attributed research use. All inspected cases are disclosed. Zero sealed publishers or evaluation blocks are admitted. One development and two independent withheld roles remain unfilled as an approved combination. Additional archives are leads only. StatSheets annotation rights do not extend to underlying workbooks.
+* **Credible learning question.** Compare a small trained scorer against lexical and schema matchers with identical candidates, assignment and review budgets. Add a frozen encoder projection next and a small cross-encoder only for surviving errors. Existing selective schema matching work defeats any generic novelty claim. A fixed-cost gain across fresh vintages remains unknown.
+* **Safety.** The proposed state machine separates atomic publication from availability and delivery. Approval revocation, partial writes, retry, reconciliation and interrupted recovery have future test oracles. MRET exceeds the small-file policy despite declaring A1. All 36 threats and 12 decisions remain design-level. No measured Apple Silicon or production operating evidence exists.
 
-* An explicit dependency cannot prove a changed value. ABS documented March and June 2024 per capita growth corrections of +0.1 and +0.2 percentage points while GDP growth stayed unchanged to five decimals. X1 supports a scoped outcome. It provides no executable workbook lineage.
-* The July ONS archive distinguishes per-series, MRET and publication workbook versions. X38–40 and S3 show different identifiers for the same event. The two dataset supersession timestamps are 17 minutes apart. Workbook parity and unit scale remain unverified.
-* Four additional correct mappings can meet a practical goal while failing a significance criterion. Even a 4–0 split gives a two-sided exact p of .125 under independent paired discordances. Two publisher units cannot support a reliable population bootstrap. The original gate must remain intact until formally amended.
+## Authoritative audit outcomes
 
-## Audit scope
-
-All six PDF inputs were hashed and extracted, 83 pages including substantial overlap. The two main PDFs are alternate renderings. The four standalone registers overlap the appendices. The earlier review is reported in prior conversation context. This continuation independently inspected affected sections and registers, not every sentence in both renderings. Counts agree with 16 volumes, 45 registry sources, 35 original gaps, 24 original threats, 87 original checklist items and 12 provisional decisions.
-
-45 original URLs checked, 38 opened directly, one redirected and six were inaccessible directly. Five of the six had alternate text or abstracts. StatSheets was available as indexed excerpts only. Additional evidence X1–X45 includes versioned pages and five files from a single pinned AEGIS commit. These are evidence records, not 45 independent studies. No newly retrieved workbook pair cleared admission.
-
-| Checklist outcome | Count | Interpretation |
+| Result | Count | Reason |
 |---|---:|---|
-| PASS | 72 | Desk requirement addressed at proposal scope only |
-| OPEN | 8 | A2, A4, B5, B10, D1, D9, E12, F4 |
-| BLOCKED | 4 | A6, A10, B3, E10 |
-| FAIL | 3 | A1 direct source access, B7 annotation sufficiency, E2 inference with two publishers |
+| PASS | 80 | Eight newly supported at desk scope. A2 retained external quotations, A4 bibliographic checks, A6 scoped ONS terms, A10 component rights, B3 workbook parity, B10 hard negatives, D1 proposed configurations, F4 design. |
+| OPEN | 2 | B5 unsigned sampling frame. D9 measured calibration and selective risk await a study. |
+| BLOCKED | 2 | E10 budget provenance and E12 historical freeze. E12 moved from open after unsuccessful recovery. |
+| FAIL | 3 | A1 direct 403 responses at S8, S12, S26 and S27. B7 original annotation specification incomplete. E2 inference from two publishers unsupported. |
 
-G1–G35 plus four additions comprise 12 partial resolutions, 12 needing experiments, five needing human input, seven blocked and three deferred. V1–V24 were reassessed with 12 additions. None is an exploit finding. Source retrieval status describes this review only. A PASS on a proposed safeguard means it is specified. A partial review of a paper does not establish all claims, licence terms or precedence.
+The 87 original requirements retain their wording. B7-R and E2-R close the replacement design questions only. B5-R and D9-R supply prospective rules. F4-V remains a future runtime gate. Successors do not inflate the 87-item denominator. In prose, G references refer to the gap register unless explicitly labelled checklist.
 
-## Decision by discipline
+Of 39 gaps, one is resolved for these vintages, 16 partially resolved, five blocked, six require experiments, five human input, three implementation and three are deferred. Blocked gaps are G5 excluded collection rights, G17 unseen downstream copies, G29 budget, G30 unseen publishers and G38 missing history. Each row assigns a primary route, responsible role and next gate. These are proposed roles, not confirmed personnel.
 
-**Science.** Start with mapping acceptance at fixed human cost, historical reconstruction as a separate correctness gate and a narrowly scoped impact track. Compare a small learned scorer against strong rules and identical assignment constraints. Missing independent labels, insufficient ambiguity, leakage or a null result can defeat the AI claim. Prior art already covers temporal features and contextual matching.
+## Decisions reserved to the owner
 
-**Engineering.** Keep local screening light. Shared review may justify PostgreSQL plus isolated workers. Stage immutable objects and publish one approved manifest. Check actual restores and duplicate delivery later. File parsing, model loading, revoked authority, tenant boundaries and retention remain material risks. Memory estimates are planning envelopes.
+1. Supply the authentic reports, history and freeze log, or acknowledge discontinuity and approve or amend RP1 prospectively. Confirm 60 total person-hours, cumulative screen checkpoints, 60 held-out blocks split 30/30, ≥12 qualifying ambiguous cases and the conventional-failure intersection.
+2. Appoint a separate data steward, two independent reviewers and adjudicator. Decide whether any prior agency exposure disqualifies a publisher. Approve the eligible uses, retention and consumer inventory, and keep unknown downstream copies outside claims.
+3. Ratify six questions or 20 active minutes per arm per publisher, loss weights and alarms, +4 total with both effects positive, zero silent errors and exact replay as exploratory criteria. Decide practical effect, absolute precision, coverage and failure limits separately. No threshold was frozen here.
+4. Authorize a separate documentation phase and identify licensing and attribution authority. Keep experiment authorization separate. Of the 59 mapped files, 20 have desk inputs, 28 need provisional decisions, seven depend on measurements and four lack authority or evidence.
 
-**Product.** A reporting analyst is a plausible initial user. There is no demand study. AEGIS has measured results and documented failures. Comparable rigor here requires independent reviewer evidence, repeatable historical replay, transparent coverage and model ablations. No comparative ranking is justified.
+A 4–0 outcome would give two-sided exact p=.125 under independent paired discordances. Two publishers support descriptive effects only. Confirmation needs an independently powered publisher sample and adequate release components. At an illustrative 1% single risk bound, 299 independent audited releases with zero failures would be required at one-sided 95% confidence. Correlated mappings cannot stand in for releases.
 
-**Remaining desk work.** Reconcile the absent prior branch and frozen protocol. Check bibliographic versions, quotations, related work and reproduction costs more fully. Extend publisher screening to World Bank, OECD, IMF, RBI and additional archives. Verify software licences, supported combinations, measured-equivalent hardware references, remote role eligibility and production pricing before selection. Human staffing, lawful processing and retained history require owner decisions. Measurements require separate authorization.
+## Integrity and limits
+
+Six original files (83 pages including duplicates) retain their hashes. The 45 original records preserve earlier access alongside direct rechecks, 40 opened, one redirect and four denials. The 99 supplementary records include administrative metadata and overlapping evidence. They are not independent studies. Forty claim records retain superseded findings. The ledger identifies 25 retrieved files by URL, size, UTC capture and digest. Git contains review findings and narrow attributed comparisons only. No general republication or training grant is inferred. The historical supersession discussion in IMPACT_AND_ADMISSION is overridden by DATASET_ADMISSION. The workforce review records posting-specific conditions only. No individual eligibility determination or live opening is assumed.
 
 ## Research index
 
