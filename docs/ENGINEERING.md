@@ -40,3 +40,7 @@ E1 replayed before extension. 18 tests, matching text and JSON, peak 20.38 MiB a
 ### E5
 
 52 tests passed, including process exit inside and after commit, SQLite page quota SQLITE_FULL, 7 precommit faults, reply loss, busy writer, policy change and 3 restore interruptions. Missing witness closes reads. Fixed a bool-as-int ticket equality defect and rejected backwards commit time. Single serialized local writer with process-local authority. A normal process cannot recover missing external truth. No independent signer, network effect or disk-loss claim. E6 remains bounded to the authorized synthetic comparison.
+
+### E6
+
+57 tests passed. See [contract](E6-CONTRACT.md). 360 fit edges (60 positives), 24 validation sources and 48 later engineering sources. Analytical intercept and slope checks passed. Two fresh runs reproduced both canonical JSON files. Model SHA-256 `c14dd91039d8e0c9315f3f5bc16d5d12cc9f09e93457f095decd4cc6547806db`. Rejected. At the validation-selected 7000 basis points the challenger held all 48, with undefined precision. Rank-only correct counts were 20 learned versus 21 combined lexical. Shared fictional domain and canonical target vocabulary limit transfer. No tuning on these cases. Cascade remains active. E7 stays within plan.
