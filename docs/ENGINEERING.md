@@ -1,0 +1,30 @@
+# Pathway C · private engineering execution
+
+16 December 2026 · engineering/pathway-c-mvp · starting union `51770ebc217333d73635b0adf8d852f6e0f73a51` of E1 `02a106a` and charter `73817cc`. Research `bb4106c` stays immutable. The owner's subsequent E2–E7 bulk instruction replaces repeated engineering approvals only within these bounds. It is explicit engineering authorization for fitting, not a scientific signature.
+
+| ID | Bounded disposition |
+| --- | --- |
+| O03 | Fictional reporting problem through E7 only. Real workflow demand unverified. |
+| O04 | R2 unsigned and blocked. No scientific launch. |
+| O05 | No fresh or sealed frame. Original development groups only. |
+| O06 | Compare deterministic routes, constrained scores and a synthetic challenger. Full R2 baseline suite still required for research. |
+| O07 | Finite engineering cases and refusal rules only. Preserve R2 thresholds. |
+| O08 | No assistance or labor claim. |
+| O09 | E2–E7 ceilings 16, 24, 22, 30, 32 and 22 developer hours respectively and the resource limits in PATHWAY_C_ROADMAP. No scientific clock change. |
+| O10 | Solo replay, no independent role or custody claim. |
+| O11 | Original fictional fixtures, synthetic fit/validation/engineering groups and local artifacts only. No external acquisition or admission. |
+| O12 | Native offline Python, bounded authored CSV, SQLite scratch, optimizer, local tests and approved synthetic fit. No untrusted intake or hosted application. |
+| O13 | One registered target, typed local transforms, approvals, writer, inbox and restore simulations. No live effect. |
+| O14 | Local defensive tests, failure injection on disposable stores and resource checks. Stop on unsafe exposure. No production assurance. |
+| O15 | Continuation branch, milestone commits, pushes and separate draft PR. No merges of PRs, settings, billing or publication. Local CI because hosted quota and exposure are unverified. |
+| O16 | No advanced extensions. From-scratch classical ML only after measured residual. |
+| O17 | Reforecast each exit within approved ceilings. Stop on excessive forecast. No reserve assumed. |
+| O18 | Private demonstration, rehearsal script and truthful draft résumé bullets only. No recruiter distribution. |
+
+## Gates
+
+E1 replayed before extension. 18 tests, matching text and JSON, peak 20.38 MiB across four runs, 28.60–29.38 ms including launch. Ruff, Pyright, targeted Semgrep and Gitleaks passed. Remaining work starts with E2. The local handoff tracker holds exact post-commit SHAs. Engineering checks never populate research evidence.
+
+### E2
+
+25 tests passed. The reviewed two-column evolution keeps the E1 digest via pinned A/B bytes. A failing suppression test led to a legacy projection guard. macOS rejected a data-segment limit. The authored-only child uses a 64 KiB input cap, CPU and wall stops and a pre-export peak RSS check. This cannot enforce an OS memory boundary. External paths, archives and untrusted sources stay disabled. E3 remains within the planning envelope.
