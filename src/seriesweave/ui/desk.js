@@ -59,7 +59,7 @@ async function load(){
   const record=await api("review",selection());
   const lab=section===7?await api("models"):null;
   if(id!==request)return;
-  data=record;model=lab;render();
+  data=record;model=lab;caseRun=data.recovery.at(-1);render();
  }catch(err){if(id===request)failure(err);}
  finally{if(id===request)box.setAttribute("aria-busy","false");}
 }
@@ -130,12 +130,12 @@ function lab(){
 function page(){
  switch(section){
  case 0:return overview();
- case 1:return card("Schema "+data.schema.from+" → "+data.schema.to,pad([...data.schema.renamed,...data.schema.classification].map((s,i)=>line(i===2?"Classification":"Field rename",esc(s))).join("")||"No schema change between these editions."))+card("Series contract",pad(line("Publisher",esc(data.meta[0]))+line("Release format",esc(data.meta[3]))+line("Frequency","Monthly")+line("Unit",esc(data.meta[2]))+line("Hierarchy","Network / region / district")));
+ case 1:return card("Schema "+esc(data.schema.from)+" → "+esc(data.schema.to),pad([...data.schema.renamed,...data.schema.classification].map((s,i)=>line(i===2?"Classification":"Field rename",esc(s))).join("")||"No schema change between these editions."))+card("Series contract",pad(line("Publisher",esc(data.meta[0]))+line("Release format",esc(data.meta[3]))+line("Frequency","Monthly")+line("Unit",esc(data.meta[2]))+line("Hierarchy","Network / region / district")));
  case 2:return fields();
  case 3:return graph();
  case 4:return historyView();
  case 5:return card("Source lineage",monthBar()+pad(proof(find(focusNode))),btn("nav","Choose observation","link",3));
- case 6:return card("Session decisions",data.events.length?table(["Sequence","Source","Edition","Scope","Decision"],data.events.map((d,i)=>[i+1,esc(d.source),"E"+Number(d.edition),esc(d.scope),badge(d.choice)])):pad("No decisions yet. Review an edition or a field mapping to begin."))+card("Recovery rehearsal",pad(caseRun?`<strong>Rollback verified · ${Number(caseRun.count)} decisions restored</strong>`:"Interrupt a transaction on a disposable copy, then verify the restored session."),btn("recover","Test recovery"));
+ case 6:return card("Session decisions",data.events.length?table(["Sequence","Source","Edition","Scope","Decision"],data.events.map((d,i)=>[i+1,esc(d.source),"E"+Number(d.edition),esc(d.scope),badge(d.choice)])):pad("No decisions yet. Review an edition or a field mapping to begin."))+card("Recovery rehearsal",pad(caseRun?`<strong>Rollback verified · ${Number(caseRun.count)} decisions restored</strong>`:"Interrupt a transaction on a disposable copy, then verify the restored session."),btn("recover","Test recovery")) + (data.recovery.length?card("Recent rehearsals",table(["Run","Decisions restored","Rollback"],data.recovery.map((item,i)=>[i+1,fmt(item.count),item.rollback?"Verified":"Failed"]))):"");
  case 7:return lab();
  case 8:return card("Local performance",bench?table(["Workload","Median","p95","Maximum"],bench.map(r=>[esc(r.name),...[r.p50,r.p95,r.max].map(n=>n.toFixed(3)+" ms")])):pad("No measurements in this session. Run 30 warmed observations per workload."),btn("measure","Run benchmark","primary"));
  }

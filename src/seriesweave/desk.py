@@ -4,6 +4,7 @@ import json
 import re
 import sqlite3
 import time
+from contextlib import closing
 from statistics import median
 
 from .intake import digest, require
@@ -185,6 +186,12 @@ class Desk:
         )
         return events, previous
 
+    def checkpoint(self) -> tuple[int, str]:
+        with self.db:
+            self.db.execute("BEGIN")
+            events, seal = self._log()
+            return len(events), seal
+
     def log(self):
         with self.db:
             self.db.execute("BEGIN")
@@ -218,7 +225,7 @@ class Desk:
         def interrupt():
             raise InterruptedError
 
-        with sqlite3.connect(":memory:", isolation_level=None) as copy:
+        with closing(sqlite3.connect(":memory:", isolation_level=None)) as copy:
             self.db.backup(copy)
             restored = Desk(copy)
             require(restored.log() == events, "backup")
@@ -229,11 +236,9 @@ class Desk:
                     interrupt()
             except InterruptedError:
                 require(restored.log() == events, "rollback")
-            with sqlite3.connect(":memory:", isolation_level=None) as dest:
-                self.db.backup(dest)
+            with closing(sqlite3.connect(":memory:", isolation_level=None)) as dest:
+                copy.backup(dest)
                 require(Desk(dest).log() == events, "restore")
-            dest.close()
-        copy.close()
         return {"count": len(events), "restored": True, "rollback": True}
 
 

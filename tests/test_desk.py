@@ -105,6 +105,20 @@ class ApiTests(unittest.TestCase):
                 )
                 self.assertEqual(send("/api/decision", action())[0], 200)
                 self.assertEqual(send()[1]["events"][0]["choice"], "approve")
+                self.assertEqual(send("/api/benchmark", {})[0], 200)
+                self.assertEqual(send("/api/benchmark", {})[0], 429)
+                self.assertEqual(send(**{"Content-Type": "text/plain"})[0], 415)
+                self.assertEqual(send(**{"Sec-Fetch-Site": "cross-site"})[0], 403)
+                recovery = send("/api/recover", {})
+                self.assertEqual(
+                    recovery, (200, {"count": 1, "restored": True, "rollback": True})
+                )
+                self.assertEqual(send()[1]["recovery"], [recovery[1]])
+                # Simulate losing the committed SQLite file between HTTP requests.
+                (Path(d) / "live.db").rename(Path(d) / "held.db")
+                self.assertEqual(send()[0], 503)
+                self.assertEqual(send("/api/decision", action())[0], 503)
+                self.assertFalse((Path(d) / "live.db").exists())
             finally:
                 srv.shutdown()
                 t.join()

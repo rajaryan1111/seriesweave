@@ -35,3 +35,9 @@ Bound configuration, split hashes, scores, weights, calibration bins and per-cut
 ### F6
 
 A single serialized loopback process serves a build-free interface. Google Chrome via existing Playwright verified API parity, nine views, per-field approvals, edition approval and rejection, a held ambiguity, recovery, inert metadata, a 390 px viewport and zero off-origin page requests. A missing favicon and indistinguishable ambiguous labels were corrected. The temporary store disappears on session exit. Browser same-origin checks are not local user authentication. No cloud, shared deployment or uploaded data.
+
+### F7
+
+Reproduced silent recreation of a lost session database. Check the device, inode and in-process chain witness before serving subsequent API calls. Record the last 16 recovery rehearsals and restore from a verified backup copy. Extended tests cover terminated writers, database damage, busy and stale updates, request abuse, metadata and sidecars. 88 tests, browser checks and five local Semgrep rules passed. Hosted automation remains unverified and disabled.
+
+After F6 a host-wide reading exceeded the 1 GiB swap growth stop relative to preflight. Work paused and the automated browser closed. No continuous attribution was available for that interval. After pressure recovered, separate sampled M3 jobs under tests/monitor.py qualified the supported cases. A restrictive macOS probe denied a scratch write and loopback bind. The application does not run in that probe. No native confinement guarantee. The private loopback server assumes a trusted machine.

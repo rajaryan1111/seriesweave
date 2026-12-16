@@ -31,6 +31,11 @@ class Server(HTTPServer):
         self.origin = f"http://127.0.0.1:{self.server_port}"
         self.key = secrets.token_hex(32)
         self.last_bench = -10.0
+        self.file = root / "live.db"
+        with closing(connect(root)) as db:
+            self.witness = Desk(db).checkpoint()
+            self.identity = self.file.stat()
+        self.recovery: list[dict] = []
 
     def handle_error(self, request, client_address):
         print("Request interrupted", flush=True)
@@ -132,14 +137,25 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(body.decode("utf8"), object_pairs_hook=pairs)
             if type(data) is not dict:
                 raise Fault("request")
+            if (
+                not server.file.is_file()
+                or server.file.is_symlink()
+                or server.file.stat().st_ino != server.identity.st_ino
+                or server.file.stat().st_dev != server.identity.st_dev
+            ):
+                return self.send_error(503)
             with closing(connect(server.root)) as db:
                 desk = Desk(db)
+                if desk.checkpoint() != server.witness:
+                    return self.send_error(503)
                 if self.path == "/api/decision":
                     out = {"seq": desk.record(data)}
+                    server.witness = desk.checkpoint()
                 elif self.path == "/api/review" and set(data) == {"source", "edition"}:
                     out = {
                         **review(data["source"], data["edition"]),
                         "events": desk.log(),
+                        "recovery": server.recovery,
                     }
                 elif data:
                     raise Fault("request")
@@ -147,6 +163,8 @@ class Handler(BaseHTTPRequestHandler):
                     out = summary()
                 elif self.path == "/api/recover":
                     out = desk.rehearse()
+                    server.recovery.append(out)
+                    del server.recovery[:-16]
                 elif self.path == "/api/benchmark":
                     now = time.monotonic()
                     if now - server.last_bench < 3:
