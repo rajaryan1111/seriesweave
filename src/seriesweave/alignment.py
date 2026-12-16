@@ -3,9 +3,9 @@
 from dataclasses import asdict
 
 from .classify import CUT, fixture, inventory, scores
-from .flow import reconcile
 from .intake import digest, require
 from .learning import encode
+from .scale import decompose
 
 
 def snapshot(events: list[dict], at: int | None = None):
@@ -23,12 +23,14 @@ def snapshot(events: list[dict], at: int | None = None):
         if decisions.get(ids[e]) != "reject"
     }
     locked = frozenset(e for e in active if decisions.get(ids[e]) == "approve")
-    fit = reconcile(
+    result = decompose(
         {k: n.capacity for k, n in inventory(old).items()},
         {k: n.capacity for k, n in inventory(new).items()},
         active,
         locked,
     )
+    require(result.complete, "review_hold")
+    fit = result.fit
     rows = []
     for e, parts in sorted(
         features.items(), key=lambda p: (p[0][0], -p[1]["blend"], p[0][1])

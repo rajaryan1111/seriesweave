@@ -309,7 +309,37 @@ class Desk:
         return {"count": len(events), "restored": True, "rollback": True}
 
 
+def classification_evidence():
+    """Separate fixed graph checks from latency measurements."""
+    from .classify import compare_controls
+    from .scale import decompose, workload
+
+    a, b, w = workload(615, 651)
+    cases = []
+    for connected in (False, True):
+        if connected:
+            for i in range(20, len(a), 20):
+                w[str(i - 1), str(i)] = 1
+        result = decompose(a, b, w)
+        cases.append(
+            {
+                "old": len(a),
+                "new": len(b),
+                "edges": len(w),
+                "components": result.components,
+                "solved": len(result.fit.loss),
+                "held": len(result.held),
+                "isolated": len(result.isolated_right),
+                "objective": result.fit.value if result.complete else None,
+            }
+        )
+    return {"cases": cases, "controls": compare_controls()}
+
+
 def benchmark():
+    from .scale import decompose, workload
+
+    small = workload(20, 20)
     rows = []
     for name, fn in (
         ("Transit review", lambda: review("transit", 2)),
@@ -320,6 +350,7 @@ def benchmark():
                 [[900 if i == j else 500 for j in range(50)] for i in range(50)]
             ),
         ),
+        ("80-edge sensitivity", lambda: decompose(*small)),
     ):
         fn()
         times = []
@@ -335,4 +366,5 @@ def benchmark():
                 "max": max(times),
             }
         )
+    rows[-1]["classification"] = classification_evidence()
     return rows

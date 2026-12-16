@@ -6,7 +6,9 @@ The default session uses original fictional releases. An optional [private Euros
 
 ## Classification review
 
-Choose **Classification** to compare two fictional editions of the Lumen craft register. Inspect the 01 split, 30 merge and two equally ranked polishing links. Resolve them using reviewer-only notes and replay the graph before the correction. [Walkthrough](docs/J7.md) · [Exact solver](docs/J3.md) · [Controls](docs/J4.md) · [Evidence and limits](docs/J9.md) · [Proposed next gate](docs/J10.md).
+Choose **Classification** to compare two fictional editions of the Lumen craft register. Inspect the 01 split, 30 merge and two equally ranked polishing links. Resolve them using reviewer-only notes and replay the graph before the correction. [Walkthrough](docs/J7.md) · [Exact solver](docs/J3.md) · [Controls](docs/J4.md) · [Evidence and limits](docs/J9.md) · [Conditional admission](docs/J10.md) · [Independent review dossier](docs/K1.md).
+
+Run **Benchmarks** for a live comparison of exact component solving and whole-component abstention. Compare the seven fictional controls, then open **Inspect links**. See [scale qualification](docs/K4.md) and [local readiness](docs/K9.md).
 
 ## Run the workbench
 
