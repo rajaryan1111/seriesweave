@@ -4,6 +4,7 @@ import json
 import re
 import sqlite3
 import time
+from collections.abc import Callable
 from contextlib import closing
 from statistics import median
 
@@ -207,9 +208,19 @@ def check(data: dict, prior: list[dict], view: dict):
             )
 
 
+Checkpoint = tuple[int, str]
+
+
 class Desk:
+    def _require_idle(self) -> None:
+        # executescript may implicitly commit pending work, and a failing
+        # nested BEGIN inside a connection context rolls back its caller.
+        require(not self.db.in_transaction, "transaction_active")
+        require(getattr(self.db, "autocommit", None) is not True, "transaction_mode")
+
     def __init__(self, db: sqlite3.Connection, *, pilot_sha: str | None = None):
         self.db = db
+        self._require_idle()
         self.pilot_sha = pilot_sha
         db.executescript("""
         PRAGMA trusted_schema=OFF;
@@ -220,7 +231,7 @@ class Desk:
         CREATE TRIGGER IF NOT EXISTS kept BEFORE DELETE ON decisions BEGIN SELECT RAISE(ABORT,'immutable'); END;
         """)
 
-    def _log(self):
+    def _log(self) -> tuple[list[dict], str]:
         events: list[dict] = []
         previous = ""
         require(
@@ -253,26 +264,40 @@ class Desk:
         )
         return events, previous
 
-    def checkpoint(self) -> tuple[int, str]:
+    def checkpoint(self) -> Checkpoint:
+        self._require_idle()
         with self.db:
             self.db.execute("BEGIN")
             events, seal = self._log()
             return len(events), seal
 
-    def log(self):
+    def log(self) -> list[dict]:
+        self._require_idle()
         with self.db:
             self.db.execute("BEGIN")
             return self._log()[0]
 
-    def record(self, data: dict, hook=lambda: None):
+    def record(self, data: dict, hook: Callable[[], None] = lambda: None) -> int:
+        return self.record_at(data, None, hook)[0]
+
+    def record_at(
+        self,
+        data: dict,
+        expected: Checkpoint | None,
+        hook: Callable[[], None] = lambda: None,
+    ) -> tuple[int, Checkpoint]:
+        """Check the optional witness under the write lock and return the committed head."""
+        self._require_idle()
         view = validate(data, self.pilot_sha)
         with self.db:
             self.db.execute("BEGIN IMMEDIATE")
             events, parent = self._log()
+            head = (len(events), parent)
+            require(expected is None or expected == head, "witness")
             for seq, event in enumerate(events, 1):
                 if event["op"] == data["op"]:
                     require(event == data, "conflict")
-                    return seq
+                    return seq, head
             check(data, events, view)
             body = encode({**data, "review": view_seal(view, data)})
             seal = digest(parent.encode() + body)
@@ -284,7 +309,7 @@ class Desk:
             self.db.execute(
                 "INSERT OR REPLACE INTO cursor_state VALUES(1,?,?)", (i, seal)
             )
-        return i
+        return i, (i, seal)
 
     def rehearse(self):
         events = self.log()
