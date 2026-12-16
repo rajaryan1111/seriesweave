@@ -15,3 +15,7 @@ F1 stabilize and mutate. F2 multi-publisher typed history. F3 reproduce the null
 ### F1
 
 Reproduced the archived E6 result, walkthrough, MVP suite and remote file manifest. Four failing regression cases led to evidence rebinding, metadata and policy validation, and checking receipts before writes under the single serialized writer contract. Four targeted mutants affecting positive utility, confidentiality, pinning and clock rollback were killed. An earlier mutation of the suppression reason alone did not change the held disposition. No claim of complete mutation coverage.
+
+### F2
+
+Two fictional publishers, six releases and 144 observations. Strict unquoted CSV or a canonical JSON array, ASCII subset of UTF-8, 64 KiB and 24 coordinates per release. Explicit missing and suppressed readings withhold affected comparisons. Monthly aggregates rebuild from disjoint district observations. Receipt conflicts cannot replace the stored revision. Only internal reviewed pins enter the product. No arbitrary file ingestion.
