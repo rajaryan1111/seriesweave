@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore published economic revisions and inspect recorded AI investigations with SeriesWeave."><link rel="icon" href="data:,"><title>SeriesWeave · Native Workbench</title>
+<link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to workspace</a>
+<header id="bar" inert aria-busy="true">
+ <button data-act="left" id="menu" title="Toggle navigation" aria-label="Toggle navigation" aria-controls="side"><i data-icon="left"></i></button>
+ <strong class="brand"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="M1 6h5c8 0 7 13 16 13h5M1 13h5c8 0 7-10 16-10h5M1 20h5c8 0 7-10 16-10h5"/></svg>SeriesWeave</strong>
+ <button class="new" data-act="new" title="New investigation" aria-label="New investigation"><i data-icon="plus"></i><span>New</span></button>
+ <button id="pick" data-act="pick" title="Select dataset" aria-label="Select dataset"><i data-icon="db"></i><span>Aldermere</span><i data-icon="down"></i></button>
+ <button id="find" data-act="pick" aria-label="Search workspace" title="Search workspace (⌘ K)"><i data-icon="search"></i><span>Find series or investigation</span><kbd>⌘ K</kbd></button>
+ <div class="push"></div>
+ <button class="wide" data-act="history" aria-label="Investigation history" title="Investigation history"><i data-icon="time"></i></button>
+ <button id="export" disabled data-act="download" aria-label="Export report" title="Approval required"><i data-icon="download"></i><span>Export</span></button>
+ <button id="theme" data-act="theme" title="Dark theme" aria-label="Dark theme"><i data-icon="moon"></i></button>
+ <button data-act="guide" class="wide" aria-label="Guide" title="Guide and shortcuts"><i data-icon="help"></i></button>
+ <button data-act="settings" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button>
+ <button id="info" data-act="right" aria-label="Toggle inspector" title="Toggle inspector" aria-controls="inspector"><i data-icon="right"></i></button>
+</header>
+<div id="demo">Recorded AI · Live calculations on saved releases <button id="restart">Reset demo</button></div><div id="stage">
+ <div id="shade" hidden></div>
+ <aside id="side" aria-label="Workspace navigation">
+  <div class="drawerHead">Navigator<button data-act="dismiss" aria-label="Close navigation"><i data-icon="x"></i></button></div>
+  <details open><summary>Workspace</summary><nav id="nav"></nav></details>
+  <details id="datasets" open><summary>Datasets <span id="total"></span></summary>
+   <label class="field"><i data-icon="search"></i><input id="filter" type="search" placeholder="Filter series" aria-label="Filter series"></label>
+   <div id="series"></div>
+  </details>
+  <details open><summary>Tools</summary><nav id="tools"></nav></details>
+  <div class="local"><i data-icon="desk"></i>Temporary demo</div>
+ </aside>
+ <div class="handle" id="left" tabindex="0" role="separator" aria-label="Navigation width" aria-orientation="vertical" aria-controls="side"></div>
+ <main id="main" tabindex="-1">
+  <div id="message" role="alert"></div>
+  <div id="head"></div>
+  <div id="content">Opening recorded examples…</div>
+ </main>
+ <div class="handle" id="right" tabindex="0" role="separator" aria-label="Inspector width" aria-orientation="vertical" aria-controls="inspector"></div>
+ <aside id="inspector" aria-label="Inspector">
+  <div class="cap">Inspector<button data-act="right" aria-label="Close inspector" title="Close inspector"><i data-icon="x"></i></button></div>
+  <div id="properties"></div>
+ </aside>
+</div>
+<footer><div id="dock"></div><div hidden id="console" tabindex="0" role="region" aria-label="Execution details"></div></footer>
+<div id="announce" class="sr" role="status"></div>
+<dialog aria-labelledby="dialogTitle" id="dialog"></dialog>
+</body></html>

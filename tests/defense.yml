@@ -1,0 +1,35 @@
+rules:
+  - id: executable-input
+    languages: [python]
+    message: No executable input
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.loads(...)
+      - pattern: subprocess.$X(...)
+      - pattern: os.system(...)
+  - id: outbound-or-database
+    languages: [python]
+    message: A public request cannot access arbitrary resources
+    severity: ERROR
+    pattern-either:
+      - pattern: urllib.request.urlopen(...)
+      - pattern: requests.$X(...)
+      - pattern: sqlite3.connect(...)
+  - id: unsafe-script
+    languages: [javascript]
+    message: No dynamic script execution or raw document writes
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: document.write(...)
+  - id: unsafe-browser-input
+    languages: [javascript]
+    message: Review untrusted rendering
+    severity: ERROR
+    pattern-either:
+      - pattern: $X.innerHTML = $Y.value
+      - pattern: $X.innerHTML = location.$Y
+      - pattern: $X.innerHTML = $Y.message
